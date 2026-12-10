@@ -148,6 +148,52 @@
       color: var(--muted);
     }
 
+    .model-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .preset-card {
+      appearance: none;
+      text-align: left;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--sans);
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .preset-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+    .preset-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .preset-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .preset-card.active .preset-title {
+      color: #bae6fd;
+    }
+    .preset-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
     .model-row {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -230,6 +276,11 @@
       border-color: var(--accent);
       background: rgba(56, 189, 248, 0.05);
       color: var(--text);
+    }
+    .dropzone.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
     }
     .dropzone strong {
       color: var(--text);
@@ -474,6 +525,7 @@
     }
 
     @media (max-width: 760px) {
+      .model-presets { grid-template-columns: 1fr; }
       .input-grid { grid-template-columns: 1fr; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
       .model-row { grid-template-columns: 1fr; }
@@ -487,7 +539,7 @@
     <header>
       <div class="brand">
         <h1>ARBO TSTT ID</h1>
-        <p>13.9 MB Indonesian Conformer-CTC &middot; Pure C99 WebAssembly</p>
+        <p>Indonesian &amp; Bilingual Conformer-CTC / FastConformer &middot; Pure C99 WebAssembly</p>
       </div>
       <div class="status-badge" id="engineBadge" title="WebAssembly engine runtime status">
         <span class="dot busy" id="engineDot"></span>
@@ -505,6 +557,8 @@
         </div>
         <div class="step-meta" id="modelMeta">Not loaded</div>
       </div>
+
+      <div class="model-presets" id="modelPresets" role="radiogroup" aria-label="Model presets"></div>
 
       <div class="model-row">
         <input
@@ -566,9 +620,9 @@
             <span>Audio File</span>
             <span id="fileParseLabel">WAV / MP3 / M4A / OGG / FLAC</span>
           </div>
-          <div class="dropzone" id="audioDropzone" style="margin-top: 0; padding: 12px;">
+          <div class="dropzone disabled" id="audioDropzone" style="margin-top: 0; padding: 12px;">
             Drop audio file here, or <strong>click to transcribe</strong>
-            <input type="file" id="audioFileInput" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.webm" hidden>
+            <input type="file" id="audioFileInput" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.webm" hidden disabled>
           </div>
         </div>
       </div>
@@ -595,7 +649,7 @@
       </div>
 
       <div class="transcript-box empty" id="finalText">
-        Load the model, then record from your microphone or drop an Indonesian audio file.
+        Load a model, then record from your microphone or drop an Indonesian / English audio file.
       </div>
 
       <div class="raw-wrap">
@@ -644,12 +698,41 @@
 
       const SAMPLE_RATE = 16000;
       const LIVE_INTERVAL_MS = 800;
+      const MODEL_STORAGE_KEY = 'arbo_tstt_model_id';
+      const DEFAULT_MODEL_ID = 'tiny-id';
+
+      const MODEL_PRESETS = [
+        {
+          id: 'tiny-id',
+          label: 'Tiny ID (13.9 MB · Fastest)',
+          url: './arbo-tstt-id-tiny.q8.tstt',
+          filename: 'arbo-tstt-id-tiny.q8.tstt',
+          meta: 'ID only · 13.9 MB · 322x RT',
+        },
+        {
+          id: 'accurate-q4',
+          label: 'Accurate Bilingual Q4 (59.6 MB · ID + EN)',
+          url: 'https://huggingface.co/arbo-team/arbo-tstt-id/resolve/main/arbo-tstt-id-en-accurate.q4.tstt',
+          filename: 'arbo-tstt-id-en-accurate.q4.tstt',
+          meta: 'ID + EN · 59.6 MB · 150x RT',
+        },
+        {
+          id: 'accurate-q8rs',
+          label: 'Accurate Bilingual Q8RS (106.3 MB · Best)',
+          url: 'https://huggingface.co/arbo-team/arbo-tstt-id/resolve/main/arbo-tstt-id-en-accurate.q8rs.tstt',
+          filename: 'arbo-tstt-id-en-accurate.q8rs.tstt',
+          meta: 'ID + EN · 106.3 MB · Best Accuracy',
+        },
+      ];
+
+      const MODEL_BY_ID = new Map(MODEL_PRESETS.map((p) => [p.id, p]));
 
       const el = {
         engineDot: document.getElementById('engineDot'),
         engineBadgeText: document.getElementById('engineBadgeText'),
         errorBanner: document.getElementById('errorBanner'),
         modelMeta: document.getElementById('modelMeta'),
+        modelPresets: document.getElementById('modelPresets'),
         modelUrlInput: document.getElementById('modelUrlInput'),
         loadModelBtn: document.getElementById('loadModelBtn'),
         modelDropzone: document.getElementById('modelDropzone'),
@@ -683,6 +766,9 @@
       const app = {
         worker: null,
         modelLoaded: false,
+        modelLoading: false,
+        selectedModelId: DEFAULT_MODEL_ID,
+        loadSeq: 0,
         variant: null,
         threads: 1,
         requestSeq: 0,
@@ -701,6 +787,71 @@
         liveInFlight: false,
         liveLastSamples: 0,
       };
+
+      function getSavedModelId() {
+        try {
+          const saved = localStorage.getItem(MODEL_STORAGE_KEY);
+          if (saved && MODEL_BY_ID.has(saved)) return saved;
+        } catch (_) {}
+        return DEFAULT_MODEL_ID;
+      }
+
+      function saveModelId(id) {
+        try {
+          if (id && MODEL_BY_ID.has(id)) {
+            localStorage.setItem(MODEL_STORAGE_KEY, id);
+          }
+        } catch (_) {}
+      }
+
+      function setAudioControlsEnabled(enabled) {
+        el.micBtn.disabled = !enabled;
+        el.audioFileInput.disabled = !enabled;
+        el.audioDropzone.classList.toggle('disabled', !enabled);
+      }
+
+      function renderPresetSelection(activeId) {
+        app.selectedModelId = activeId || null;
+        const buttons = el.modelPresets.querySelectorAll('.preset-card');
+        buttons.forEach((btn) => {
+          const isActive = btn.dataset.modelId === app.selectedModelId;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        });
+      }
+
+      function buildPresetCards() {
+        el.modelPresets.textContent = '';
+        MODEL_PRESETS.forEach((preset) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-card';
+          btn.dataset.modelId = preset.id;
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', 'false');
+
+          const title = document.createElement('span');
+          title.className = 'preset-title';
+          title.textContent = preset.label;
+
+          const meta = document.createElement('span');
+          meta.className = 'preset-meta';
+          meta.textContent = preset.meta;
+
+          btn.appendChild(title);
+          btn.appendChild(meta);
+          btn.addEventListener('click', () => selectPreset(preset.id));
+          el.modelPresets.appendChild(btn);
+        });
+      }
+
+      function selectPreset(id) {
+        const preset = MODEL_BY_ID.get(id) || MODEL_BY_ID.get(DEFAULT_MODEL_ID);
+        saveModelId(preset.id);
+        renderPresetSelection(preset.id);
+        el.modelUrlInput.value = preset.url;
+        loadModelFromUrl(preset.url, preset.filename, preset.id);
+      }
 
       function showError(msg) {
         if (!msg) {
@@ -804,6 +955,7 @@
             app.threads = m.threads;
             renderEngineSummary();
           } else if (m.type === 'progress') {
+            if (m.load_id && m.load_id !== app.loadSeq) return;
             const pct = m.percent || 0;
             el.progressFill.style.width = pct + '%';
             el.progressFill.classList.remove('done');
@@ -818,7 +970,9 @@
               ? formatBytes(m.loaded) + ' / ' + formatBytes(m.total)
               : formatBytes(m.loaded);
           } else if (m.type === 'loaded') {
+            if (m.load_id && m.load_id !== app.loadSeq) return;
             app.modelLoaded = true;
+            app.modelLoading = false;
             app.variant = m.variant;
             app.threads = m.threads;
             renderEngineSummary();
@@ -830,10 +984,11 @@
             el.progressBytes.textContent = formatBytes(m.bytes);
             el.modelMeta.textContent = m.name + ' · ' + formatBytes(m.bytes);
             el.mHeap.textContent = m.heap_mb.toFixed(1) + ' MB';
-            el.micBtn.disabled = false;
+            setAudioControlsEnabled(true);
             el.loadModelBtn.disabled = false;
             showError('');
           } else if (m.type === 'partial') {
+            if (!app.modelLoaded || (m.request_id && m.request_id !== app.requestSeq)) return;
             el.audioStatusMeta.textContent =
               'Chunk ' + m.chunk_index + '/' + m.chunk_total + ' · ' + Math.round(m.elapsed_ms) + ' ms';
             renderTranscript(m.text);
@@ -841,6 +996,7 @@
             if (m.live) {
               app.liveInFlight = false;
             }
+            if (!app.modelLoaded || (m.request_id && m.request_id !== app.requestSeq)) return;
             renderTranscript(m.text);
             el.mDecode.textContent = m.elapsed_ms < 1000
               ? m.elapsed_ms.toFixed(1) + ' ms'
@@ -854,8 +1010,11 @@
               el.audioStatusMeta.textContent = 'Done · ' + m.audio_sec.toFixed(2) + ' s audio';
             }
           } else if (m.type === 'error') {
+            if (m.load_id && m.load_id !== app.loadSeq) return;
             app.liveInFlight = false;
+            app.modelLoading = false;
             el.loadModelBtn.disabled = false;
+            setAudioControlsEnabled(app.modelLoaded);
             showError('Worker error: ' + m.message);
             updateBadge('err', 'Error');
           } else if (m.type === 'log') {
@@ -871,38 +1030,59 @@
         w.postMessage({ type: 'init' });
       }
 
-      function loadModelFromUrl(url) {
-        const cleanUrl = (url || '').trim();
-        if (!cleanUrl) return;
-        showError('');
+      function beginModelLoad(statusText) {
+        if (app.recording) {
+          stopRecording({ transcribe: false });
+        }
+        app.requestSeq++;
+        app.liveInFlight = false;
         app.modelLoaded = false;
-        el.micBtn.disabled = true;
+        app.modelLoading = true;
+        const loadId = ++app.loadSeq;
+        setAudioControlsEnabled(false);
         el.loadModelBtn.disabled = true;
         el.progressFill.style.width = '0%';
         el.progressFill.classList.remove('done');
-        el.progressStatus.textContent = 'Requesting model…';
+        el.progressStatus.textContent = statusText;
+        el.progressBytes.textContent = '0 MB';
+        el.modelMeta.textContent = 'Loading…';
         updateBadge('busy', 'Loading model…');
+        showError('');
+        return loadId;
+      }
+
+      function loadModelFromUrl(url, filename, presetId) {
+        const cleanUrl = (url || '').trim();
+        if (!cleanUrl) return;
+        const matched = presetId
+          ? MODEL_BY_ID.get(presetId)
+          : MODEL_PRESETS.find((p) => p.url === cleanUrl);
+        if (matched) {
+          saveModelId(matched.id);
+          renderPresetSelection(matched.id);
+        } else {
+          renderPresetSelection(null);
+        }
+        const loadId = beginModelLoad('Requesting model…');
         app.worker.postMessage({
           type: 'load_url',
           url: cleanUrl,
-          name: cleanUrl.split('/').pop() || 'model.tstt',
+          name: filename || (matched && matched.filename) || cleanUrl.split('/').pop() || 'model.tstt',
+          load_id: loadId,
         });
       }
 
       async function loadModelFromFile(file) {
         if (!file) return;
-        showError('');
-        app.modelLoaded = false;
-        el.micBtn.disabled = true;
-        el.loadModelBtn.disabled = true;
+        renderPresetSelection(null);
+        const loadId = beginModelLoad('Reading local file…');
         el.progressFill.style.width = '30%';
-        el.progressFill.classList.remove('done');
-        el.progressStatus.textContent = 'Reading local file…';
         el.progressBytes.textContent = formatBytes(file.size);
         updateBadge('busy', 'Loading local model…');
         const buf = await file.arrayBuffer();
+        if (loadId !== app.loadSeq) return;
         app.worker.postMessage(
-          { type: 'load_bytes', bytes: buf, name: file.name },
+          { type: 'load_bytes', bytes: buf, name: file.name, load_id: loadId },
           [buf],
         );
       }
@@ -1051,6 +1231,7 @@
       }
 
       function dispatchTranscribe(pcm, live) {
+        if (!app.modelLoaded || app.modelLoading) return;
         const reqId = ++app.requestSeq;
         if (live) {
           app.liveInFlight = true;
@@ -1076,7 +1257,7 @@
 
       async function handleAudioFile(file) {
         if (!file) return;
-        if (!app.modelLoaded) {
+        if (!app.modelLoaded || app.modelLoading) {
           showError('Please wait for the model to finish loading first.');
           return;
         }
@@ -1093,7 +1274,7 @@
       }
 
       async function startRecording() {
-        if (!app.modelLoaded || app.recording) return;
+        if (!app.modelLoaded || app.modelLoading || app.recording) return;
         showError('');
         try {
           const stream = await navigator.mediaDevices.getUserMedia({
@@ -1165,8 +1346,9 @@
         }
       }
 
-      function stopRecording() {
+      function stopRecording(opts) {
         if (!app.recording) return;
+        const shouldTranscribe = !opts || opts.transcribe !== false;
         app.recording = false;
         clearInterval(app.micTimerId);
         clearInterval(app.liveTimerId);
@@ -1194,7 +1376,7 @@
         el.micBtn.classList.add('primary');
         el.micStateLabel.textContent = 'Idle';
 
-        if (app.micTotalSamples > 0) {
+        if (shouldTranscribe && app.modelLoaded && !app.modelLoading && app.micTotalSamples > 0) {
           const fullPcm = concatMicChunks();
           const wavBlob = encodeWavBlob(fullPcm, SAMPLE_RATE);
           setAudioPreview(
@@ -1202,11 +1384,17 @@
             'mic-recording-' + (fullPcm.length / SAMPLE_RATE).toFixed(1) + 's.wav',
           );
           dispatchTranscribe(fullPcm, false);
+        } else {
+          app.micChunks = [];
+          app.micTotalSamples = 0;
         }
       }
 
       function wireDropzone(zone, fileInput, onFile) {
-        zone.addEventListener('click', () => fileInput.click());
+        zone.addEventListener('click', () => {
+          if (zone.classList.contains('disabled')) return;
+          fileInput.click();
+        });
         fileInput.addEventListener('change', () => {
           if (fileInput.files && fileInput.files[0]) {
             onFile(fileInput.files[0]);
@@ -1215,12 +1403,14 @@
         });
         zone.addEventListener('dragover', (e) => {
           e.preventDefault();
+          if (zone.classList.contains('disabled')) return;
           zone.classList.add('dragover');
         });
         zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
         zone.addEventListener('drop', (e) => {
           e.preventDefault();
           zone.classList.remove('dragover');
+          if (zone.classList.contains('disabled')) return;
           const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
           if (file) onFile(file);
         });
@@ -1257,8 +1447,10 @@
       (async function boot() {
         const reloading = await registerCoiServiceWorker();
         if (reloading) return;
+        buildPresetCards();
+        setAudioControlsEnabled(false);
         initWorker();
-        loadModelFromUrl(el.modelUrlInput.value);
+        selectPreset(getSavedModelId());
       })();
     })();
   </script>

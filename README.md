@@ -1,9 +1,11 @@
 # ARBO TSTT ID
 
-**Live Browser Demo (100% Client-Side WebAssembly, 13.9 MB, 0% Server Cost)**: https://arbo-team.github.io/arbo-tstt-id-demo/
+**Live Browser Demo (100% Client-Side WebAssembly, 0% Server Cost)**: https://arbo-team.github.io/arbo-tstt-id-demo/
 **Pretrained Weights (Hugging Face)**: https://huggingface.co/arbo-team/arbo-tstt-id
 
-Indonesian-first Speech-to-Text model built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine.
+Indonesian-first and bilingual (ID + EN) Speech-to-Text models built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine:
+- **Tier 1 Tiny (ID)**: `arbo-tstt-id-tiny.q8.tstt` (13.9 MB, 13M params, Conformer-CTC).
+- **Tier 2 Accurate Bilingual (ID + EN)**: `arbo-tstt-id-en-accurate.q4.tstt` (59.6 MiB Q4) and `arbo-tstt-id-en-accurate.q8rs.tstt` (106.3 MiB Q8RS, 114M params, FastConformer).
 
 This project lives separately from `E:\test\test-asr` (Cactus Whistle `.cact`) so both runtimes can be developed and benchmarked independently.
 
@@ -17,8 +19,13 @@ This project lives separately from `E:\test\test-asr` (Cactus Whistle `.cact`) s
 | `tstt` `arbo-tstt-id-tiny-v0.1.q8.tstt` (13M, 6 ep, 55k GS2) | 13.94 MB | 0.3 ms | 3.492 s (4t) | 0.0029 (343.0x RT) | 29.9 MiB | 61.07% | 22.98% |
 | `tstt` `arbo-tstt-id-tiny-v0.2.q8.tstt` (13M, 16 ep, 110k GS2 + 3x FLEURS, 1t) | 13.94 MB | 0.4 ms | 10.107 s | 0.0084 (118.5x RT) | 25.3 MiB | 33.89% | 12.56% |
 | `tstt` `arbo-tstt-id-tiny-v0.2.q8.tstt` (13M, 16 ep, 110k GS2 + 3x FLEURS, 4t) | 13.94 MB | 0.5 ms | 3.712 s | 0.0031 (322.7x RT) | 28.1 MiB | 33.89% | 12.56% |
+| `tstt` `arbo-tstt-id-accurate-ep3-ctc.q8.tstt` (114M, ID) | 105.7 MiB | 0.6 ms | 7.93 s (4t) | 0.0066 (151.1x RT) | 125.7 MiB | 28.21% | 11.09% |
+| `tstt` `arbo-tstt-id-en-accurate.q8rs.tstt` (114M, ID+EN) | 106.3 MiB | — | 8.69 s (4t) | 0.0073 (137.8x RT) | 125.7 MiB | 31.42% | 11.21% |
+| `tstt` `arbo-tstt-id-en-accurate.q4.tstt` (114M, ID+EN) | 59.6 MiB | — | 7.98 s (4t) | 0.0067 (150.1x RT) | 138.4 MiB | 32.35% | 11.65% |
 
-On the full 291-clip Hugging Face FLEURS Indonesian validation set (`3,088.92 s` audio, `models/eval_report.json`), `arbo-tstt-id-tiny-v0.2.q8.tstt` achieves **21.46% WER** and **6.17% CER** (fp32 best checkpoint at Epoch 14: `21.08%` WER; int8 quantization delta only `+0.38%`).
+On the full Hugging Face validation sets:
+- `arbo-tstt-id-tiny-v0.2.q8.tstt` (`models/eval_report.json`): 291-clip FLEURS ID val (`3,088.92 s` audio) = **21.46% WER** / **6.17% CER** (fp32 best checkpoint at Epoch 14: `21.08%` WER; int8 quantization delta only `+0.38%`).
+- `arbo-tstt-id-en-accurate.q8rs.tstt` (`models/eval_report_bilingual.json`): 291-clip FLEURS ID val = **17.02% WER** / **4.66% CER**; 200-clip LibriSpeech EN clean val = **3.86% WER** / **1.40% CER**.
 
 ### English Baseline (100 EN LibriSpeech Clips = 690.67 s)
 
@@ -27,6 +34,8 @@ On the full 291-clip Hugging Face FLEURS Indonesian validation set (`3,088.92 s`
 | Cactus `whistle-id-v6-soup50.cact` (55.15M, ID+EN) | 29.35 MB | 299.2 ms | 9.108 s | 0.0132 (75.8x RT) | 118.1 MiB | 7.39% |
 | `tstt` `tiny.q8.tstt` 1 thread (13M, EN) | 13.8 MB | 0.5 ms | 5.864 s | 0.0085 (117.8x RT) | 25.7 MiB | 4.20% |
 | `tstt` `tiny.q8.tstt` 4 threads (13M, EN) | 13.8 MB | 0.4 ms | 1.997 s | 0.0029 (345.9x RT) | 28.7 MiB | 4.20% |
+| `tstt` `arbo-tstt-id-en-accurate.q8rs.tstt` (114M, ID+EN, 4t) | 106.3 MiB | — | 5.68 s | 0.0082 (121.5x RT) | 126.5 MiB | 4.69% (1.54% CER) |
+| `tstt` `arbo-tstt-id-en-accurate.q4.tstt` (114M, ID+EN, 4t) | 59.6 MiB | — | 5.52 s | 0.0080 (125.2x RT) | 139.0 MiB | 5.22% (1.53% CER) |
 
 ## Hard Compatibility Constraints (`spelabs-ai/tstt` `tools/convert.py`)
 

@@ -515,9 +515,42 @@ def prepare_bilingual_manifests(
     seed: int,
 ) -> dict[str, Any]:
     id_manifests_dir = id_work_dir / "manifests"
+    id_audio_dir = id_work_dir / "audio"
+    id_manifests_dir.mkdir(parents=True, exist_ok=True)
     gs2_manifest = id_manifests_dir / "gs2_id.jsonl"
     fleurs_train_manifest = id_manifests_dir / "fleurs_id_train.jsonl"
     val_id_manifest = id_manifests_dir / "val_id_manifest.json"
+
+    if not manifest_is_live(gs2_manifest) or not manifest_is_live(val_id_manifest):
+        import sys as _sys
+        _script_dir = str(Path(__file__).resolve().parent)
+        if _script_dir not in _sys.path:
+            _sys.path.insert(0, _script_dir)
+        from train_arbo_tstt_id_accurate_colab import collect_fleurs_id_parquet, collect_gigaspeech2_tar
+
+        if not manifest_is_live(gs2_manifest):
+            collect_gigaspeech2_tar(
+                out_manifest=gs2_manifest,
+                audio_dir=id_audio_dir / "gs2_id",
+                max_clips=max_gs2,
+                hf_token=hf_token,
+            )
+        if not manifest_is_live(fleurs_train_manifest):
+            collect_fleurs_id_parquet(
+                split="train",
+                out_manifest=fleurs_train_manifest,
+                audio_dir=id_audio_dir / "fleurs_id_train",
+                max_clips=5000,
+                hf_token=hf_token,
+            )
+        if not manifest_is_live(val_id_manifest):
+            collect_fleurs_id_parquet(
+                split="validation",
+                out_manifest=val_id_manifest,
+                audio_dir=id_audio_dir / "fleurs_id_val",
+                max_clips=5000,
+                hf_token=hf_token,
+            )
 
     for required in (gs2_manifest, val_id_manifest):
         if not manifest_is_live(required):
@@ -638,7 +671,8 @@ def assert_tstt_ctc_compatible(model_cfg: Any) -> None:
 
 def train_bilingual_resume(
     *,
-    resume_ckpt: Path,
+    resume_ckpt: Path | None,
+    work_dir: Path,
     train_manifest: Path,
     val_manifest: Path,
     out_dir: Path,
@@ -656,9 +690,6 @@ def train_bilingual_resume(
     from nemo.collections.asr.models import EncDecHybridRNNTCTCBPEModel
     from omegaconf import OmegaConf, open_dict
 
-    if not resume_ckpt.is_file():
-        raise FileNotFoundError(f"Resume checkpoint not found: {resume_ckpt}")
-
     class RcloneSyncCallback(Callback):
         def __init__(self, dest: str, ckpt_dir: Path) -> None:
             self.dest = dest
@@ -674,12 +705,22 @@ def train_bilingual_resume(
                 best_file = Path(best_path)
                 if best_file.is_file() and rclone_sync_path(best_file, self.dest):
                     self._last_synced_best = best_path
-            last_file = self.ckpt_dir / "last.ckpt"
-            if last_file.is_file():
-                rclone_sync_path(last_file, self.dest)
 
-    print(f"[train] Loading resume checkpoint: {resume_ckpt}", flush=True)
-    model = EncDecHybridRNNTCTCBPEModel.load_from_checkpoint(str(resume_ckpt), map_location="cpu")
+    if resume_ckpt is not None and str(resume_ckpt).strip() and resume_ckpt.is_file():
+        print(f"[train] Loading resume checkpoint: {resume_ckpt}", flush=True)
+        model = EncDecHybridRNNTCTCBPEModel.load_from_checkpoint(str(resume_ckpt), map_location="cpu")
+    else:
+        import sys as _sys
+        _script_dir = str(Path(__file__).resolve().parent)
+        if _script_dir not in _sys.path:
+            _sys.path.insert(0, _script_dir)
+        from train_arbo_tstt_id_accurate_colab import build_bpe_tokenizer
+
+        tok_dir = work_dir / "tokenizer_bilingual_bpe_1024"
+        build_bpe_tokenizer(train_manifest, tok_dir, vocab_size=1024)
+        print("[train] Loading base model nvidia/parakeet-tdt_ctc-110m for bilingual ID+EN training...", flush=True)
+        model = EncDecHybridRNNTCTCBPEModel.from_pretrained(model_name="nvidia/parakeet-tdt_ctc-110m")
+        model.change_vocabulary(new_tokenizer_dir=str(tok_dir), new_tokenizer_type="bpe")
     assert_tstt_ctc_compatible(model.cfg)
 
     with open_dict(model.cfg):
@@ -1015,7 +1056,8 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     nemo_path = train_bilingual_resume(
-        resume_ckpt=args.resume_ckpt,
+        resume_ckpt=args.resume_ckpt if str(args.resume_ckpt).strip() else None,
+        work_dir=args.work_dir,
         train_manifest=prep["train_manifest"],
         val_manifest=prep["val_bilingual_manifest"],
         out_dir=args.out_dir,

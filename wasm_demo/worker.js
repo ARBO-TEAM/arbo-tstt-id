@@ -14,17 +14,38 @@ const state = {
   threaded: false,
   modelName: '',
   modelBytes: 0,
+  loadSeq: 0,
+  fetchAbort: null,
 };
+
+const wasmModuleCache = new Map();
 
 function heapMb(eng) {
   if (!eng) return 0;
   return eng.memory_bytes().heap / (1024 * 1024);
 }
 
-async function fetchWasm(url) {
+async function getWasmModule(url) {
+  const key = url.href;
+  const cached = wasmModuleCache.get(key);
+  if (cached) return cached;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to fetch ${url} (${res.status})`);
-  return res.arrayBuffer();
+  const bytes = await res.arrayBuffer();
+  const mod = await WebAssembly.compile(bytes);
+  wasmModuleCache.set(key, mod);
+  return mod;
+}
+
+function resetEngine() {
+  if (state.eng) {
+    try {
+      state.eng.destroy();
+    } catch (_) {}
+    state.eng = null;
+  }
+  state.modelName = '';
+  state.modelBytes = 0;
 }
 
 async function createEngine(useThreads) {
@@ -37,7 +58,7 @@ async function createEngine(useThreads) {
     `./wasm/tstt-lib-${variant}${threaded ? '-mt' : ''}.wasm`,
     import.meta.url,
   );
-  const wasmBytes = await fetchWasm(wasmUrl);
+  const wasmMod = await getWasmModule(wasmUrl);
   const wantThreads = threaded
     ? Math.min(4, Math.max(1, navigator.hardwareConcurrency || 4))
     : 1;
@@ -48,7 +69,7 @@ async function createEngine(useThreads) {
   if (threaded) {
     opts.newWorker = () => new Worker(new URL('./tstt-thread.js', import.meta.url), { type: 'module' });
   }
-  const eng = await TsttWasm.create(wasmBytes, opts);
+  const eng = await TsttWasm.create(wasmMod, opts);
   state.eng = eng;
   state.variant = variant;
   state.threads = wantThreads;
@@ -71,7 +92,7 @@ async function ensureEngine() {
   return createEngine(false);
 }
 
-async function fetchModelWithProgress(url) {
+async function fetchModelWithProgress(url, signal, loadId) {
   const absUrl = new URL(url, self.location.href).href;
   let cache = null;
   if (typeof caches !== 'undefined') {
@@ -80,6 +101,7 @@ async function fetchModelWithProgress(url) {
       const hit = await cache.match(absUrl);
       if (hit) {
         const buf = await hit.arrayBuffer();
+        if (signal && signal.aborted) return null;
         const bytes = new Uint8Array(buf);
         self.postMessage({
           type: 'progress',
@@ -87,6 +109,7 @@ async function fetchModelWithProgress(url) {
           loaded: bytes.byteLength,
           total: bytes.byteLength,
           percent: 100,
+          load_id: loadId,
         });
         return { bytes, cached: true };
       }
@@ -95,7 +118,7 @@ async function fetchModelWithProgress(url) {
     }
   }
 
-  const res = await fetch(absUrl);
+  const res = await fetch(absUrl, signal ? { signal } : undefined);
   if (!res.ok) throw new Error(`Model download failed (${res.status}): ${url}`);
   const total = Number(res.headers.get('content-length') || 0);
 
@@ -107,6 +130,10 @@ async function fetchModelWithProgress(url) {
     let lastEmit = 0;
     while (true) {
       const { done, value } = await reader.read();
+      if (signal && signal.aborted) {
+        try { reader.cancel(); } catch (_) {}
+        return null;
+      }
       if (done) break;
       chunks.push(value);
       loaded += value.byteLength;
@@ -119,6 +146,7 @@ async function fetchModelWithProgress(url) {
           loaded,
           total,
           percent: total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0,
+          load_id: loadId,
         });
       }
     }
@@ -130,6 +158,7 @@ async function fetchModelWithProgress(url) {
     }
   } else {
     const buf = await res.arrayBuffer();
+    if (signal && signal.aborted) return null;
     bytes = new Uint8Array(buf);
     self.postMessage({
       type: 'progress',
@@ -137,6 +166,7 @@ async function fetchModelWithProgress(url) {
       loaded: bytes.byteLength,
       total: bytes.byteLength,
       percent: 100,
+      load_id: loadId,
     });
   }
 
@@ -160,9 +190,16 @@ async function fetchModelWithProgress(url) {
   return { bytes, cached: false };
 }
 
-async function loadModelBytes(rawBytes, name, cached) {
+async function loadModelBytes(rawBytes, name, cached, seq, loadId) {
+  if (seq !== state.loadSeq) return;
   const bytes = rawBytes instanceof Uint8Array ? rawBytes : new Uint8Array(rawBytes);
+
+  // Destroy the prior engine when switching models so WASM linear memory does not stay inflated.
+  if (state.eng && state.eng.model) {
+    resetEngine();
+  }
   let eng = await ensureEngine();
+  if (seq !== state.loadSeq) return;
 
   self.postMessage({
     type: 'progress',
@@ -170,6 +207,7 @@ async function loadModelBytes(rawBytes, name, cached) {
     loaded: bytes.byteLength,
     total: bytes.byteLength,
     percent: 100,
+    load_id: loadId,
   });
 
   let info;
@@ -181,11 +219,12 @@ async function loadModelBytes(rawBytes, name, cached) {
       type: 'log',
       text: `Threaded model load failed, retrying single-thread: ${err.message || err}`,
     });
-    eng.destroy();
-    state.eng = null;
+    resetEngine();
     eng = await createEngine(false);
     info = await eng.loadAsync(bytes);
   }
+
+  if (seq !== state.loadSeq) return;
 
   state.threads = eng.threads();
   state.modelName = name;
@@ -200,6 +239,7 @@ async function loadModelBytes(rawBytes, name, cached) {
     threads: state.threads,
     info,
     heap_mb: heapMb(eng),
+    load_id: loadId,
   });
 }
 
@@ -335,21 +375,37 @@ self.onmessage = async (event) => {
         crossOriginIsolated: Boolean(self.crossOriginIsolated),
       });
     } else if (msg.type === 'load_url') {
+      if (state.fetchAbort) {
+        state.fetchAbort.abort();
+        state.fetchAbort = null;
+      }
+      const seq = ++state.loadSeq;
+      const controller = new AbortController();
+      state.fetchAbort = controller;
       const url = msg.url || './arbo-tstt-id-tiny.q8.tstt';
       const name = msg.name || url.split('/').pop() || 'model.tstt';
-      const { bytes, cached } = await fetchModelWithProgress(url);
-      await loadModelBytes(bytes, name, cached);
+      const fetched = await fetchModelWithProgress(url, controller.signal, msg.load_id);
+      if (state.fetchAbort === controller) state.fetchAbort = null;
+      if (!fetched || seq !== state.loadSeq) return;
+      await loadModelBytes(fetched.bytes, name, fetched.cached, seq, msg.load_id);
     } else if (msg.type === 'load_bytes') {
+      if (state.fetchAbort) {
+        state.fetchAbort.abort();
+        state.fetchAbort = null;
+      }
+      const seq = ++state.loadSeq;
       const name = msg.name || 'local-model.tstt';
-      await loadModelBytes(msg.bytes, name, false);
+      await loadModelBytes(msg.bytes, name, false, seq, msg.load_id);
     } else if (msg.type === 'transcribe') {
       handleTranscribe(msg);
     }
   } catch (err) {
+    if (err && err.name === 'AbortError') return;
     self.postMessage({
       type: 'error',
       message: (err && err.message) || String(err),
       request_id: msg.request_id,
+      load_id: msg.load_id,
     });
   }
 };

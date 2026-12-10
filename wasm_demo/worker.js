@@ -15,6 +15,7 @@ const state = {
   modelName: '',
   modelBytes: 0,
   loadSeq: 0,
+  loading: false,
   fetchAbort: null,
 };
 
@@ -229,6 +230,7 @@ async function loadModelBytes(rawBytes, name, cached, seq, loadId) {
   state.threads = eng.threads();
   state.modelName = name;
   state.modelBytes = bytes.byteLength;
+  state.loading = false;
 
   self.postMessage({
     type: 'loaded',
@@ -295,7 +297,8 @@ function splitLongPcm(pcm) {
 
 function handleTranscribe({ pcm, request_id, live }) {
   const eng = state.eng;
-  if (!eng || !eng.model) {
+  if (!eng || !eng.model || state.loading) {
+    if (live) return;
     throw new Error('Model is not loaded yet.');
   }
   const samples = pcm instanceof Float32Array ? pcm : new Float32Array(pcm);
@@ -380,6 +383,7 @@ self.onmessage = async (event) => {
         state.fetchAbort = null;
       }
       const seq = ++state.loadSeq;
+      state.loading = true;
       const controller = new AbortController();
       state.fetchAbort = controller;
       const url = msg.url || './arbo-tstt-id-tiny.q8.tstt';
@@ -394,6 +398,7 @@ self.onmessage = async (event) => {
         state.fetchAbort = null;
       }
       const seq = ++state.loadSeq;
+      state.loading = true;
       const name = msg.name || 'local-model.tstt';
       await loadModelBytes(msg.bytes, name, false, seq, msg.load_id);
     } else if (msg.type === 'transcribe') {
@@ -401,11 +406,15 @@ self.onmessage = async (event) => {
     }
   } catch (err) {
     if (err && err.name === 'AbortError') return;
+    if (msg.type === 'load_url' || msg.type === 'load_bytes') {
+      state.loading = false;
+    }
     self.postMessage({
       type: 'error',
       message: (err && err.message) || String(err),
       request_id: msg.request_id,
       load_id: msg.load_id,
+      live: Boolean(msg.live),
     });
   }
 };

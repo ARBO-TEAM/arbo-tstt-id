@@ -64,6 +64,206 @@
     'isi',
   ]);
 
+  const ENGLISH_SHARED_UNITS = new Set([
+    'ml',
+    'kg',
+    'cm',
+    'gr',
+    'gram',
+    'liter',
+    'kilogram',
+    'centimeter',
+  ]);
+
+  const ENGLISH_SHARED_COUNTERS = new Set([
+    'pcs',
+    'pack',
+    'box',
+    'cup',
+    'no',
+    'minimal',
+  ]);
+
+  const ID_CONTEXT_WORDS = new Set([
+    'nol',
+    'satu',
+    'dua',
+    'tiga',
+    'empat',
+    'enam',
+    'tujuh',
+    'delapan',
+    'sembilan',
+    'sepuluh',
+    'sebelas',
+    'belas',
+    'puluh',
+    'seratus',
+    'ratus',
+    'seribu',
+    'ribu',
+    'sejuta',
+    'juta',
+    'rupiah',
+    'persen',
+    'koma',
+    'mililiter',
+    'sentimeter',
+    'pis',
+    'pak',
+    'botol',
+    'gulung',
+    'porsi',
+    'lembar',
+    'buah',
+    'hari',
+    'bulan',
+    'tahun',
+    'beli',
+    'tanggal',
+    'nomor',
+    'maksimal',
+    'isi',
+    'bungkus',
+    'yang',
+    'dan',
+    'di',
+    'ke',
+    'dari',
+    'ini',
+    'itu',
+    'untuk',
+    'dengan',
+    'tidak',
+    'bisa',
+    'ada',
+    'saya',
+    'aku',
+    'kamu',
+    'kami',
+    'kita',
+    'mereka',
+    'dia',
+    'sudah',
+    'udah',
+    'belum',
+    'mau',
+    'akan',
+    'juga',
+    'atau',
+    'tapi',
+    'tetapi',
+    'karena',
+    'kalau',
+    'kalo',
+    'jika',
+    'jadi',
+    'lagi',
+    'saja',
+    'aja',
+    'dong',
+    'deh',
+    'nih',
+    'sih',
+    'banget',
+    'iya',
+    'gak',
+    'ga',
+    'nggak',
+    'enggak',
+    'siang',
+    'pagi',
+    'sore',
+    'malam',
+    'besok',
+    'kemarin',
+    'sekarang',
+    'nanti',
+    'harga',
+    'jual',
+    'bayar',
+    'kirim',
+    'pesan',
+    'tolong',
+    'terima',
+    'kasih',
+    'mohon',
+    'silakan',
+    'berapa',
+    'apa',
+    'siapa',
+    'kapan',
+    'dimana',
+    'kenapa',
+    'bagaimana',
+    'gimana',
+    'sama',
+    'buat',
+    'pakai',
+    'pake',
+    'boleh',
+    'harus',
+    'perlu',
+    'ingin',
+    'tambah',
+    'kurang',
+    'lebih',
+    'semua',
+    'setiap',
+    'lain',
+    'baru',
+    'lama',
+    'besar',
+    'kecil',
+    'banyak',
+    'sedikit',
+    'murah',
+    'mahal',
+    'diskon',
+    'ongkir',
+    'kurir',
+    'alamat',
+    'pesanan',
+    'barang',
+    'produk',
+    'toko',
+    'warung',
+    'rumah',
+    'kantor',
+    'jalan',
+    'menit',
+    'detik',
+    'minggu',
+    'orang',
+    'berat',
+    'beratnya',
+    'panjang',
+    'panjangnya',
+    'ukuran',
+    'ukurannya',
+    'minum',
+    'makan',
+    'hubungi',
+    'konser',
+    'tiket',
+    'kopi',
+    'gula',
+    'air',
+    'gudang',
+    'garam',
+    'bendera',
+    'buku',
+    'dicoba',
+    'dulu',
+    'sebentar',
+    'cukup',
+    'hanya',
+    'cuma',
+    'masih',
+    'sedang',
+    'pernah',
+  ]);
+
   const ACRONYMS = Object.freeze({
     cod: 'COD',
     wa: 'WA',
@@ -436,7 +636,16 @@
     return null;
   }
 
-  function normalizeWordRun(tokens, wordIndices) {
+  function hasIndonesianContext(tokens) {
+    for (let i = 0; i < tokens.length; i += 1) {
+      if (ALNUM_RE.test(tokens[i]) && ID_CONTEXT_WORDS.has(tokens[i].toLowerCase())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function normalizeWordRun(tokens, wordIndices, idContext) {
     const words = wordIndices.map((i) => tokens[i].toLowerCase());
     const out = [];
     let w = 0;
@@ -449,6 +658,7 @@
         const endW = parsed.endIdx;
         const nextWord = endW < n ? words[endW] : '';
         const prevWord = w > 0 ? words[w - 1] : '';
+        const isStandaloneAsciiDigits = endW === w + 1 && isAsciiDigits(words[w]);
 
         if (nextWord === 'rupiah') {
           out.push(formatRupiah(parsed));
@@ -487,20 +697,27 @@
         const unitMatch = matchUnit(words, endW);
         if (unitMatch !== null) {
           const [suffix, unitEnd] = unitMatch;
-          out.push(`${formatNumber(parsed)}${suffix}`);
-          w = unitEnd;
-          prevUnconvertedDigit = false;
-          if (w < n) {
-            out.push(tokens[wordIndices[w - 1] + 1]);
+          const isEnglishSharedUnit =
+            unitEnd === endW + 1 && ENGLISH_SHARED_UNITS.has(words[endW]);
+          if (!(isStandaloneAsciiDigits && isEnglishSharedUnit && !idContext)) {
+            out.push(`${formatNumber(parsed)}${suffix}`);
+            w = unitEnd;
+            prevUnconvertedDigit = false;
+            if (w < n) {
+              out.push(tokens[wordIndices[w - 1] + 1]);
+            }
+            continue;
           }
-          continue;
         }
 
-        const isStandaloneAsciiDigits = endW === w + 1 && isAsciiDigits(words[w]);
-        if (
-          !isStandaloneAsciiDigits &&
-          (BEFORE_COUNTER_WORDS.has(nextWord) || AFTER_COUNTER_WORDS.has(prevWord))
-        ) {
+        const isAmbiguousLima = words[w] === 'lima' && endW === w + 1;
+        const beforeMatch =
+          BEFORE_COUNTER_WORDS.has(nextWord) &&
+          !(isAmbiguousLima && !idContext && ENGLISH_SHARED_COUNTERS.has(nextWord));
+        const afterMatch =
+          AFTER_COUNTER_WORDS.has(prevWord) &&
+          !(isAmbiguousLima && !idContext && ENGLISH_SHARED_COUNTERS.has(prevWord));
+        if (!isStandaloneAsciiDigits && (beforeMatch || afterMatch)) {
           out.push(formatNumber(parsed));
           w = endW;
           prevUnconvertedDigit = false;
@@ -512,7 +729,7 @@
       }
 
       const rawWord = tokens[wordIndices[w]];
-      out.push(hasOwn(ACRONYMS, words[w]) ? ACRONYMS[words[w]] : rawWord);
+      out.push(idContext && hasOwn(ACRONYMS, words[w]) ? ACRONYMS[words[w]] : rawWord);
       prevUnconvertedDigit = hasOwn(DIGITS, words[w]);
       w += 1;
       if (w < n) {
@@ -534,6 +751,7 @@
       return corrected;
     }
 
+    const idContext = hasIndonesianContext(tokens);
     const result = [];
     let i = 0;
     const totalTokens = tokens.length;
@@ -550,7 +768,7 @@
           j += 2;
           wordIndices.push(j);
         }
-        const normalized = normalizeWordRun(tokens, wordIndices);
+        const normalized = normalizeWordRun(tokens, wordIndices, idContext);
         for (let k = 0; k < normalized.length; k += 1) {
           result.push(normalized[k]);
         }

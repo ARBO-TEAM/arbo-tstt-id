@@ -1,5 +1,8 @@
 # ARBO TSTT ID
 
+**Live Browser Demo (100% Client-Side WebAssembly, 13.9 MB, 0% Server Cost)**: https://arbo-team.github.io/arbo-tstt-id-demo/
+**Pretrained Weights (Hugging Face)**: https://huggingface.co/arbo-team/arbo-tstt-id
+
 Indonesian-first Speech-to-Text model built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine.
 
 This project lives separately from `E:\test\test-asr` (Cactus Whistle `.cact`) so both runtimes can be developed and benchmarked independently.

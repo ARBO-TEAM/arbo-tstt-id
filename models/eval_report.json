@@ -1,0 +1,64 @@
+{
+  "model": "arbo-tstt-id-tiny",
+  "base_model": "nvidia/stt_en_conformer_ctc_small",
+  "smoke_test": false,
+  "gpu": {
+    "tier": "L4",
+    "name": "NVIDIA L4",
+    "vram_mib": 22563,
+    "batch_size": 64,
+    "precision": "bf16-mixed",
+    "num_workers": 6
+  },
+  "dataset_counts": {
+    "gs2_id": 110000,
+    "fleurs_id_train": 2058,
+    "fleurs_id_train_upsampled": 6174,
+    "lemas_id": 0,
+    "librispeech_en": 0,
+    "train_total": 116174,
+    "val_id": 291,
+    "val_en": 0
+  },
+  "artifacts": {
+    "nemo_bytes": 53278720,
+    "q8_tstt_bytes": 13938819,
+    "q8rs_tstt_bytes": 14170052
+  },
+  "eval_fleurs_id": {
+    "clips": 291,
+    "audio_sec": 3088.92,
+    "compute_sec": 65.377,
+    "rtf": 0.02117,
+    "realtime_x": 47.2,
+    "wer": 0.2146,
+    "cer": 0.0617,
+    "samples": [
+      {
+        "ref": "ini adalah cep kelima martelly dalam empat tahun",
+        "hyp": "ini adalah jp kel lima martel dalam empat tahun"
+      },
+      {
+        "ref": "anda dapat melihat piramidanya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukan mulai",
+        "hyp": "anda dapat melihat piramidanya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukan dimulai"
+      },
+      {
+        "ref": "walau ada tiga orang di dalam rumah yang ditabrak mobil tak satu pun yang cedera",
+        "hyp": "walau ada tiga orang di dalam rumah yang dititaabrak mobil tak sat pun yang celerak"
+      },
+      {
+        "ref": "sebagian besar distrik dilayani oleh bus coaster jepang kecil yang nyaman dan kokoh",
+        "hyp": "sebagian besar distrik dilayani oleh bus cuaster jepang kecil yang nyaman dan kokoh"
+      },
+      {
+        "ref": "dari seribu empat ratus orang yang disurvei sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan persen sejak tahun dua ribu delapan",
+        "hyp": "dari seribu empat ratus orang yang dis survi sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan persen sejak tahun dua ribu delapan"
+      }
+    ]
+  },
+  "eval_librispeech_en": {
+    "clips": 0,
+    "error": "missing manifest: /content/arbo-work/manifests/val_en_manifest.json"
+  },
+  "elapsed_sec": 25160.7
+}

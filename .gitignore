@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+models/*.nemo
+models/*.tstt
+models/*.ckpt
+models/*.pt
+checkpoints/
+*.wav
+*.flac
+*.ogg
+*.mp3
+*.tar
+*.tar.gz
+.DS_Store

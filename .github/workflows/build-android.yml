@@ -1,0 +1,136 @@
+name: Build Android JNI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - ".github/workflows/build-android.yml"
+    tags:
+      - "android-v*"
+
+permissions:
+  contents: write
+
+env:
+  TSTT_REPO: https://github.com/spelabs-ai/tstt.git
+  TSTT_COMMIT: 5eed51e4e6d3b7278af74605c788ce6fa3137336
+  ANDROID_PLATFORM: android-24
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned tstt engine
+        run: |
+          rm -rf android/tstt
+          git clone --no-checkout "$TSTT_REPO" android/tstt
+          git -C android/tstt fetch --depth 1 origin "$TSTT_COMMIT"
+          git -C android/tstt checkout --detach "$TSTT_COMMIT"
+
+      - name: Locate Android NDK and ensure Ninja
+        run: |
+          set -euo pipefail
+          NDK_DIR=""
+          if [ -n "${ANDROID_NDK_LATEST_HOME:-}" ] && [ -d "${ANDROID_NDK_LATEST_HOME}" ]; then
+            NDK_DIR="$ANDROID_NDK_LATEST_HOME"
+          elif [ -n "${ANDROID_HOME:-}" ] && [ -d "${ANDROID_HOME}/ndk" ]; then
+            NDK_DIR="$(find "${ANDROID_HOME}/ndk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          fi
+          if [ -z "$NDK_DIR" ] || [ ! -f "$NDK_DIR/build/cmake/android.toolchain.cmake" ]; then
+            echo "::error::Android NDK not found (checked ANDROID_NDK_LATEST_HOME and ANDROID_HOME/ndk)"
+            exit 1
+          fi
+          echo "Using NDK: $NDK_DIR"
+          echo "NDK_DIR=$NDK_DIR" >> "$GITHUB_ENV"
+          if ! command -v ninja >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ninja-build
+          fi
+
+      - name: Build libtstt.so for Android ABIs
+        run: |
+          set -euo pipefail
+          TOOLCHAIN="$NDK_DIR/build/cmake/android.toolchain.cmake"
+          TSTT_SRC="$PWD/android/tstt"
+          mkdir -p dist/jniLibs
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            echo "=== Building ABI: $ABI ==="
+            BUILD_DIR="build-android/$ABI"
+            cmake -S android -B "$BUILD_DIR" -G Ninja \
+              -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" \
+              -DANDROID_ABI="$ABI" \
+              -DANDROID_PLATFORM="$ANDROID_PLATFORM" \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DTSTT_SOURCE_DIR="$TSTT_SRC"
+            cmake --build "$BUILD_DIR"
+            mkdir -p "dist/jniLibs/$ABI"
+            cp "$BUILD_DIR/libtstt.so" "dist/jniLibs/$ABI/libtstt.so"
+          done
+
+      - name: Verify exported symbols and 16 KB ELF alignment
+        run: |
+          set -euo pipefail
+          LLVM_NM="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
+          LLVM_READELF="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          REQUIRED_SYMS=(
+            tstt_load
+            tstt_transcribe
+            tstt_transcribe_chunked
+            tstt_free
+            Java_id_arbo_tstt_TsttEngine_nativeLoad
+            Java_id_arbo_tstt_TsttEngine_nativeTranscribe
+          )
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            SO="dist/jniLibs/$ABI/libtstt.so"
+            echo "=== Verifying $SO ==="
+            SYMS="$("$LLVM_NM" -D --defined-only "$SO")"
+            for SYM in "${REQUIRED_SYMS[@]}"; do
+              if ! printf '%s\n' "$SYMS" | awk '{print $NF}' | grep -Fxq "$SYM"; then
+                echo "::error::Missing required symbol '$SYM' in $SO"
+                exit 1
+              fi
+            done
+            "$LLVM_READELF" -lW "$SO" | python3 -c '
+          import sys
+          so = sys.argv[1]
+          loads = [line.split() for line in sys.stdin if line.strip().startswith("LOAD")]
+          if not loads:
+              sys.exit(f"No LOAD segments found in {so}")
+          for cols in loads:
+              align = int(cols[-1], 16)
+              if align < 16384:
+                  sys.exit(f"LOAD segment alignment {hex(align)} < 0x4000 in {so}")
+          print(f"{so}: all {len(loads)} LOAD segments aligned >= 16384 ({hex(min(int(c[-1], 16) for c in loads))})")
+          ' "$SO"
+          done
+          ls -lh dist/jniLibs/*/libtstt.so
+
+      - name: Stage package and create zip
+        run: |
+          set -euo pipefail
+          mkdir -p dist/kotlin/id/arbo/tstt dist/include
+          cp android/TsttEngine.kt dist/kotlin/id/arbo/tstt/TsttEngine.kt
+          cp android/tstt/src/tstt.h dist/include/tstt.h
+          cp android/README.md dist/README.md
+          cp android/tstt/LICENSE dist/LICENSE-tstt.txt
+          (cd dist && zip -r ../arbo-tstt-id-android-jni.zip .)
+          ls -lh arbo-tstt-id-android-jni.zip
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arbo-tstt-id-android-jni
+          path: arbo-tstt-id-android-jni.zip
+
+      - name: Create GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/android-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: arbo-tstt-id-android-jni.zip
+          generate_release_notes: true

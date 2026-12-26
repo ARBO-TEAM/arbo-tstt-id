@@ -1,0 +1,100 @@
+{
+  "model": "arbo-tstt-id-tiny-v3",
+  "base_model": "nvidia/stt_en_conformer_ctc_small",
+  "init_nemo": "/root/arbo-tiny-v3-v2enc-6ep-out/arbo-tstt-id-tiny-v3.nemo",
+  "tstt_commit": "5eed51e4e6d3b7278af74605c788ce6fa3137336",
+  "vocab_size": 1024,
+  "used_checkpoints": [
+    "recent-epoch=07-val_wer=0.3066.ckpt",
+    "recent-epoch=06-val_wer=0.3084.ckpt",
+    "recent-epoch=05-val_wer=0.3154.ckpt"
+  ],
+  "soup_enabled": true,
+  "soup_last_k": 3,
+  "bucket_size": 256,
+  "epochs": 8,
+  "lr": 0.0005,
+  "min_lr": 1e-06,
+  "warmup_steps": 300,
+  "smoke_test": false,
+  "gpu": {
+    "tier": "RTX-16GB",
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_mib": 16310,
+    "batch_size": 32,
+    "grad_accum": 2,
+    "precision": "bf16-mixed",
+    "num_workers": 4
+  },
+  "dataset_counts": {
+    "fleurs_id_train_base": 2058,
+    "fleurs_id_train_upsampled": 8232,
+    "cv11_id_base": 29750,
+    "cv11_id_upsampled": 29750,
+    "cv_dedup_dropped": 5035,
+    "cv_id_base": 6,
+    "cv_id_upsampled": 6,
+    "fleurs_ms_train_base": 2136,
+    "fleurs_ms_train_upsampled": 2136,
+    "gs2_whisper_cache": 19992,
+    "extra_manifest_base": 0,
+    "extra_manifest_upsampled": 0,
+    "train_total": 60116,
+    "val_id": 291
+  },
+  "artifacts": {
+    "nemo_path": "/root/arbo-tiny-v3-gs2-out/arbo-tstt-id-tiny-v3.nemo",
+    "nemo_bytes": 53258240,
+    "q8_tstt_path": "/root/arbo-tiny-v3-gs2-out/arbo-tstt-id-tiny-v3.q8.tstt",
+    "q8_tstt_bytes": 13938176,
+    "q8rs_tstt_path": "/root/arbo-tiny-v3-gs2-out/arbo-tstt-id-tiny-v3.q8rs.tstt",
+    "q8rs_tstt_bytes": 14169348
+  },
+  "eval_fleurs_id": {
+    "model_file": "arbo-tstt-id-tiny-v3.q8rs.tstt",
+    "clips": 291,
+    "audio_sec": 3088.92,
+    "compute_sec": 8.68,
+    "rtf": 0.00281,
+    "realtime_x": 355.9,
+    "wer_punct": 0.3078,
+    "cer_punct": 0.0868,
+    "wer_norm": 0.2639,
+    "cer_norm": 0.0765,
+    "samples": [
+      {
+        "ref": "Ini adalah CEP kelima Martelly dalam empat tahun.",
+        "hyp": "Ini adalah JP kelima Martel dalam p tahun."
+      },
+      {
+        "ref": "Anda dapat melihat piramidanya dalam gelap dan Anda dapat melihatnya diam-diam sebelum pertunjukan mulai.",
+        "hyp": "Anda dapat melihat piramidanya dalam gelap dan Anda dapat melihatnya diam diam sebelum pertunjukan dimulai."
+      },
+      {
+        "ref": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak satu pun yang cedera.",
+        "hyp": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak satupun yang cederaak."
+      },
+      {
+        "ref": "Sebagian besar distrik dilayani oleh Bus Coaster Jepang kecil yang nyaman dan kokoh.",
+        "hyp": "Sebagian besar disistrik dilayani oleh bus kkuter Jepang kecil yang nyaman dan kokoh."
+      },
+      {
+        "ref": "Dari 1.400 orang yang disurvei sebelum pemilihan federal tahun 2010, mereka yang menentang Australia menjadi republik tumbuh sebesar 8 persen sejak tahun 2008.",
+        "hyp": "Dari 10 400 orang yang disurupai sebelum pemilihan federal tahun 200, mereka yang menentang Australia menjadi republik tumbuh sebesar d8 persen sejak tahun 2008."
+      },
+      {
+        "ref": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak satu pun yang cedera.",
+        "hyp": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak s satuupun yang cederaak."
+      },
+      {
+        "ref": "Kepulauan Afrika Timur berada di Samudra Hindia di lepas pantai timur Afrika.",
+        "hyp": "Kepulauan Aatimun berada di Samudr India dilepas pandai timur Afrika."
+      },
+      {
+        "ref": "Ski menjadi aktivitas perjalanan utama yang punya banyak peminat yang terkadang dijuluki ski bums, yaitu orang yang merencanakan seluruh liburan diseputar ski di lokasi tertentu.",
+        "hyp": "Ski menjadi aktivitas perjalanan utama yang punya banyak peminat yang terkadang dijuluki ski Bams, yaitu orang yang merencanakan seluruh liburan di sebutar ski di lokasi tertentu."
+      }
+    ]
+  },
+  "elapsed_sec": 2370.8
+}

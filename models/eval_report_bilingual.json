@@ -1,0 +1,94 @@
+{
+  "model": "arbo-tstt-id-en-accurate",
+  "resume_ckpt": ".",
+  "ctc_loss_weight": 0.5,
+  "smoke_test": false,
+  "gpu": {
+    "tier": "L4",
+    "name": "NVIDIA L4",
+    "vram_mib": 22563,
+    "batch_size": 32,
+    "grad_accum": 2,
+    "precision": "bf16-mixed",
+    "num_workers": 6
+  },
+  "dataset_counts": {
+    "gs2_id": 120000,
+    "fleurs_id_train_base": 2058,
+    "fleurs_id_train_upsampled": 8232,
+    "librispeech_en_train": 25000,
+    "train_bilingual_total": 153232,
+    "val_id": 291,
+    "val_en": 200,
+    "val_bilingual_total": 491
+  },
+  "artifacts": {
+    "nemo_bytes": 459253760,
+    "q8_tstt_bytes": 110825718,
+    "q8rs_tstt_bytes": 111485060,
+    "q4_tstt_bytes": 62537718
+  },
+  "eval_fleurs_id": {
+    "clips": 291,
+    "audio_sec": 3088.92,
+    "compute_sec": 36.931,
+    "rtf": 0.01196,
+    "realtime_x": 83.6,
+    "wer": 0.1702,
+    "cer": 0.0466,
+    "samples": [
+      {
+        "ref": "ini adalah cep kelima martelly dalam empat tahun",
+        "hyp": "ini adalah cp g lima mareli dalam empat tahun"
+      },
+      {
+        "ref": "anda dapat melihat piramidanya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukan mulai",
+        "hyp": "anda dapat melihat piramindannya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukukan dimulai"
+      },
+      {
+        "ref": "walau ada tiga orang di dalam rumah yang ditabrak mobil tak satu pun yang cedera",
+        "hyp": "walau ada tiga orang di dalam rumah yang ditabrak mobil tak satupun pun yang cederak"
+      },
+      {
+        "ref": "sebagian besar distrik dilayani oleh bus coaster jepang kecil yang nyaman dan kokoh",
+        "hyp": "sebagian besar distrik dilayani oleh bus kuster jepang kecil yang nyaman dan kokoh"
+      },
+      {
+        "ref": "dari seribu empat ratus orang yang disurvei sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan persen sejak tahun dua ribu delapan",
+        "hyp": "dari seribu empat ratus orang yang disurvei sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan persen sejak tahun dua ribu delapan"
+      }
+    ]
+  },
+  "eval_librispeech_en": {
+    "clips": 200,
+    "audio_sec": 1150.63,
+    "compute_sec": 13.902,
+    "rtf": 0.01208,
+    "realtime_x": 82.8,
+    "wer": 0.0386,
+    "cer": 0.014,
+    "samples": [
+      {
+        "ref": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future",
+        "hyp": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future"
+      },
+      {
+        "ref": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did",
+        "hyp": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did"
+      },
+      {
+        "ref": "hurstwood walked the floor mentally arranging the chief points of his situation",
+        "hyp": "hurstwood walked the floor mentally arranging the chief points of his situation"
+      },
+      {
+        "ref": "he also thought of his managerial position",
+        "hyp": "he also thought of his managerial position"
+      },
+      {
+        "ref": "how would the papers talk about it",
+        "hyp": "how would the papers talk about it"
+      }
+    ]
+  },
+  "elapsed_sec": 13432.8
+}

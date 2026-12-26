@@ -63,7 +63,7 @@ MODEL_NAME = "arbo-tstt-id-en-v2"
 BASE_MODEL_NAME = "nvidia/parakeet-tdt_ctc-110m"
 TSTT_REPO_URL = "https://github.com/spelabs-ai/tstt"
 WHISPER_CACHE_FILENAME = "gs2_id_whisper_v3_turbo.jsonl"
-DEFAULT_WHISPER_MODEL = "Systran/faster-whisper-large-v3-turbo"
+DEFAULT_WHISPER_MODEL = "turbo"
 DEFAULT_WORK_DIR = Path("/content/arbo-bilingual-v2-work")
 DEFAULT_OUT_DIR = Path("/content/arbo-bilingual-v2-out")
 DEFAULT_GDRIVE_DEST = "gdrive:arbo-tstt-id-en-v2/"
@@ -323,8 +323,8 @@ def detect_gpu_profile() -> GpuProfile:
             "L4",
             name,
             vram_mib,
-            32,
-            2,
+            16,
+            4,
             "bf16-mixed" if supports_bf16 else "16-mixed",
             6,
         )
@@ -882,110 +882,121 @@ def pseudo_label_gs2_with_whisper(
         print("[whisper] Downloaded Drive cache did not match local GS2 wavs; regenerating.", flush=True)
         out_manifest.unlink(missing_ok=True)
 
-    import torch
-    from faster_whisper import WhisperModel
+    from concurrent.futures import ThreadPoolExecutor
 
-    try:
-        from faster_whisper import BatchedInferencePipeline
-    except ImportError:
-        BatchedInferencePipeline = None
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
 
     raw_rows = read_manifest_rows(raw_gs2_manifest)
     if not raw_rows:
         raise RuntimeError(f"Raw GS2 manifest is empty: {raw_gs2_manifest}")
+    raw_rows.sort(key=lambda r: float(r.get("duration", 0.0)))
 
+    hf_model_id = (
+        "openai/whisper-large-v3-turbo"
+        if whisper_model_name in ("turbo", "large-v3-turbo")
+        else whisper_model_name
+    )
     t0 = time.time()
     use_cuda = torch.cuda.is_available()
     device = "cuda" if use_cuda else "cpu"
-    compute_type = "float16" if use_cuda else "int8"
+    dtype = torch.float16 if use_cuda else torch.float32
+    bs = max(1, whisper_batch_size)
     print(
-        f"[whisper] Loading {whisper_model_name} (device={device}, compute_type={compute_type}, "
-        f"batch_size={whisper_batch_size}) for {len(raw_rows)} GS2 clips...",
+        f"[whisper] Loading {hf_model_id} (transformers, device={device}, dtype={dtype}, "
+        f"batch_size={bs}) for {len(raw_rows)} GS2 clips...",
         flush=True,
     )
 
-    whisper_model: Any = WhisperModel(whisper_model_name, device=device, compute_type=compute_type)
-    batched_pipeline: Any = None
-    if BatchedInferencePipeline is not None:
-        try:
-            batched_pipeline = BatchedInferencePipeline(model=whisper_model)
-        except Exception as exc:
-            print(f"[whisper] BatchedInferencePipeline init failed ({exc}); using direct transcribe.", flush=True)
-            batched_pipeline = None
+    processor = AutoProcessor.from_pretrained(hf_model_id)
+    whisper_model = AutoModelForSpeechSeq2Seq.from_pretrained(
+        hf_model_id,
+        dtype=dtype,
+        low_cpu_mem_usage=True,
+        attn_implementation="sdpa",
+    ).to(device)
+    whisper_model.eval()
 
-    stats = WhisperFilterStats(total=len(raw_rows), source=whisper_model_name)
+    stats = WhisperFilterStats(total=len(raw_rows), source=hf_model_id)
     out_manifest.parent.mkdir(parents=True, exist_ok=True)
     tmp_manifest = out_manifest.with_suffix(".tmp.jsonl")
 
-    def _transcribe_one(wav_path: str) -> str:
-        nonlocal batched_pipeline
-        if batched_pipeline is not None:
-            try:
-                segments, _ = batched_pipeline.transcribe(
-                    wav_path,
-                    batch_size=whisper_batch_size,
-                    beam_size=1,
-                    language="id",
-                    condition_on_previous_text=False,
-                    vad_filter=False,
-                )
-                return " ".join(seg.text.strip() for seg in segments if seg.text and seg.text.strip())
-            except Exception as exc:
-                print(
-                    f"[whisper] BatchedInferencePipeline fallback to direct model.transcribe: {exc}",
-                    flush=True,
-                )
-                batched_pipeline = None
+    def _read_wav(path: str) -> np.ndarray | None:
+        try:
+            audio, sr = sf.read(path, dtype="float32")
+            if audio.ndim > 1:
+                audio = audio.mean(axis=1)
+            return audio if sr == TARGET_SR and audio.size > 0 else None
+        except (OSError, RuntimeError, ValueError):
+            return None
 
-        segments, _ = whisper_model.transcribe(
-            wav_path,
-            beam_size=1,
-            language="id",
-            condition_on_previous_text=False,
-            vad_filter=False,
-        )
-        return " ".join(seg.text.strip() for seg in segments if seg.text and seg.text.strip())
-
+    err_logged = 0
     try:
-        with tmp_manifest.open("w", encoding="utf-8") as fh:
-            for start in range(0, len(raw_rows), max(1, whisper_batch_size)):
-                batch = raw_rows[start : start + max(1, whisper_batch_size)]
+        with tmp_manifest.open("w", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=8) as pool:
+            for start in range(0, len(raw_rows), bs):
+                batch = raw_rows[start : start + bs]
+                valid_items: list[tuple[dict[str, Any], float]] = []
                 for row in batch:
-                    wav_path = str(row.get("audio_filepath", ""))
                     dur = float(row.get("duration", 0.0))
                     if dur < MIN_CLIP_SEC or dur > MAX_CLIP_SEC:
                         stats.dropped_duration += 1
-                        continue
-                    try:
-                        raw_hyp = _transcribe_one(wav_path)
-                    except Exception:
-                        stats.dropped_error += 1
-                        continue
+                    else:
+                        valid_items.append((row, dur))
 
-                    norm_text, drop_reason = filter_whisper_transcript(raw_hyp, dur)
-                    if drop_reason == "duration":
-                        stats.dropped_duration += 1
-                        continue
-                    if drop_reason == "empty_or_short":
-                        stats.dropped_empty_or_short += 1
-                        continue
-                    if drop_reason == "chars_per_sec":
-                        stats.dropped_chars_per_sec += 1
-                        continue
-                    if drop_reason == "repetition":
-                        stats.dropped_repetition += 1
-                        continue
+                if valid_items:
+                    audios_raw = list(pool.map(_read_wav, [str(r["audio_filepath"]) for r, _ in valid_items]))
+                    ready = [(r, d, a) for (r, d), a in zip(valid_items, audios_raw) if a is not None]
+                    stats.dropped_error += len(valid_items) - len(ready)
+                    if ready:
+                        try:
+                            feats = processor(
+                                [a for _, _, a in ready],
+                                sampling_rate=TARGET_SR,
+                                return_tensors="pt",
+                            )
+                            in_feats = feats.input_features.to(device=device, dtype=dtype)
+                            with torch.inference_mode():
+                                pred_ids = whisper_model.generate(
+                                    in_feats,
+                                    language="indonesian",
+                                    task="transcribe",
+                                    max_new_tokens=128,
+                                    num_beams=1,
+                                    do_sample=False,
+                                )
+                            hyps = processor.batch_decode(pred_ids, skip_special_tokens=True)
+                        except Exception as exc:
+                            if err_logged < 5:
+                                print(f"[whisper] Batch error at {start}: {exc}", flush=True)
+                                err_logged += 1
+                            stats.dropped_error += len(ready)
+                            hyps = []
 
-                    fh.write(
-                        json.dumps(
-                            {"audio_filepath": wav_path, "duration": dur, "text": norm_text},
-                            ensure_ascii=False,
-                        )
-                        + "\n"
-                    )
-                    stats.kept += 1
+                        for (row, dur, _), raw_hyp in zip(ready, hyps):
+                            norm_text, drop_reason = filter_whisper_transcript(raw_hyp, dur)
+                            if drop_reason == "duration":
+                                stats.dropped_duration += 1
+                            elif drop_reason == "empty_or_short":
+                                stats.dropped_empty_or_short += 1
+                            elif drop_reason == "chars_per_sec":
+                                stats.dropped_chars_per_sec += 1
+                            elif drop_reason == "repetition":
+                                stats.dropped_repetition += 1
+                            else:
+                                fh.write(
+                                    json.dumps(
+                                        {"audio_filepath": str(row["audio_filepath"]), "duration": dur, "text": norm_text},
+                                        ensure_ascii=False,
+                                    )
+                                    + "\n"
+                                )
+                                stats.kept += 1
 
                 done = min(start + len(batch), len(raw_rows))
+                if done >= bs and done < bs * 2 and stats.kept == 0:
+                    raise RuntimeError("Whisper pseudo-labeling failed on the first batch (0 kept); aborting early.")
                 if done % 2000 < len(batch) or done == len(raw_rows):
                     elapsed = max(1e-3, time.time() - t0)
                     rate = done / elapsed
@@ -996,7 +1007,7 @@ def pseudo_label_gs2_with_whisper(
                         flush=True,
                     )
     finally:
-        del batched_pipeline
+        del processor
         del whisper_model
         gc.collect()
         if torch.cuda.is_available():
@@ -1355,6 +1366,7 @@ def train_and_soup_bilingual_v2(
     ctc_loss_weight: float,
     val_check_interval: float,
     gdrive_dest: str,
+    init_nemo: Path | None = None,
 ) -> tuple[Path, list[str]]:
     import lightning.pytorch as pl
     import torch
@@ -1377,15 +1389,18 @@ def train_and_soup_bilingual_v2(
                 if best_file.is_file() and rclone_sync(best_file, self.dest):
                     self._last_synced_best = best_path
 
-    tok_dir = build_bpe_tokenizer(
-        train_manifest,
-        work_dir / f"tokenizer_bilingual_v2_bpe_{vocab_size}",
-        vocab_size=vocab_size,
-    )
-
-    print(f"[train] Loading base model {BASE_MODEL_NAME}...", flush=True)
-    model = EncDecHybridRNNTCTCBPEModel.from_pretrained(model_name=BASE_MODEL_NAME)
-    model.change_vocabulary(new_tokenizer_dir=str(tok_dir), new_tokenizer_type="bpe")
+    if init_nemo is not None and init_nemo.is_file():
+        print(f"[train] Restoring weights + tokenizer from {init_nemo}...", flush=True)
+        model = EncDecHybridRNNTCTCBPEModel.restore_from(str(init_nemo), map_location="cpu")
+    else:
+        tok_dir = build_bpe_tokenizer(
+            train_manifest,
+            work_dir / f"tokenizer_bilingual_v2_bpe_{vocab_size}",
+            vocab_size=vocab_size,
+        )
+        print(f"[train] Loading base model {BASE_MODEL_NAME}...", flush=True)
+        model = EncDecHybridRNNTCTCBPEModel.from_pretrained(model_name=BASE_MODEL_NAME)
+        model.change_vocabulary(new_tokenizer_dir=str(tok_dir), new_tokenizer_type="bpe")
     assert_tstt_ctc_compatible(model.cfg)
 
     with open_dict(model.cfg):
@@ -1471,15 +1486,13 @@ def train_and_soup_bilingual_v2(
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     checkpoint_cb = ModelCheckpoint(
         dirpath=str(ckpt_dir),
-        filename=f"{MODEL_NAME}-{{epoch:02d}}-{{val_wer:.4f}}",
-        monitor="val_wer",
-        mode="min",
+        filename=f"{MODEL_NAME}-{{epoch:02d}}-{{val_loss:.4f}}",
+        monitor="epoch",
+        mode="max",
         save_top_k=3,
         save_last=True,
     )
     callbacks: list[Callback] = [checkpoint_cb]
-    if gdrive_dest:
-        callbacks.append(RcloneSyncCallback(gdrive_dest))
 
     trainer = pl.Trainer(
         accelerator="gpu" if gpu.tier != "CPU" else "cpu",
@@ -1500,16 +1513,14 @@ def train_and_soup_bilingual_v2(
 
     top_ckpts = _collect_top_k_checkpoints(checkpoint_cb, ckpt_dir, top_k=3)
     soup_names = [p.name for p in top_ckpts]
+    model_soup = model.cpu()
     if top_ckpts:
-        print(f"[soup] Averaging top-{len(top_ckpts)} checkpoints: {soup_names}", flush=True)
-        model_soup = EncDecHybridRNNTCTCBPEModel.load_from_checkpoint(str(top_ckpts[0]), map_location="cpu")
-        if len(top_ckpts) > 1:
-            souped_sd = average_checkpoint_state_dicts(top_ckpts)
-            model_soup.load_state_dict(souped_sd, strict=True)
-            del souped_sd
+        print(f"[soup] Averaging top-{len(top_ckpts)} checkpoints into in-memory model: {soup_names}", flush=True)
+        souped_sd = average_checkpoint_state_dicts(top_ckpts)
+        model_soup.load_state_dict(souped_sd, strict=True)
+        del souped_sd
     else:
         print("[soup] WARNING no saved checkpoints found; exporting final in-memory model.", flush=True)
-        model_soup = model.cpu()
 
     assert_tstt_ctc_compatible(model_soup.cfg)
     nemo_soup_path = out_dir / f"{MODEL_NAME}-soup.nemo"
@@ -1733,6 +1744,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR)
     p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     p.add_argument("--tstt-dir", type=Path, default=Path("/content/tstt"))
+    p.add_argument("--init-nemo", type=Path, default=None, help="Optional .nemo checkpoint to continue fine-tuning from.")
     p.add_argument(
         "--whisper-relabel",
         action=argparse.BooleanOptionalAction,
@@ -1833,6 +1845,7 @@ def main(argv: list[str] | None = None) -> int:
         ctc_loss_weight=args.ctc_loss_weight,
         val_check_interval=args.val_check_interval,
         gdrive_dest=args.gdrive_dest,
+        init_nemo=args.init_nemo,
     )
 
     exports = convert_to_tstt_ctc(nemo_soup_path, args.out_dir, args.tstt_dir)

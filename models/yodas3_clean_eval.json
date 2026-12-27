@@ -1,0 +1,129 @@
+{
+  "source_manifest": "/root/yodas3-probe/manifests/yodas3_brand_eval_whisper.jsonl",
+  "clean_manifest": "/root/yodas3-probe/manifests/yodas3_clean_47.jsonl",
+  "filter_rules": "objective reference-side only: drop cps < 3.0, drop subtitle credit (sub indo by broth3rmax), drop obvious gibberish (maknet area pokemon...); brand recall scored only where brand_kw or alias appears in reference (kw_in_ref=true)",
+  "dropped": [
+    {
+      "idx": 0,
+      "reason": "cps=2.8<3.0",
+      "dur": 5.001,
+      "cps": 2.8,
+      "kw": "martabak",
+      "text": "Martabat telur."
+    },
+    {
+      "idx": 1,
+      "reason": "cps=2.3<3.0",
+      "dur": 5.121,
+      "cps": 2.34,
+      "kw": "bukalapak",
+      "text": "terima kasih"
+    },
+    {
+      "idx": 8,
+      "reason": "subtitle_credit_or_gibberish",
+      "dur": 6.281,
+      "cps": 3.5,
+      "kw": "bodrex",
+      "text": "Sub indo by broth3rmax"
+    },
+    {
+      "idx": 10,
+      "reason": "cps=2.9<3.0",
+      "dur": 6.601,
+      "cps": 2.88,
+      "kw": "martabak",
+      "text": "Guys. Mata bak telur."
+    },
+    {
+      "idx": 11,
+      "reason": "cps=1.8<3.0",
+      "dur": 6.601,
+      "cps": 1.82,
+      "kw": "grab",
+      "text": "Terima kasih."
+    },
+    {
+      "idx": 16,
+      "reason": "cps=0.4<3.0",
+      "dur": 6.921,
+      "cps": 0.43,
+      "kw": "gojek",
+      "text": "Hai"
+    },
+    {
+      "idx": 36,
+      "reason": "subtitle_credit_or_gibberish",
+      "dur": 8.351,
+      "cps": 5.63,
+      "kw": "oreo",
+      "text": "maknet area pokemon give back kingdom yes makna"
+    },
+    {
+      "idx": 50,
+      "reason": "cps=2.0<3.0",
+      "dur": 9.994,
+      "cps": 2.0,
+      "kw": "aqua",
+      "text": "Alamak! Alamak! Alamak!"
+    }
+  ],
+  "tstt_version": "v0.4.0 (avx512+vnni, 4t)",
+  "results": {
+    "v1_q8rs": {
+      "clips": 47,
+      "wer": 46.7,
+      "cer": 22.3,
+      "brand_hits": 9,
+      "brand_total": 28,
+      "brand_recall_pct": 32.1,
+      "audio_sec": 366.4,
+      "compute_sec": 3.318,
+      "rtx_4t": 110.4
+    },
+    "v2_q8rs": {
+      "clips": 47,
+      "wer": 45.28,
+      "cer": 21.7,
+      "brand_hits": 11,
+      "brand_total": 28,
+      "brand_recall_pct": 39.3,
+      "audio_sec": 366.4,
+      "compute_sec": 3.35,
+      "rtx_4t": 109.4
+    },
+    "v3_q8rs": {
+      "clips": 47,
+      "wer": 44.81,
+      "cer": 21.47,
+      "brand_hits": 12,
+      "brand_total": 28,
+      "brand_recall_pct": 42.9,
+      "audio_sec": 366.4,
+      "compute_sec": 2.307,
+      "rtx_4t": 158.8
+    },
+    "v3_q4": {
+      "clips": 47,
+      "wer": 45.91,
+      "cer": 22.25,
+      "brand_hits": 10,
+      "brand_total": 28,
+      "brand_recall_pct": 35.7,
+      "audio_sec": 366.4,
+      "compute_sec": 1.422,
+      "rtx_4t": 257.7
+    },
+    "tiny_v03_q8rs": {
+      "clips": 47,
+      "wer": 57.55,
+      "cer": 30.02,
+      "brand_hits": 7,
+      "brand_total": 28,
+      "brand_recall_pct": 25.0,
+      "audio_sec": 366.4,
+      "compute_sec": 0.723,
+      "rtx_4t": 506.8
+    }
+  }
+}

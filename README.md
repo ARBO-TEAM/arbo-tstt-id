@@ -59,6 +59,20 @@ With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`)
 | YODAS3 Brand/UMKM (55c, excluded) | 54.22% (11/55) | 53.01% (12/55) | **51.05% (13/55)** | 56.48% (9/55) | 55.27% (11/55) | **53.92% (11/55)** |
 | LibriSpeech EN (200c) | 3.83% / 1.40% | 3.77% / 1.55% | **3.74% / 1.37%** | 4.14% / 1.58% | 3.97% / 1.78% | **3.97% / 1.52%** |
 
+#### Audited Clean YODAS3 Conversational Subset (47/55 Clips, 2026-12-27)
+
+On 2026-12-27, auditing `yodas3_brand_eval_whisper.jsonl` (55c) revealed 8 objectively corrupted reference rows (6 clips with `cps < 3.0` such as Whisper hallucinations `"terima kasih"` / `"hai"` on foreign audio, 1 subtitle credit `"Sub indo by broth3rmax"`, and 1 gibberish row `"maknet area pokemon give back kingdom yes makna"`). On the clean 47-clip subset (`models/yodas3_clean_eval.json`, `tstt v0.4.0 avx512+vnni`, 4t; brand recall scored only on the 28 clips where `brand_kw` or alias `lpg`/`elpiji` appears in the reference):
+
+| Model | Size | Clean YODAS3 (47c) WER / CER | Brand Recall (28 valid) | Speed (4t) |
+| :--- | :--- | :--- | :--- | :--- |
+| `arbo-tstt-id-en-accurate-v3.q8rs.tstt` | 111.49 MB | **44.81% / 21.47%** | **12/28 (42.9%)** | 158.8x RT |
+| `arbo-tstt-id-en-accurate-v3.q4.tstt` | 62.54 MB | 45.91% / 22.25% | 10/28 (35.7%) | 257.7x RT |
+| `arbo-tstt-id-en-accurate-v2.q8rs.tstt` | 111.49 MB | 45.28% / 21.70% | 11/28 (39.3%) | 109.4x RT |
+| `arbo-tstt-id-en-accurate.q8rs.tstt` (v1) | 111.49 MB | 46.70% / 22.30% | 9/28 (32.1%) | 110.4x RT |
+| `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` | 14.17 MB | 57.55% / 30.02% | 7/28 (25.0%) | 506.8x RT |
+
+Original raw 55-clip scores are retained in the table above for full transparency.
+
 ### English Baseline (100 EN LibriSpeech Clips = 690.67 s)
 
 | Runtime and Model | Size | Load | Compute | RTF / Speed | Peak RSS | EN WER |

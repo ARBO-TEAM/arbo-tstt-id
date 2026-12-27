@@ -1,0 +1,963 @@
+{
+  "model": "arbo-tstt-id-en-accurate-v4",
+  "base_model": "nvidia/parakeet-tdt_ctc-110m",
+  "parent_model": "arbo-tstt-id-en-accurate-v3 (s3_ep01.nemo, 148.77h)",
+  "license": "cc-by-4.0",
+  "datasets": [
+    "speechcolab/gigaspeech2",
+    "google/fleurs",
+    "evanarlian/common_voice_11_0_id_filtered",
+    "openslr/librispeech_asr",
+    "espnet/yodas3"
+  ],
+  "training_recipe": {
+    "method": "pure-CTC continuation with frozen BatchNorm (--freeze-bn)",
+    "hardware": "Colab NVIDIA A100-SXM4-80GB (bf16-mixed, TF32, batch_size=128, grad_accum=1)",
+    "data_clips": 324743,
+    "data_hours": 443.31,
+    "composition": {
+      "gs2_id": 250000,
+      "cv11_id": 22906,
+      "fleurs_id_train_base": 2279,
+      "fleurs_id_train_upsampled_3x": 6837,
+      "yodas3_id_shard0000_whisper_turbo": 20000,
+      "librispeech_en_train100": 25000,
+      "val_id": 350,
+      "val_en": 200
+    },
+    "schedule": "2 epochs, lr 6e-5 -> 2e-6, cosine annealing, warmup 300 steps (5076 total steps)",
+    "epoch_metrics": {
+      "ep00": {
+        "val_wer": 0.1091,
+        "val_loss": 12.2864,
+        "epoch_sec": 825.2,
+        "it_per_s": 3.08,
+        "peak_vram_mib": 34743
+      },
+      "ep01": {
+        "val_wer": 0.1065,
+        "val_loss": 12.0899,
+        "epoch_sec": 824.2,
+        "it_per_s": 3.08,
+        "peak_vram_mib": 34738
+      }
+    },
+    "checkpoint_note": "Private HF v4_scale/v4_ep00.nemo (437.99 MB) holds final Epoch 1 weights due to Lightning 2.x callback hook order.",
+    "malay_filter": "dropped 1 Malay video (3a321ba5f775e8bebd5a8183b752a590, ratio=0.18, 917 clips)",
+    "leakage_check": "text_overlap=0",
+    "tokenizer_check": "1024-token bilingual SentencePiece (0.0000% unk on 2000 train rows; digits 0-9 still absent)"
+  },
+  "artifacts": {
+    "q8rs_tstt_bytes": 111485060,
+    "q4_tstt_bytes": 62537718,
+    "tensors": 476
+  },
+  "eval_engine": "tstt v0.4.0 (avx512+vnni, 4 threads, commit fc98f78)",
+  "results_v4_vs_v3": {
+    "v3_q8rs": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 5.004,
+        "rtf": 0.00418,
+        "realtime_x": 239.4,
+        "wer": 19.77,
+        "cer": 7.23
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 5.004,
+        "rtf": 0.00418,
+        "realtime_x": 239.4,
+        "wer": 15.84,
+        "cer": 4.16
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 5.004,
+        "rtf": 0.00418,
+        "realtime_x": 239.4,
+        "wer": 14.25,
+        "cer": 3.38
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 10.043,
+        "rtf": 0.00325,
+        "realtime_x": 307.6,
+        "wer": 17.38,
+        "cer": 5.99
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 10.043,
+        "rtf": 0.00325,
+        "realtime_x": 307.6,
+        "wer": 14.79,
+        "cer": 4.05
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 10.043,
+        "rtf": 0.00325,
+        "realtime_x": 307.6,
+        "wer": 14.46,
+        "cer": 3.75
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 2.338,
+        "rtf": 0.00638,
+        "realtime_x": 156.7,
+        "wer": 44.81,
+        "cer": 21.47,
+        "brand_hits": 12,
+        "brand_total": 28,
+        "brand_recall_pct": 42.9
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 4.484,
+        "rtf": 0.0039,
+        "realtime_x": 256.6,
+        "wer": 3.71,
+        "cer": 1.33
+      }
+    },
+    "v4_q8rs": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.435,
+        "rtf": 0.00287,
+        "realtime_x": 348.7,
+        "wer": 18.08,
+        "cer": 6.99
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.435,
+        "rtf": 0.00287,
+        "realtime_x": 348.7,
+        "wer": 14.6,
+        "cer": 4.03
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.435,
+        "rtf": 0.00287,
+        "realtime_x": 348.7,
+        "wer": 12.2,
+        "cer": 3.0
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 9.308,
+        "rtf": 0.00301,
+        "realtime_x": 331.9,
+        "wer": 16.39,
+        "cer": 5.72
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 9.308,
+        "rtf": 0.00301,
+        "realtime_x": 331.9,
+        "wer": 14.07,
+        "cer": 3.92
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 9.308,
+        "rtf": 0.00301,
+        "realtime_x": 331.9,
+        "wer": 13.58,
+        "cer": 3.54
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.11,
+        "rtf": 0.00303,
+        "realtime_x": 330.1,
+        "wer": 39.78,
+        "cer": 19.33,
+        "brand_hits": 15,
+        "brand_total": 28,
+        "brand_recall_pct": 53.6
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.49,
+        "rtf": 0.00303,
+        "realtime_x": 329.7,
+        "wer": 3.63,
+        "cer": 1.27
+      }
+    },
+    "v3_q4": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.651,
+        "rtf": 0.00305,
+        "realtime_x": 328.1,
+        "wer": 20.98,
+        "cer": 7.82
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.651,
+        "rtf": 0.00305,
+        "realtime_x": 328.1,
+        "wer": 16.87,
+        "cer": 4.68
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.651,
+        "rtf": 0.00305,
+        "realtime_x": 328.1,
+        "wer": 15.28,
+        "cer": 3.87
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.946,
+        "rtf": 0.0029,
+        "realtime_x": 345.3,
+        "wer": 18.6,
+        "cer": 6.28
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.946,
+        "rtf": 0.0029,
+        "realtime_x": 345.3,
+        "wer": 16.0,
+        "cer": 4.33
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.946,
+        "rtf": 0.0029,
+        "realtime_x": 345.3,
+        "wer": 15.82,
+        "cer": 4.1
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.322,
+        "rtf": 0.00361,
+        "realtime_x": 277.2,
+        "wer": 45.91,
+        "cer": 22.25,
+        "brand_hits": 10,
+        "brand_total": 28,
+        "brand_recall_pct": 35.7
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.644,
+        "rtf": 0.00317,
+        "realtime_x": 315.8,
+        "wer": 3.91,
+        "cer": 1.51
+      }
+    },
+    "v4_q4": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.58,
+        "rtf": 0.00299,
+        "realtime_x": 334.6,
+        "wer": 19.82,
+        "cer": 7.52
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.58,
+        "rtf": 0.00299,
+        "realtime_x": 334.6,
+        "wer": 16.1,
+        "cer": 4.45
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.58,
+        "rtf": 0.00299,
+        "realtime_x": 334.6,
+        "wer": 14.12,
+        "cer": 3.53
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.606,
+        "rtf": 0.00279,
+        "realtime_x": 358.9,
+        "wer": 17.83,
+        "cer": 6.18
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.606,
+        "rtf": 0.00279,
+        "realtime_x": 358.9,
+        "wer": 15.42,
+        "cer": 4.29
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.606,
+        "rtf": 0.00279,
+        "realtime_x": 358.9,
+        "wer": 15.07,
+        "cer": 3.91
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.105,
+        "rtf": 0.00302,
+        "realtime_x": 331.6,
+        "wer": 43.24,
+        "cer": 21.68,
+        "brand_hits": 13,
+        "brand_total": 28,
+        "brand_recall_pct": 46.4
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.451,
+        "rtf": 0.003,
+        "realtime_x": 333.4,
+        "wer": 3.97,
+        "cer": 1.41
+      }
+    }
+  },
+  "soup_sweep_v4_v3": {
+    "w80_20_q8rs": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 4.338,
+        "rtf": 0.00362,
+        "realtime_x": 276.1,
+        "wer": 18.71,
+        "cer": 6.99
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 4.338,
+        "rtf": 0.00362,
+        "realtime_x": 276.1,
+        "wer": 15.12,
+        "cer": 3.96
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 4.338,
+        "rtf": 0.00362,
+        "realtime_x": 276.1,
+        "wer": 13.03,
+        "cer": 2.99
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 11.137,
+        "rtf": 0.00361,
+        "realtime_x": 277.4,
+        "wer": 16.2,
+        "cer": 5.65
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 11.137,
+        "rtf": 0.00361,
+        "realtime_x": 277.4,
+        "wer": 13.77,
+        "cer": 3.76
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 11.137,
+        "rtf": 0.00361,
+        "realtime_x": 277.4,
+        "wer": 13.49,
+        "cer": 3.44
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.35,
+        "rtf": 0.00368,
+        "realtime_x": 271.4,
+        "wer": 40.88,
+        "cer": 19.96,
+        "brand_hits": 13,
+        "brand_total": 28,
+        "brand_recall_pct": 46.4
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.918,
+        "rtf": 0.00341,
+        "realtime_x": 293.7,
+        "wer": 3.63,
+        "cer": 1.27
+      }
+    },
+    "w80_20_q4": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.157,
+        "rtf": 0.00264,
+        "realtime_x": 379.4,
+        "wer": 19.71,
+        "cer": 7.47
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.157,
+        "rtf": 0.00264,
+        "realtime_x": 379.4,
+        "wer": 15.69,
+        "cer": 4.28
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.157,
+        "rtf": 0.00264,
+        "realtime_x": 379.4,
+        "wer": 14.12,
+        "cer": 3.48
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.489,
+        "rtf": 0.00275,
+        "realtime_x": 363.9,
+        "wer": 17.46,
+        "cer": 6.04
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.489,
+        "rtf": 0.00275,
+        "realtime_x": 363.9,
+        "wer": 14.97,
+        "cer": 4.11
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.489,
+        "rtf": 0.00275,
+        "realtime_x": 363.9,
+        "wer": 14.71,
+        "cer": 3.82
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.136,
+        "rtf": 0.0031,
+        "realtime_x": 322.5,
+        "wer": 43.4,
+        "cer": 21.65,
+        "brand_hits": 13,
+        "brand_total": 28,
+        "brand_recall_pct": 46.4
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.621,
+        "rtf": 0.00315,
+        "realtime_x": 317.8,
+        "wer": 3.91,
+        "cer": 1.41
+      }
+    },
+    "w65_35_q8rs": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.457,
+        "rtf": 0.00289,
+        "realtime_x": 346.5,
+        "wer": 18.55,
+        "cer": 7.05
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.457,
+        "rtf": 0.00289,
+        "realtime_x": 346.5,
+        "wer": 14.76,
+        "cer": 3.91
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.457,
+        "rtf": 0.00289,
+        "realtime_x": 346.5,
+        "wer": 12.77,
+        "cer": 3.09
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.714,
+        "rtf": 0.00282,
+        "realtime_x": 354.5,
+        "wer": 16.71,
+        "cer": 5.76
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.714,
+        "rtf": 0.00282,
+        "realtime_x": 354.5,
+        "wer": 14.19,
+        "cer": 3.81
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.714,
+        "rtf": 0.00282,
+        "realtime_x": 354.5,
+        "wer": 13.8,
+        "cer": 3.48
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.089,
+        "rtf": 0.00297,
+        "realtime_x": 336.5,
+        "wer": 40.72,
+        "cer": 19.96,
+        "brand_hits": 13,
+        "brand_total": 28,
+        "brand_recall_pct": 46.4
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.516,
+        "rtf": 0.00306,
+        "realtime_x": 327.3,
+        "wer": 3.54,
+        "cer": 1.26
+      }
+    },
+    "w65_35_q4": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.367,
+        "rtf": 0.00281,
+        "realtime_x": 355.8,
+        "wer": 20.19,
+        "cer": 7.47
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.367,
+        "rtf": 0.00281,
+        "realtime_x": 355.8,
+        "wer": 16.1,
+        "cer": 4.27
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.367,
+        "rtf": 0.00281,
+        "realtime_x": 355.8,
+        "wer": 14.31,
+        "cer": 3.45
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.879,
+        "rtf": 0.00287,
+        "realtime_x": 347.9,
+        "wer": 17.83,
+        "cer": 6.03
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.879,
+        "rtf": 0.00287,
+        "realtime_x": 347.9,
+        "wer": 15.24,
+        "cer": 4.05
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.879,
+        "rtf": 0.00287,
+        "realtime_x": 347.9,
+        "wer": 14.98,
+        "cer": 3.78
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.073,
+        "rtf": 0.00293,
+        "realtime_x": 341.5,
+        "wer": 44.81,
+        "cer": 22.23,
+        "brand_hits": 13,
+        "brand_total": 28,
+        "brand_recall_pct": 46.4
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.465,
+        "rtf": 0.00301,
+        "realtime_x": 332.1,
+        "wer": 4.2,
+        "cer": 1.51
+      }
+    },
+    "w50_50_q8rs": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.337,
+        "rtf": 0.00279,
+        "realtime_x": 359.0,
+        "wer": 18.71,
+        "cer": 7.17
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.337,
+        "rtf": 0.00279,
+        "realtime_x": 359.0,
+        "wer": 14.86,
+        "cer": 3.99
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.337,
+        "rtf": 0.00279,
+        "realtime_x": 359.0,
+        "wer": 13.09,
+        "cer": 3.19
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.984,
+        "rtf": 0.00291,
+        "realtime_x": 343.8,
+        "wer": 16.77,
+        "cer": 5.85
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.984,
+        "rtf": 0.00291,
+        "realtime_x": 343.8,
+        "wer": 14.21,
+        "cer": 3.88
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.984,
+        "rtf": 0.00291,
+        "realtime_x": 343.8,
+        "wer": 13.87,
+        "cer": 3.56
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.241,
+        "rtf": 0.00339,
+        "realtime_x": 295.2,
+        "wer": 41.67,
+        "cer": 20.19,
+        "brand_hits": 13,
+        "brand_total": 28,
+        "brand_recall_pct": 46.4
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.439,
+        "rtf": 0.00299,
+        "realtime_x": 334.6,
+        "wer": 3.69,
+        "cer": 1.32
+      }
+    },
+    "w50_50_q4": {
+      "id100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.42,
+        "rtf": 0.00286,
+        "realtime_x": 350.2,
+        "wer": 19.98,
+        "cer": 7.47
+      },
+      "id100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.42,
+        "rtf": 0.00286,
+        "realtime_x": 350.2,
+        "wer": 15.79,
+        "cer": 4.19
+      },
+      "id100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 3.42,
+        "rtf": 0.00286,
+        "realtime_x": 350.2,
+        "wer": 14.18,
+        "cer": 3.46
+      },
+      "id291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.481,
+        "rtf": 0.00275,
+        "realtime_x": 364.2,
+        "wer": 17.52,
+        "cer": 6.04
+      },
+      "id291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.481,
+        "rtf": 0.00275,
+        "realtime_x": 364.2,
+        "wer": 14.97,
+        "cer": 4.07
+      },
+      "id291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 8.481,
+        "rtf": 0.00275,
+        "realtime_x": 364.2,
+        "wer": 14.85,
+        "cer": 3.86
+      },
+      "yod47": {
+        "clips": 47,
+        "audio_sec": 366.4,
+        "compute_sec": 1.068,
+        "rtf": 0.00291,
+        "realtime_x": 343.1,
+        "wer": 44.65,
+        "cer": 22.04,
+        "brand_hits": 10,
+        "brand_total": 28,
+        "brand_recall_pct": 35.7
+      },
+      "en200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 3.332,
+        "rtf": 0.0029,
+        "realtime_x": 345.3,
+        "wer": 4.05,
+        "cer": 1.47
+      }
+    }
+  },
+  "beam_search_v4": {
+    "v4_q8rs": {
+      "b1": {
+        "id291_nw": {
+          "wer": 14.07,
+          "cer": 3.92,
+          "sec": 9.461,
+          "rtx": 326.5
+        },
+        "yod47": {
+          "wer": 39.78,
+          "cer": 19.33,
+          "sec": 1.144,
+          "rtx": 320.3,
+          "brand": "15/28"
+        },
+        "en200": {
+          "wer": 3.63,
+          "cer": 1.27,
+          "sec": 3.431,
+          "rtx": 335.4
+        }
+      },
+      "b4": {
+        "id291_nw": {
+          "wer": 13.71,
+          "cer": 3.75,
+          "sec": 9.077,
+          "rtx": 340.3
+        },
+        "yod47": {
+          "wer": 40.57,
+          "cer": 19.28,
+          "sec": 1.163,
+          "rtx": 315.0,
+          "brand": "15/28"
+        },
+        "en200": {
+          "wer": 3.57,
+          "cer": 1.24,
+          "sec": 3.583,
+          "rtx": 321.1
+        }
+      },
+      "b8": {
+        "id291_nw": {
+          "wer": 13.65,
+          "cer": 3.73,
+          "sec": 9.075,
+          "rtx": 340.4
+        },
+        "yod47": {
+          "wer": 40.41,
+          "cer": 19.31,
+          "sec": 1.171,
+          "rtx": 312.9,
+          "brand": "15/28"
+        },
+        "en200": {
+          "wer": 3.54,
+          "cer": 1.23,
+          "sec": 3.554,
+          "rtx": 323.8
+        }
+      }
+    },
+    "v4_q4": {
+      "b1": {
+        "id291_nw": {
+          "wer": 15.42,
+          "cer": 4.29,
+          "sec": 8.674,
+          "rtx": 356.1
+        },
+        "yod47": {
+          "wer": 43.24,
+          "cer": 21.68,
+          "sec": 1.124,
+          "rtx": 326.0,
+          "brand": "13/28"
+        },
+        "en200": {
+          "wer": 3.97,
+          "cer": 1.41,
+          "sec": 3.612,
+          "rtx": 318.6
+        }
+      },
+      "b4": {
+        "id291_nw": {
+          "wer": 15.2,
+          "cer": 4.17,
+          "sec": 8.995,
+          "rtx": 343.4
+        },
+        "yod47": {
+          "wer": 42.45,
+          "cer": 21.29,
+          "sec": 1.16,
+          "rtx": 315.9,
+          "brand": "14/28"
+        },
+        "en200": {
+          "wer": 3.88,
+          "cer": 1.41,
+          "sec": 3.494,
+          "rtx": 329.3
+        }
+      },
+      "b8": {
+        "id291_nw": {
+          "wer": 15.14,
+          "cer": 4.15,
+          "sec": 8.908,
+          "rtx": 346.8
+        },
+        "yod47": {
+          "wer": 42.3,
+          "cer": 21.26,
+          "sec": 1.154,
+          "rtx": 317.5,
+          "brand": "14/28"
+        },
+        "en200": {
+          "wer": 3.88,
+          "cer": 1.4,
+          "sec": 3.526,
+          "rtx": 326.3
+        }
+      }
+    }
+  },
+  "selection_note": "Selected pure v4 (v4_ep00.nemo, Epoch 1) for both q8rs and q4: single clean checkpoint, best ID100 (12.20% no-dig), best YODAS3 clean (39.78% q8rs / 43.24% q4), and best brand recall (15/28 = 53.6% q8rs / 13/28 = 46.4% q4). w80_20 soup slightly edged ID291 numwords (13.77% vs 14.07% q8rs, 14.97% vs 15.42% q4) at the cost of YODAS3 and brand recall."
+}

@@ -5,6 +5,7 @@
 
 Indonesian-first and bilingual (ID + EN) Speech-to-Text models built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine:
 - **Tier 1 Tiny (ID)**: `arbo-tstt-id-tiny-v0.3.q8.tstt` (13.94 MB, cased + punct + digits) and `arbo-tstt-id-tiny.q8.tstt` (v0.2, 13.94 MB, lowercase, 13M params, Conformer-CTC).
+- **Tier 2 Accurate Bilingual v4 (ID + EN, recommended)**: `arbo-tstt-id-en-accurate-v4.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 443.31 h training).
 - **Tier 2 Accurate Bilingual v3 (ID + EN)**: `arbo-tstt-id-en-accurate-v3.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC).
 
 This project lives separately from `E:\test\test-asr` (Cactus Whistle `.cact`) so both runtimes can be developed and benchmarked independently.
@@ -17,7 +18,9 @@ Benchmark references in `id_rows.json` were cleaned on 2026-12-26 after finding 
 
 | Runtime and Model | Size (MB) | Compute (4t) | RTF / Speed | WER / CER (digits) | WER / CER (numwords) | Output |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `tstt` `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (114M, ID+EN) | 111.49 MB | 9.55 s | 0.0080 (125.4x RT) | **19.87% / 7.27%** | **15.94% / 4.19%** | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (114M, ID+EN, v0.4.0) | 111.49 MB | **3.44 s** | **0.0029 (348.7x RT)** | **18.08% / 6.99%** | **14.60% / 4.03%** | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v4.q4.tstt` (114M, ID+EN, v0.4.0) | 62.54 MB | 3.58 s | 0.0030 (334.6x RT) | 19.82% / 7.52% | 16.10% / 4.45% | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (114M, ID+EN) | 111.49 MB | 9.55 s | 0.0080 (125.4x RT) | 19.87% / 7.27% | 15.94% / 4.19% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v3.q4.tstt` (114M, ID+EN) | 62.54 MB | 8.45 s | 0.0071 (141.7x RT) | 20.82% / 7.69% | 16.77% / 4.58% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v2.q8rs.tstt` (114M, ID+EN) | 111.49 MB | 9.59 s | 0.0080 (125.0x RT) | 20.23% / 7.79% | 16.36% / 4.54% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v2.q4.tstt` (114M, ID+EN) | 62.54 MB | 8.60 s | 0.0072 (139.3x RT) | 21.24% / 8.26% | 16.98% / 4.94% | lowercase |
@@ -35,7 +38,9 @@ Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` b
 
 | Model | Size (MB) | Compute (4t) | Speed | WER / CER (digits) | WER / CER (numwords) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `arbo-tstt-id-en-accurate-v3.q8rs.tstt` | 111.49 MB | 22.53 s | 137.1x RT | **17.16% / 5.98%** | **14.59% / 4.05%** |
+| `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (v0.4.0) | 111.49 MB | **9.31 s** | **331.9x RT** | **16.39% / 5.72%** | **14.07% / 3.92%** |
+| `arbo-tstt-id-en-accurate-v4.q4.tstt` (v0.4.0) | 62.54 MB | **8.61 s** | **358.9x RT** | 17.83% / 6.18% | 15.42% / 4.29% |
+| `arbo-tstt-id-en-accurate-v3.q8rs.tstt` | 111.49 MB | 22.53 s | 137.1x RT | 17.16% / 5.98% | 14.59% / 4.05% |
 | `arbo-tstt-id-en-accurate-v3.q4.tstt` | 62.54 MB | 20.82 s | 148.4x RT | 18.64% / 6.30% | 16.08% / 4.36% |
 | `arbo-tstt-id-en-accurate-v2.q8rs.tstt` | 111.49 MB | 25.74 s | 120.0x RT | 17.58% / 6.39% | 15.02% / 4.39% |
 | `arbo-tstt-id-en-accurate-v2.q4.tstt` | 62.54 MB | 22.66 s | 136.3x RT | 18.80% / 6.74% | 16.18% / 4.71% |
@@ -44,9 +49,9 @@ Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` b
 | `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` | 14.17 MB | 8.76 s | 352.8x RT | 24.94% / 7.18% | 23.69% / 6.68% (no-dig) |
 | `arbo-tstt-id-tiny-v0.2.q8.tstt` | 13.94 MB | 8.74 s | 353.6x RT | 24.44% / 8.22% | 21.46% / 5.92% (no-dig) |
 
-On the digit-free subset, `v3.q8rs` scores **14.25% / 3.40%** on 86/100 FLEURS 100c clips and **14.30% / 3.77%** on 266/291 FLEURS 291c clips; `v3.q4` scores **15.02% / 3.70%** (86/100) and **15.87% / 4.11%** (266/291).
+On the digit-free subset, `v4.q8rs` scores **12.20% / 3.00%** on 86/100 FLEURS 100c clips and **13.58% / 3.54%** on 266/291 FLEURS 291c clips; `v4.q4` scores **14.12% / 3.53%** (86/100) and **15.07% / 3.91%** (266/291). (Head-to-head on `tstt v0.4.0 avx512+vnni` 4t, `v3.q8rs` scores **14.25% / 3.38%** on 86/100 and **14.46% / 3.75%** on 266/291; earlier v1-v3 tables above used `tstt v0.2.0 avx2`.)
 
-> **Note on the `digits` vs `numwords` gap (v1/v2/v3):** The bilingual 1,024-token SentencePiece tokenizer used by `arbo-tstt-id-en-accurate` v1/v2/v3 does not include Arabic digit tokens `0-9` (they encode as `<unk>`). As a result, the model outputs spoken Indonesian number words (e.g., `dua ribu sepuluh`, `seribu empat ratus`), while raw FLEURS references write digits (`2010`, `1.400`). In the `digits` column, even correct spoken numbers are counted as full word/character errors, inflating WER by roughly **+3.9 pp on 100c** (14/100 digit clips, several duplicated) and **+2.6 pp on 291c** (25/291 digit clips). For real-world digit formatting without retraining, apply Indonesian ITN (number-words to digits) in the app/WASM layer. Use `numwords` or the digit-free subset for true acoustic accuracy. (Raw FLEURS references also contain minor unit mojibake such as `kmâ²` / `kmA2`.)
+> **Note on the `digits` vs `numwords` gap (v1/v2/v3/v4):** The bilingual 1,024-token SentencePiece tokenizer used by `arbo-tstt-id-en-accurate` v1/v2/v3/v4 does not include Arabic digit tokens `0-9` (they encode as `<unk>`). As a result, the model outputs spoken Indonesian number words (e.g., `dua ribu sepuluh`, `seribu empat ratus`), while raw FLEURS references write digits (`2010`, `1.400`). In the `digits` column, even correct spoken numbers are counted as full word/character errors, inflating WER by roughly **+3.5 to +3.9 pp on 100c** (14/100 digit clips, several duplicated) and **+2.3 to +2.6 pp on 291c** (25/291 digit clips). For real-world digit formatting without retraining, apply Indonesian ITN (number-words to digits) in the app/WASM layer. Use `numwords` or the digit-free subset for true acoustic accuracy. (Raw FLEURS references also contain minor unit mojibake such as `kmâ²` / `kmA2`.)
 
 With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`), `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` records **29.63% WER** / **8.25% CER** on the 291-clip FLEURS ID val.
 
@@ -59,13 +64,42 @@ With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`)
 | YODAS3 Brand/UMKM (55c, excluded) | 54.22% (11/55) | 53.01% (12/55) | **51.05% (13/55)** | 56.48% (9/55) | 55.27% (11/55) | **53.92% (11/55)** |
 | LibriSpeech EN (200c) | 3.83% / 1.40% | 3.77% / 1.55% | **3.74% / 1.37%** | 4.14% / 1.58% | 3.97% / 1.78% | **3.97% / 1.52%** |
 
+#### Head-to-Head v3 vs v4 & CTC Prefix Beam Search (`tstt v0.4.0 avx512+vnni`, 4t)
+
+All rows below were measured on the exact same `tstt v0.4.0 avx512+vnni` binary (4 threads, commit `fc98f78` / PR #18).
+
+| Suite | v3 q8rs | v4 q8rs | v3 q4 | v4 q4 |
+| :--- | :--- | :--- | :--- | :--- |
+| FLEURS ID 100c (no-dig, 86c) | 14.25% / 3.38% | **12.20% / 3.00%** | 15.28% / 3.87% | **14.12% / 3.53%** |
+| FLEURS ID 100c (numwords) | 15.84% / 4.16% | **14.60% / 4.03%** | 16.87% / 4.68% | **16.10% / 4.45%** |
+| FLEURS ID 291c (no-dig, 266c) | 14.46% / 3.75% | **13.58% / 3.54%** | 15.82% / 4.10% | **15.07% / 3.91%** |
+| FLEURS ID 291c (numwords) | 14.79% / 4.05% | **14.07% / 3.92%** | 16.00% / 4.33% | **15.42% / 4.29%** |
+| YODAS3 Clean (47c) | 44.81% / 21.47% | **39.78% / 19.33%** | 45.91% / 22.25% | **43.24% / 21.68%** |
+| Brand Recall (28 valid) | 12/28 (42.9%) | **15/28 (53.6%)** | 10/28 (35.7%) | **13/28 (46.4%)** |
+| LibriSpeech EN (200c) | 3.71% / 1.33% | **3.63% / 1.27%** | **3.91%** / 1.51% | 3.97% / **1.41%** |
+
+Opt-in CTC prefix beam search (`--beam N`, `tstt` PR #18) on `v4`:
+
+| Model | Beam | ID 291c (numwords) | YODAS3 Clean (47c) | Brand (28) | EN 200c |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `v4.q8rs` | 1 (greedy) | 14.07% / 3.92% (9.46 s) | **39.78%** / 19.33% (1.14 s) | 15/28 | 3.63% / 1.27% (3.43 s) |
+| `v4.q8rs` | 4 | 13.71% / 3.75% (9.08 s) | 40.57% / **19.28%** (1.16 s) | 15/28 | 3.57% / 1.24% (3.58 s) |
+| `v4.q8rs` | 8 | **13.65% / 3.73%** (9.07 s) | 40.41% / 19.31% (1.17 s) | 15/28 | **3.54% / 1.23%** (3.55 s) |
+| `v4.q4` | 1 (greedy) | 15.42% / 4.29% (8.67 s) | 43.24% / 21.68% (1.12 s) | 13/28 | 3.97% / 1.41% (3.61 s) |
+| `v4.q4` | 4 | 15.20% / 4.17% (8.99 s) | 42.45% / 21.29% (1.16 s) | **14/28** | **3.88%** / 1.41% (3.49 s) |
+| `v4.q4` | 8 | **15.14% / 4.15%** (8.91 s) | **42.30% / 21.26%** (1.15 s) | **14/28** | **3.88% / 1.40%** (3.53 s) |
+
+Full report including weighted soup sweep (`w80_20`, `w65_35`, `w50_50`) and training metadata: `models/bi_champ_v4/eval_report_bilingual_v4.json`.
+
 #### Audited Clean YODAS3 Conversational Subset (47/55 Clips, 2026-12-27)
 
 On 2026-12-27, auditing `yodas3_brand_eval_whisper.jsonl` (55c) revealed 8 objectively corrupted reference rows (6 clips with `cps < 3.0` such as Whisper hallucinations `"terima kasih"` / `"hai"` on foreign audio, 1 subtitle credit `"Sub indo by broth3rmax"`, and 1 gibberish row `"maknet area pokemon give back kingdom yes makna"`). On the clean 47-clip subset (`models/yodas3_clean_eval.json`, `tstt v0.4.0 avx512+vnni`, 4t; brand recall scored only on the 28 clips where `brand_kw` or alias `lpg`/`elpiji` appears in the reference):
 
 | Model | Size | Clean YODAS3 (47c) WER / CER | Brand Recall (28 valid) | Speed (4t) |
 | :--- | :--- | :--- | :--- | :--- |
-| `arbo-tstt-id-en-accurate-v3.q8rs.tstt` | 111.49 MB | **44.81% / 21.47%** | **12/28 (42.9%)** | 158.8x RT |
+| `arbo-tstt-id-en-accurate-v4.q8rs.tstt` | 111.49 MB | **39.78% / 19.33%** | **15/28 (53.6%)** | 330.1x RT |
+| `arbo-tstt-id-en-accurate-v4.q4.tstt` | 62.54 MB | 43.24% / 21.68% | 13/28 (46.4%) | 331.6x RT |
+| `arbo-tstt-id-en-accurate-v3.q8rs.tstt` | 111.49 MB | 44.81% / 21.47% | 12/28 (42.9%) | 158.8x RT |
 | `arbo-tstt-id-en-accurate-v3.q4.tstt` | 62.54 MB | 45.91% / 22.25% | 10/28 (35.7%) | 257.7x RT |
 | `arbo-tstt-id-en-accurate-v2.q8rs.tstt` | 111.49 MB | 45.28% / 21.70% | 11/28 (39.3%) | 109.4x RT |
 | `arbo-tstt-id-en-accurate.q8rs.tstt` (v1) | 111.49 MB | 46.70% / 22.30% | 9/28 (32.1%) | 110.4x RT |

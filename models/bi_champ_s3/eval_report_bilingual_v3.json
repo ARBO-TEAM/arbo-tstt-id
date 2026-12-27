@@ -1,0 +1,183 @@
+{
+  "model": "arbo-tstt-id-en-accurate-v3",
+  "base_model": "nvidia/parakeet-tdt_ctc-110m",
+  "parent_model": "arbo-tstt-id-en-accurate-v2 (s2_ep01.nemo, rescued from v1 folded-BN q8rs)",
+  "training_recipe": {
+    "method": "pure-CTC continuation with frozen BatchNorm (--freeze-bn)",
+    "stage_1": "2 epochs, lr 4e-5 -> 2e-6, 40,262 clips (80.41h), selected ep01 (val_wer=0.1063)",
+    "stage_2": "2 epochs, lr 2.5e-5 -> 1e-6, 70,240 clips (113.30h: 39,978 GS2 Whisper + 12,000 CV11 + 2x FLEURS ID + 2x YODAS v3 0000 clean + 8,000 LibriSpeech EN), selected ep01 (val_wer=0.1016)",
+    "stage_3": "2 epochs, lr 1.5e-5 -> 5e-7, 94,086 clips (148.77h: 39,978 GS2 Whisper + 29,750 ALL CV11 + 2x FLEURS ID + 2x YODAS v3 0000+0001 pure ID + 8,000 LibriSpeech EN), selected ep01 (val_wer=0.1008, val_loss=10.2779)",
+    "hardware": "local NVIDIA GeForce RTX 5060 Ti 16 GB (0 Colab CU)",
+    "eval_leakage_check": "path_overlap=0, vid_overlap=0, text_overlap=0 across all 4 eval suites",
+    "tokenizer_check": "1024/1024 exact match vs v1/v2, 0.0000% unk on 2000 train rows",
+    "malay_leakage_fix": "stripped 7 Malay videos (90 clips) from espnet/yodas3 shard 0001 before Stage 3"
+  },
+  "artifacts": {
+    "q8rs_tstt_bytes": 111485060,
+    "q4_tstt_bytes": 62537718
+  },
+  "license": "cc-by-4.0",
+  "datasets": [
+    "speechcolab/gigaspeech2",
+    "google/fleurs",
+    "evanarlian/common_voice_11_0_id_filtered",
+    "openslr/librispeech_asr",
+    "espnet/yodas3"
+  ],
+  "results": {
+    "v3_q8rs": {
+      "fleurs_id_100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 9.553,
+        "rtf": 0.00798,
+        "realtime_x": 125.4,
+        "wer": 0.1987,
+        "cer": 0.0727
+      },
+      "fleurs_id_100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 9.553,
+        "rtf": 0.00798,
+        "realtime_x": 125.4,
+        "wer": 0.1425,
+        "cer": 0.034
+      },
+      "fleurs_id_100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 9.553,
+        "rtf": 0.00798,
+        "realtime_x": 125.4,
+        "wer": 0.1594,
+        "cer": 0.0419
+      },
+      "fleurs_id_291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 22.527,
+        "rtf": 0.00729,
+        "realtime_x": 137.1,
+        "wer": 0.1716,
+        "cer": 0.0598
+      },
+      "fleurs_id_291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 22.527,
+        "rtf": 0.00729,
+        "realtime_x": 137.1,
+        "wer": 0.143,
+        "cer": 0.0377
+      },
+      "fleurs_id_291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 22.527,
+        "rtf": 0.00729,
+        "realtime_x": 137.1,
+        "wer": 0.1459,
+        "cer": 0.0405
+      },
+      "yodas3_brand_55": {
+        "clips": 55,
+        "audio_sec": 421.26,
+        "compute_sec": 4.31,
+        "rtf": 0.01023,
+        "realtime_x": 97.7,
+        "wer": 0.5105,
+        "cer": 0.27,
+        "brand_hits": 13,
+        "brand_total": 55,
+        "brand_recall": 0.2364
+      },
+      "librispeech_en_200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 9.086,
+        "rtf": 0.0079,
+        "realtime_x": 126.6,
+        "wer": 0.0374,
+        "cer": 0.0137
+      }
+    },
+    "v3_q4": {
+      "fleurs_id_100_digits": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 8.452,
+        "rtf": 0.00706,
+        "realtime_x": 141.7,
+        "wer": 0.2082,
+        "cer": 0.0769
+      },
+      "fleurs_id_100_nodig": {
+        "clips": 86,
+        "audio_sec": 1197.84,
+        "compute_sec": 8.452,
+        "rtf": 0.00706,
+        "realtime_x": 141.7,
+        "wer": 0.1502,
+        "cer": 0.037
+      },
+      "fleurs_id_100_numwords": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 8.452,
+        "rtf": 0.00706,
+        "realtime_x": 141.7,
+        "wer": 0.1677,
+        "cer": 0.0458
+      },
+      "fleurs_id_291_digits": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 20.816,
+        "rtf": 0.00674,
+        "realtime_x": 148.4,
+        "wer": 0.1864,
+        "cer": 0.063
+      },
+      "fleurs_id_291_nodig": {
+        "clips": 266,
+        "audio_sec": 3088.92,
+        "compute_sec": 20.816,
+        "rtf": 0.00674,
+        "realtime_x": 148.4,
+        "wer": 0.1587,
+        "cer": 0.0411
+      },
+      "fleurs_id_291_numwords": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 20.816,
+        "rtf": 0.00674,
+        "realtime_x": 148.4,
+        "wer": 0.1608,
+        "cer": 0.0436
+      },
+      "yodas3_brand_55": {
+        "clips": 55,
+        "audio_sec": 421.26,
+        "compute_sec": 3.223,
+        "rtf": 0.00765,
+        "realtime_x": 130.7,
+        "wer": 0.5392,
+        "cer": 0.2853,
+        "brand_hits": 11,
+        "brand_total": 55,
+        "brand_recall": 0.2
+      },
+      "librispeech_en_200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 8.151,
+        "rtf": 0.00708,
+        "realtime_x": 141.2,
+        "wer": 0.0397,
+        "cer": 0.0152
+      }
+    }
+  }
+}

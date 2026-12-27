@@ -4,27 +4,28 @@
 **Pretrained Weights (Hugging Face)**: https://huggingface.co/arbo-team/arbo-tstt-id
 
 Indonesian-first and bilingual (ID + EN) Speech-to-Text models built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine:
-- **Tier 1 Tiny (ID)**: `arbo-tstt-id-tiny.q8.tstt` (13.9 MB, 13M params, Conformer-CTC).
-- **Tier 2 Accurate Bilingual (ID + EN)**: `arbo-tstt-id-en-accurate.q4.tstt` (59.6 MiB Q4) and `arbo-tstt-id-en-accurate.q8rs.tstt` (106.3 MiB Q8RS, 114M params, FastConformer).
+- **Tier 1 Tiny (ID)**: `arbo-tstt-id-tiny-v0.3.q8.tstt` (13.94 MB, cased + punct + digits) and `arbo-tstt-id-tiny.q8.tstt` (v0.2, 13.94 MB, lowercase, 13M params, Conformer-CTC).
+- **Tier 2 Accurate Bilingual v3 (ID + EN)**: `arbo-tstt-id-en-accurate-v3.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC).
 
 This project lives separately from `E:\test\test-asr` (Cactus Whistle `.cact`) so both runtimes can be developed and benchmarked independently.
 
 ## Benchmark Results (Measured on AMD Ryzen 5 7600, WSL2 Ubuntu-2)
 
-### Indonesian Head-to-Head (100 FLEURS ID Clips = 1,197.84 s / 20 min audio)
+### Indonesian Head-to-Head (100 FLEURS ID Clips = 1,197.84 s / 20 min audio, 4t)
 
-Benchmark references in `id_rows.json` were cleaned on 2026-12-26 after finding 2 corrupted rows (`row[6]` and `row[40]`) containing appended `\t` pipe-separated character transcripts and mojibake (`klã¶cker` -> `klöcker`). All locally available `tstt` models were re-measured on the exact same cleaned suite with 4 CPU threads (lowercase, punctuation stripped, digits preserved).
+Benchmark references in `id_rows.json` were cleaned on 2026-12-26 after finding 2 corrupted rows (`row[6]` and `row[40]`) containing appended `\t` pipe-separated character transcripts and mojibake (`klã¶cker` -> `klöcker`). All locally available `tstt` models were measured on the exact same cleaned suite with 4 CPU threads.
 
-| Runtime and Model | Size (MB) | Compute (4t) | RTF / Speed | ID WER | ID CER | No-Digit WER / CER | Output |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `tstt` `arbo-tstt-id-tiny-v0.2.q8.tstt` (13M, 16 ep, 110k GS2 + 3x FLEURS) | 13.94 MB | 3.58 s | 0.0030 (335.1x RT) | 25.05% | 9.31% | 19.38% / 5.24% | lowercase |
-| `tstt` `arbo-tstt-id-tiny-v0.3-v2enc-6ep.q8.tstt` (13M, 6 ep, CV11 + FLEURS) | 13.94 MB | 3.50 s | 0.0029 (342.0x RT) | 31.29% | 9.94% | 27.79% / 7.81% | cased + punct + digits |
-| `tstt` `arbo-tstt-id-tiny-v0.3-gs2-20k.q8rs.tstt` (13M, 8 ep, 20k GS2 + CV11) | 14.17 MB | 3.55 s | 0.0030 (337.5x RT) | 27.01% | 8.24% | 22.79% / 6.60% | cased + punct + digits |
-| `tstt` `arbo-tstt-id-tiny-v0.3-gs2-40k.q8.tstt` (13M, 6 ep, 40k GS2 + CV11) | 13.94 MB | 3.61 s | 0.0030 (331.6x RT) | 25.58% | 7.76% | 21.44% / 6.25% | cased + punct + digits |
-| `tstt` `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` (13M, 6 ep, 40k GS2 + CV11) | 14.17 MB | 3.40 s | 0.0028 (352.6x RT) | 25.58% | 7.76% | 21.44% / 6.25% | cased + punct + digits |
-| `tstt` `arbo-tstt-id-en-accurate.q4.tstt` (114M, ID+EN) | 62.54 MB | 7.80 s | 0.0065 (153.6x RT) | 23.31% | 8.36% | 17.52% / 4.43% | lowercase |
-| `tstt` `arbo-tstt-id-en-accurate.q8rs.tstt` (114M, ID+EN) | 111.49 MB | 9.32 s | 0.0078 (128.6x RT) | 22.25% | 7.90% | 16.43% / 3.89% | lowercase |
-| `tstt` `arbo-tstt-id-accurate-ep3-ctc.q8.tstt` (114M, ID) | 110.83 MB | 7.55 s | 0.0063 (158.6x RT) | 18.66% | 7.77% | 13.35% / 3.97% | lowercase |
+| Runtime and Model | Size (MB) | Compute (4t) | RTF / Speed | WER / CER (digits) | WER / CER (numwords) | Output |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `tstt` `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (114M, ID+EN) | 111.49 MB | 9.55 s | 0.0080 (125.4x RT) | **19.87% / 7.27%** | **15.94% / 4.19%** | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v3.q4.tstt` (114M, ID+EN) | 62.54 MB | 8.45 s | 0.0071 (141.7x RT) | 20.82% / 7.69% | 16.77% / 4.58% | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v2.q8rs.tstt` (114M, ID+EN) | 111.49 MB | 9.59 s | 0.0080 (125.0x RT) | 20.23% / 7.79% | 16.36% / 4.54% | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v2.q4.tstt` (114M, ID+EN) | 62.54 MB | 8.60 s | 0.0072 (139.3x RT) | 21.24% / 8.26% | 16.98% / 4.94% | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate.q8rs.tstt` (v1, 114M, ID+EN) | 111.49 MB | 9.32 s | 0.0078 (128.6x RT) | 22.25% / 7.90% | 18.42% / 4.80% | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate.q4.tstt` (v1, 114M, ID+EN) | 62.54 MB | 7.80 s | 0.0065 (153.6x RT) | 23.31% / 8.36% | 19.45% / 5.35% | lowercase |
+| `tstt` `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` (13M, 40k GS2 + CV11) | 14.17 MB | **3.40 s** | **0.0028 (352.6x RT)** | 25.58% / 7.76% | 21.44% / 6.25% (no-dig) | cased + punct + digits |
+| `tstt` `arbo-tstt-id-tiny-v0.3-gs2-40k.q8.tstt` (13M, 40k GS2 + CV11) | 13.94 MB | 3.61 s | 0.0030 (331.6x RT) | 25.58% / 7.76% | 21.44% / 6.25% (no-dig) | cased + punct + digits |
+| `tstt` `arbo-tstt-id-tiny-v0.2.q8.tstt` (13M, 110k GS2 + 3x FLEURS) | 13.94 MB | 3.58 s | 0.0030 (335.1x RT) | 25.05% / 9.31% | 19.38% / 5.24% (no-dig) | lowercase |
 
 Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` because those weights are not present locally):
 - Cactus `whistle-id-v7-soup50.cact` (55.15M, 29.35 MB): 15.586 s, 0.0130 (76.9x RT), Peak RSS 110.6 MiB, legacy WER 30.86% / CER 11.84%.
@@ -32,19 +33,29 @@ Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` b
 
 ### Full Hugging Face FLEURS ID Validation (291 Clips = 3,088.92 s, 4t)
 
-Re-measured with the same normalized scorer (lowercase, punctuation stripped, digits preserved; earlier README `21.46%` for `tiny-v0.2` matched the no-digit subset exactly):
+| Model | Size (MB) | Compute (4t) | Speed | WER / CER (digits) | WER / CER (numwords) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `arbo-tstt-id-en-accurate-v3.q8rs.tstt` | 111.49 MB | 22.53 s | 137.1x RT | **17.16% / 5.98%** | **14.59% / 4.05%** |
+| `arbo-tstt-id-en-accurate-v3.q4.tstt` | 62.54 MB | 20.82 s | 148.4x RT | 18.64% / 6.30% | 16.08% / 4.36% |
+| `arbo-tstt-id-en-accurate-v2.q8rs.tstt` | 111.49 MB | 25.74 s | 120.0x RT | 17.58% / 6.39% | 15.02% / 4.39% |
+| `arbo-tstt-id-en-accurate-v2.q4.tstt` | 62.54 MB | 22.66 s | 136.3x RT | 18.80% / 6.74% | 16.18% / 4.71% |
+| `arbo-tstt-id-en-accurate.q8rs.tstt` (v1) | 111.49 MB | 22.84 s | 135.3x RT | 19.48% / 6.56% | 16.90% / 4.63% |
+| `arbo-tstt-id-en-accurate.q4.tstt` (v1) | 62.54 MB | 19.98 s | 154.6x RT | 21.04% / 7.06% | 18.58% / 5.19% |
+| `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` | 14.17 MB | 8.76 s | 352.8x RT | 24.94% / 7.18% | 23.69% / 6.68% (no-dig) |
+| `arbo-tstt-id-tiny-v0.2.q8.tstt` | 13.94 MB | 8.74 s | 353.6x RT | 24.44% / 8.22% | 21.46% / 5.92% (no-dig) |
 
-| Model | Size (MB) | Compute (4t) | Speed | WER (norm) | CER (norm) | No-Digit WER / CER |
+On the digit-free subset, `v3.q8rs` scores **14.25% / 3.40%** on 86/100 FLEURS 100c clips and **14.30% / 3.77%** on 266/291 FLEURS 291c clips; `v3.q4` scores **15.02% / 3.70%** (86/100) and **15.87% / 4.11%** (266/291).
+
+With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`), `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` records **29.63% WER** / **8.25% CER** on the 291-clip FLEURS ID val.
+
+### Bilingual & Conversational Progression (v1 -> v2 -> v3, 4t)
+
+| Suite | v1 q8rs | v2 q8rs | v3 q8rs | v1 q4 | v2 q4 | v3 q4 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `arbo-tstt-id-tiny-v0.2.q8.tstt` | 13.94 MB | 8.74 s | 353.6x RT | 24.44% | 8.22% | 21.46% / 5.92% |
-| `arbo-tstt-id-tiny-v0.3-v2enc-6ep.q8.tstt` | 13.94 MB | 8.97 s | 344.3x RT | 31.10% | 9.22% | 29.99% / 8.43% |
-| `arbo-tstt-id-tiny-v0.3-gs2-20k.q8rs.tstt` | 14.17 MB | 8.70 s | 355.2x RT | 26.39% | 7.65% | 25.14% / 7.07% |
-| `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` | 14.17 MB | 8.76 s | 352.8x RT | 24.94% | 7.18% | 23.69% / 6.68% |
-| `arbo-tstt-id-en-accurate.q4.tstt` | 62.54 MB | 19.98 s | 154.6x RT | 21.04% | 7.06% | 18.27% / 4.90% |
-| `arbo-tstt-id-en-accurate.q8rs.tstt` | 111.49 MB | 22.84 s | 135.3x RT | 19.48% | 6.56% | 16.59% / 4.33% |
-| `arbo-tstt-id-accurate-ep3-ctc.q8.tstt` | 110.83 MB | 19.47 s | 158.6x RT | 17.61% | 6.39% | 14.62% / 4.16% |
-
-With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`), `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` records **29.63% WER** / **8.25% CER** on the 291-clip FLEURS ID val. Previous bilingual report (`models/eval_report_bilingual.json`) on 200-clip LibriSpeech EN clean val: `arbo-tstt-id-en-accurate.q8rs.tstt` = **3.86% WER** / **1.40% CER**.
+| FLEURS ID 100c (numwords) | 18.42% / 4.80% | 16.36% / 4.54% | **15.94% / 4.19%** | 19.45% / 5.35% | 16.98% / 4.94% | **16.77% / 4.58%** |
+| FLEURS ID 291c (numwords) | 16.90% / 4.63% | 15.02% / 4.39% | **14.59% / 4.05%** | 18.58% / 5.19% | 16.18% / 4.71% | **16.08% / 4.36%** |
+| YODAS3 Brand/UMKM (55c, excluded) | 54.22% (11/55) | 53.01% (12/55) | **51.05% (13/55)** | 56.48% (9/55) | 55.27% (11/55) | **53.92% (11/55)** |
+| LibriSpeech EN (200c) | 3.83% / 1.40% | 3.77% / 1.55% | **3.74% / 1.37%** | 4.14% / 1.58% | 3.97% / 1.78% | **3.97% / 1.52%** |
 
 ### English Baseline (100 EN LibriSpeech Clips = 690.67 s)
 
@@ -53,8 +64,8 @@ With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`)
 | Cactus `whistle-id-v6-soup50.cact` (55.15M, ID+EN) | 29.35 MB | 299.2 ms | 9.108 s | 0.0132 (75.8x RT) | 118.1 MiB | 7.39% |
 | `tstt` `tiny.q8.tstt` 1 thread (13M, EN) | 13.8 MB | 0.5 ms | 5.864 s | 0.0085 (117.8x RT) | 25.7 MiB | 4.20% |
 | `tstt` `tiny.q8.tstt` 4 threads (13M, EN) | 13.8 MB | 0.4 ms | 1.997 s | 0.0029 (345.9x RT) | 28.7 MiB | 4.20% |
-| `tstt` `arbo-tstt-id-en-accurate.q8rs.tstt` (114M, ID+EN, 4t) | 106.3 MiB | — | 5.68 s | 0.0082 (121.5x RT) | 126.5 MiB | 4.69% (1.54% CER) |
-| `tstt` `arbo-tstt-id-en-accurate.q4.tstt` (114M, ID+EN, 4t) | 59.6 MiB | — | 5.52 s | 0.0080 (125.2x RT) | 139.0 MiB | 5.22% (1.53% CER) |
+| `tstt` `arbo-tstt-id-en-accurate.q8rs.tstt` (v1, 114M, 4t) | 106.3 MiB | — | 5.68 s | 0.0082 (121.5x RT) | 126.5 MiB | 4.69% (1.54% CER) |
+| `tstt` `arbo-tstt-id-en-accurate.q4.tstt` (v1, 114M, 4t) | 59.6 MiB | — | 5.52 s | 0.0080 (125.2x RT) | 139.0 MiB | 5.22% (1.53% CER) |
 
 ## Hard Compatibility Constraints (`spelabs-ai/tstt` `tools/convert.py`)
 
@@ -73,10 +84,13 @@ Any Indonesian checkpoint trained here must preserve these exact NeMo parameters
 - `configs/`: NeMo training YAML and tokenizer configs.
 - `scripts/`: Manifest converters, evaluation harnesses, and `.tstt` benchmarks.
 - `notebooks/`: Colab L4/A100 training notebooks.
-- `models/`: Local `.nemo` and `.tstt` artifacts (gitignored).
+- `models/`: Local `.nemo` and `.tstt` artifacts (gitignored) and evaluation JSON reports.
 - `data/`: NeMo JSONL manifests (gitignored).
 
-## Attribution
+## Attribution & License
 
 - Engine: [spelabs-ai/tstt](https://github.com/spelabs-ai/tstt) (MIT License)
 - Base pretrained weights: NVIDIA NeMo (`nvidia/stt_en_conformer_ctc_small`, `nvidia/parakeet-tdt_ctc-110m`, CC-BY-4.0)
+- Training datasets: [speechcolab/gigaspeech2](https://huggingface.co/datasets/speechcolab/gigaspeech2), [google/fleurs](https://huggingface.co/datasets/google/fleurs), [evanarlian/common_voice_11_0_id_filtered](https://huggingface.co/datasets/evanarlian/common_voice_11_0_id_filtered), [boringtaskai/common_voice_13_0_id](https://huggingface.co/datasets/boringtaskai/common_voice_13_0_id), [openslr/librispeech_asr](https://huggingface.co/datasets/openslr/librispeech_asr), [espnet/yodas3](https://huggingface.co/datasets/espnet/yodas3) (CC-BY-4.0)
+- Indonesian pseudo-labeling: `openai/whisper-large-v3-turbo` (MIT License)
+- Modified weights & `.tstt` packaging: ARBO-TEAM (CC-BY-4.0)

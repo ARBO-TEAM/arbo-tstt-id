@@ -1,0 +1,555 @@
+{
+  "model": "arbo-tstt-id-en-acc-v2-local",
+  "base_model": "nvidia/parakeet-tdt_ctc-110m",
+  "tstt_commit": "5eed51e4e6d3b7278af74605c788ce6fa3137336",
+  "config": {
+    "init_ckpt": "/mnt/e/test/arbo-tstt-id/models/bi_champ_s2/s2_ep01.nemo",
+    "tokenizer_dir": "/root/arbo-bi-acc-v2-local/tokenizer_ep0",
+    "work_dir": "/root/arbo-bi-acc-v2-local",
+    "out_dir": "/root/arbo-bi-champ-s3/out",
+    "tstt_src": "/root/tstt-src",
+    "tstt_bin": "/root/tstt-bench/tstt",
+    "baseline_tstt": "/mnt/e/test/arbo-tstt-id/models/bi_champ_s2/s2_ep01.q8rs.tstt",
+    "gs2_manifest": "/root/arbo-tiny-v3-work/manifests/gs2_id_whisper_v3_turbo_punct.jsonl",
+    "cv11_manifest": "/root/arbo-tiny-v3-work/manifests/cv11_id_train.jsonl",
+    "fleurs_train_manifest": "/root/arbo-tiny-v3-work/manifests/fleurs_id_train.jsonl",
+    "yodas_train_manifest": "/root/yodas3-probe/manifests/yodas3_0000_0001_pure.jsonl",
+    "yodas_eval_manifest": "/root/yodas3-probe/manifests/yodas3_brand_eval_whisper.jsonl",
+    "en_train_manifest": "/root/arbo-bi-acc-v2-local/manifests/libri_en_train_8k.jsonl",
+    "val_id_manifest": "/root/arbo-tiny-v3-work/manifests/val_id_manifest.json",
+    "val_en_manifest": "/root/arbo-bi-acc-v2-local/manifests/val_en_200.json",
+    "fleurs_bench_json": "/root/tstt-bench/id_rows.json",
+    "max_gs2": 39978,
+    "max_cv11": 29750,
+    "fleurs_upsample": 2,
+    "yodas_upsample": 2,
+    "en_upsample": 1,
+    "bucket_size": 256,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "precision": "bf16-mixed",
+    "num_workers": 4,
+    "epochs": 2,
+    "lr": 1.5e-05,
+    "min_lr": 5e-07,
+    "warmup_steps": 200,
+    "tstt_threads": 4,
+    "seed": 42,
+    "freeze_bn": true,
+    "smoke_test": false,
+    "smoke_cap": 64
+  },
+  "runtime": {
+    "device_name": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_mib": 16310,
+    "accelerator": "gpu",
+    "precision": "bf16-mixed",
+    "batch_size": 16,
+    "grad_accum": 2,
+    "effective_batch_size": 32,
+    "num_workers": 4
+  },
+  "dataset_counts": {
+    "gs2_id": 39978,
+    "cv11_id": 29750,
+    "fleurs_id_train_base": 2058,
+    "fleurs_id_train_upsampled": 4116,
+    "yodas3_clean_base": 6121,
+    "yodas3_clean_excluded_eval": 0,
+    "yodas3_clean_upsampled": 12242,
+    "libri_en_train_base": 8000,
+    "libri_en_train_upsampled": 8000,
+    "train_total": 94086,
+    "val_id": 291,
+    "val_en": 200,
+    "val_combined_total": 491,
+    "details": {
+      "gs2_id": {
+        "raw": 39978,
+        "kept": 39978,
+        "skipped_missing": 0,
+        "skipped_excluded": 0,
+        "skipped_duration": 0,
+        "skipped_text": 0
+      },
+      "cv11_id": {
+        "raw": 29750,
+        "kept": 29750,
+        "skipped_missing": 0,
+        "skipped_excluded": 0,
+        "skipped_duration": 0,
+        "skipped_text": 0
+      },
+      "fleurs_id_train": {
+        "raw": 2058,
+        "kept": 2058,
+        "skipped_missing": 0,
+        "skipped_excluded": 0,
+        "skipped_duration": 0,
+        "skipped_text": 0
+      },
+      "yodas3_clean_id": {
+        "raw": 6121,
+        "kept": 6121,
+        "skipped_missing": 0,
+        "skipped_excluded": 0,
+        "skipped_duration": 0,
+        "skipped_text": 0
+      },
+      "libri_en_train": {
+        "raw": 8000,
+        "kept": 8000,
+        "skipped_missing": 0,
+        "skipped_excluded": 0,
+        "skipped_duration": 0,
+        "skipped_text": 0
+      },
+      "val_id_norm": {
+        "raw": 291,
+        "kept": 291,
+        "skipped_missing": 0,
+        "skipped_excluded": 0,
+        "skipped_duration": 0,
+        "skipped_text": 0
+      },
+      "val_en": {
+        "raw": 200,
+        "kept": 200,
+        "skipped_missing": 0,
+        "skipped_excluded": 0,
+        "skipped_duration": 0,
+        "skipped_text": 0
+      }
+    }
+  },
+  "epoch_history": [
+    {
+      "epoch": 0,
+      "val_wer": 0.1013,
+      "val_loss": 10.3418,
+      "epoch_sec": 1726.4,
+      "steps": 5881,
+      "it_per_s": 3.41,
+      "peak_vram_mib": 5838.4
+    },
+    {
+      "epoch": 1,
+      "val_wer": 0.1008,
+      "val_loss": 10.2779,
+      "epoch_sec": 1719.3,
+      "steps": 5881,
+      "it_per_s": 3.42,
+      "peak_vram_mib": 5829.3
+    }
+  ],
+  "soup_checkpoints": [
+    {
+      "path": "arbo-tstt-id-en-acc-v2-local-epoch=01-val_wer=0.1008.ckpt",
+      "val_wer": 0.1008
+    },
+    {
+      "path": "arbo-tstt-id-en-acc-v2-local-epoch=00-val_wer=0.1013.ckpt",
+      "val_wer": 0.1013
+    }
+  ],
+  "artifacts": {
+    "nemo_path": "/root/arbo-bi-champ-s3/out/arbo-tstt-id-en-acc-v2-local.nemo",
+    "nemo_bytes": 459253760,
+    "q8_tstt_bytes": 110825718,
+    "q8rs_tstt_bytes": 111485060,
+    "q4_tstt_bytes": 62537718
+  },
+  "eval": {
+    "baseline": {
+      "model_file": "s2_ep01.q8rs.tstt",
+      "fleurs_id_100": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 10.341,
+        "rtf": 0.00863,
+        "realtime_x": 115.8,
+        "wer": 0.1636,
+        "cer": 0.0432,
+        "samples": [
+          {
+            "ref": "telepon satelit biasanya bukan merupakan pengganti telepon seluler karena anda harus berada di luar ruangan dengan jarak pandang yang jelas ke satelit untuk menelepon",
+            "hyp": "telepon satelit biasanya bukan merupakan pengganti telepon seluler karena anda harus berada di luar ruangan dengan jarak pandang yang jelas ke satelet untuk menelepon"
+          },
+          {
+            "ref": "argentina dikenal memiliki salah satu tim polo dan pemain terbaik di dunia",
+            "hyp": "argentina dikenal memiliki salah satu timolo dan pemain terbaik di dunia"
+          },
+          {
+            "ref": "saat anda menelepon seseorang yang jaraknya ribuan mil maka anda menggunakan satelit",
+            "hyp": "saat anda menilai kon seseorang diajararahnya ribuuan l maka anda menggunakan saat lit"
+          },
+          {
+            "ref": "seiring waktu ketika populasi baru mulai beradaptasi dengan lingkungan barunya mereka tampaknya semakin berkurang seperti populasi lain",
+            "hyp": "seiring waktu ketika populasi baru mulai beradaptasi dengan lingkungan barunya mereka tampaknya semakin berkurang seperti populasi lain"
+          },
+          {
+            "ref": "pilihan yang makin populer bagi mereka yang merencanakan tunda kuliah yaitu melancong dan belajar",
+            "hyp": "pilihan yang makin populer bagi mereka yang merencanakan tundak kuliah yaitu melancong dan belajar"
+          }
+        ]
+      },
+      "fleurs_id_val": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 24.698,
+        "rtf": 0.008,
+        "realtime_x": 125.1,
+        "wer": 0.1502,
+        "cer": 0.0417,
+        "samples": [
+          {
+            "ref": "ini adalah cep kelima martelly dalam empat tahun",
+            "hyp": "ini adalah cp kelima mararteli dalam empat tahun"
+          },
+          {
+            "ref": "anda dapat melihat piramidanya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukan mulai",
+            "hyp": "anda dapat melihat piramindannya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukukan dimulai"
+          },
+          {
+            "ref": "walau ada tiga orang di dalam rumah yang ditabrak mobil tak satu pun yang cedera",
+            "hyp": "walau ada tiga orang di dalam rumah yang dabrak mobil tak sat pun yang cederaak"
+          },
+          {
+            "ref": "sebagian besar distrik dilayani oleh bus coaster jepang kecil yang nyaman dan kokoh",
+            "hyp": "sebagian besar distrik dilayani oleh bus kuster jepang kecil yang nyamman dan kokoh"
+          },
+          {
+            "ref": "dari seribu empat ratus orang yang disurvei sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan persen sejak tahun dua ribu delapan",
+            "hyp": "dari seribu empat ratus orang yang disurbai sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan sejak tahun dua ribu delapan"
+          }
+        ]
+      },
+      "yodas3_brand_55": {
+        "clips": 55,
+        "audio_sec": 421.26,
+        "compute_sec": 4.219,
+        "rtf": 0.01002,
+        "realtime_x": 99.8,
+        "wer": 0.5301,
+        "cer": 0.274,
+        "samples": [
+          {
+            "ref": "martabat telur",
+            "hyp": "marta pak telur"
+          },
+          {
+            "ref": "terima kasih",
+            "hyp": "pca p buka lapak dan lain lain setelah sektion"
+          },
+          {
+            "ref": "aku belinya di martabak bangka guys",
+            "hyp": "aku blaknya dia merartabak bangk guys"
+          },
+          {
+            "ref": "menu babi di gofood ini",
+            "hyp": "menu babi di gulfood ini"
+          },
+          {
+            "ref": "terima kasih kepada ibu minus aku dekatan di sipcom yang telah memberi sambutan dan memperbaikan sepertua",
+            "hyp": "terima kasih kepada ibuung minung sela dengan hariimpo yang telah memberi samutan dan memperfatas untuk"
+          }
+        ],
+        "brand_kw_hits": 12,
+        "brand_kw_total": 55,
+        "brand_kw_recall": 0.2182
+      },
+      "librispeech_en_200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 10.581,
+        "rtf": 0.0092,
+        "realtime_x": 108.7,
+        "wer": 0.0377,
+        "cer": 0.0134,
+        "samples": [
+          {
+            "ref": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future",
+            "hyp": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future"
+          },
+          {
+            "ref": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did",
+            "hyp": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did"
+          },
+          {
+            "ref": "hurstwood walked the floor mentally arranging the chief points of his situation",
+            "hyp": "hurstwood walked to the floor mentally arranging the chief points of his situation"
+          },
+          {
+            "ref": "he also thought of his managerial position",
+            "hyp": "he also thought of his managerial position"
+          },
+          {
+            "ref": "how would the papers talk about it",
+            "hyp": "how would the papers talk about it"
+          }
+        ]
+      }
+    },
+    "after_q8rs": {
+      "model_file": "arbo-tstt-id-en-acc-v2-local.q8rs.tstt",
+      "fleurs_id_100": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 8.114,
+        "rtf": 0.00677,
+        "realtime_x": 147.6,
+        "wer": 0.1553,
+        "cer": 0.0409,
+        "samples": [
+          {
+            "ref": "telepon satelit biasanya bukan merupakan pengganti telepon seluler karena anda harus berada di luar ruangan dengan jarak pandang yang jelas ke satelit untuk menelepon",
+            "hyp": "telepon satelit biasanya bukan merupakan pengganti telepon seluler karena anda harus berada di luar ruangan dengan jarak pandang yang jelas ke satelit untuk menelepon"
+          },
+          {
+            "ref": "argentina dikenal memiliki salah satu tim polo dan pemain terbaik di dunia",
+            "hyp": "argentina dikenal memiliki salah satu timolo dan pemain terbaik di dunia"
+          },
+          {
+            "ref": "saat anda menelepon seseorang yang jaraknya ribuan mil maka anda menggunakan satelit",
+            "hyp": "saat anda meneli kon seseorang diajararahnya ribuuan l maka anda menggunakan saat lit"
+          },
+          {
+            "ref": "seiring waktu ketika populasi baru mulai beradaptasi dengan lingkungan barunya mereka tampaknya semakin berkurang seperti populasi lain",
+            "hyp": "seiring waktu ketika populasi baru mulai beradaptasi dengan lingkungan barunya mereka tampaknya semakin berkurang seperti populasi lain"
+          },
+          {
+            "ref": "pilihan yang makin populer bagi mereka yang merencanakan tunda kuliah yaitu melancong dan belajar",
+            "hyp": "pilihan yang makin populer bagi mereka yang merencanakan tundak kuliah yaitu melancong dan belajar"
+          }
+        ]
+      },
+      "fleurs_id_val": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 21.248,
+        "rtf": 0.00688,
+        "realtime_x": 145.4,
+        "wer": 0.1471,
+        "cer": 0.0408,
+        "samples": [
+          {
+            "ref": "ini adalah cep kelima martelly dalam empat tahun",
+            "hyp": "ini adalah cp kelima mararteli dalam empat tahun"
+          },
+          {
+            "ref": "anda dapat melihat piramidanya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukan mulai",
+            "hyp": "anda dapat melihat piramindanya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukukan dimulai"
+          },
+          {
+            "ref": "walau ada tiga orang di dalam rumah yang ditabrak mobil tak satu pun yang cedera",
+            "hyp": "walau ada tiga orang di dalam rumah yang ditaabrak mobil tak satu pun yang cederaak"
+          },
+          {
+            "ref": "sebagian besar distrik dilayani oleh bus coaster jepang kecil yang nyaman dan kokoh",
+            "hyp": "sebagian besar distrik dilayani oleh bus kuster jepang kecil yang nyaman dan kokoh"
+          },
+          {
+            "ref": "dari seribu empat ratus orang yang disurvei sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan persen sejak tahun dua ribu delapan",
+            "hyp": "dari seribu empat ratus orang yang disurbai sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan sejak tahun dua ribu delapan"
+          }
+        ]
+      },
+      "yodas3_brand_55": {
+        "clips": 55,
+        "audio_sec": 421.26,
+        "compute_sec": 2.986,
+        "rtf": 0.00709,
+        "realtime_x": 141.1,
+        "wer": 0.5226,
+        "cer": 0.273,
+        "samples": [
+          {
+            "ref": "martabat telur",
+            "hyp": "m pak telur"
+          },
+          {
+            "ref": "terima kasih",
+            "hyp": "p pjs buka lapak dan lain lain setelah sektion"
+          },
+          {
+            "ref": "aku belinya di martabak bangka guys",
+            "hyp": "aku blaknya dia merartaak bangk guys"
+          },
+          {
+            "ref": "menu babi di gofood ini",
+            "hyp": "menu babi di gulfood ini"
+          },
+          {
+            "ref": "terima kasih kepada ibu minus aku dekatan di sipcom yang telah memberi sambutan dan memperbaikan sepertua",
+            "hyp": "terima kasih kepada ibuung minung sela dengan hariimpo yang telah memberi samutan dan memperfalaas untuk"
+          }
+        ],
+        "brand_kw_hits": 11,
+        "brand_kw_total": 55,
+        "brand_kw_recall": 0.2
+      },
+      "librispeech_en_200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 8.072,
+        "rtf": 0.00702,
+        "realtime_x": 142.5,
+        "wer": 0.0377,
+        "cer": 0.0134,
+        "samples": [
+          {
+            "ref": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future",
+            "hyp": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future"
+          },
+          {
+            "ref": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did",
+            "hyp": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did"
+          },
+          {
+            "ref": "hurstwood walked the floor mentally arranging the chief points of his situation",
+            "hyp": "hurstwood walked to the floor mentally arranging the chief points of his situation"
+          },
+          {
+            "ref": "he also thought of his managerial position",
+            "hyp": "he also thought of his managerial position"
+          },
+          {
+            "ref": "how would the papers talk about it",
+            "hyp": "how would the papers talk about it"
+          }
+        ]
+      }
+    },
+    "after_q4": {
+      "model_file": "arbo-tstt-id-en-acc-v2-local.q4.tstt",
+      "fleurs_id_100": {
+        "clips": 100,
+        "audio_sec": 1197.84,
+        "compute_sec": 8.055,
+        "rtf": 0.00672,
+        "realtime_x": 148.7,
+        "wer": 0.1739,
+        "cer": 0.0471,
+        "samples": [
+          {
+            "ref": "telepon satelit biasanya bukan merupakan pengganti telepon seluler karena anda harus berada di luar ruangan dengan jarak pandang yang jelas ke satelit untuk menelepon",
+            "hyp": "telepon satelit biasanya bukan merupakan pengganti telepon seluler karena anda harus berada di luar ruangan dengan jarak pandang yang jelas ke satelit untuk menyelepon"
+          },
+          {
+            "ref": "argentina dikenal memiliki salah satu tim polo dan pemain terbaik di dunia",
+            "hyp": "argentina dikenal memiliki salah satu timolo dan pemain terbaik di dunia"
+          },
+          {
+            "ref": "saat anda menelepon seseorang yang jaraknya ribuan mil maka anda menggunakan satelit",
+            "hyp": "saat anda menilai kon sesiorang bijararnya ribuuan l maka anda menggunakan sat l"
+          },
+          {
+            "ref": "seiring waktu ketika populasi baru mulai beradaptasi dengan lingkungan barunya mereka tampaknya semakin berkurang seperti populasi lain",
+            "hyp": "seiring waktu ketika populasi baru mulai beradaptasi dengan lingkungan barunya mereka tampaknya semakin berkurang seperti populasi lain"
+          },
+          {
+            "ref": "pilihan yang makin populer bagi mereka yang merencanakan tunda kuliah yaitu melancong dan belajar",
+            "hyp": "pilihan yang makin populer bagi mereka yang merencanakan tundak kuliah yaitu melancong dan belajar"
+          }
+        ]
+      },
+      "fleurs_id_val": {
+        "clips": 291,
+        "audio_sec": 3088.92,
+        "compute_sec": 20.434,
+        "rtf": 0.00662,
+        "realtime_x": 151.2,
+        "wer": 0.1612,
+        "cer": 0.0441,
+        "samples": [
+          {
+            "ref": "ini adalah cep kelima martelly dalam empat tahun",
+            "hyp": "ini adalah cp gima mareli dalam empat tahun"
+          },
+          {
+            "ref": "anda dapat melihat piramidanya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukan mulai",
+            "hyp": "anda dapat melihat piramindannya dalam gelap dan anda dapat melihatnya diam diam sebelum pertunjukukan dimulai"
+          },
+          {
+            "ref": "walau ada tiga orang di dalam rumah yang ditabrak mobil tak satu pun yang cedera",
+            "hyp": "walau ada tiga orang di dalam rumah yang ditaabrak mobil tak satu pun yang sedederaak"
+          },
+          {
+            "ref": "sebagian besar distrik dilayani oleh bus coaster jepang kecil yang nyaman dan kokoh",
+            "hyp": "sebagian besar distrik dilayani oleh bus klaster jepang kecil yang nyaman dan pgoh"
+          },
+          {
+            "ref": "dari seribu empat ratus orang yang disurvei sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan persen sejak tahun dua ribu delapan",
+            "hyp": "dari seribu empat ratus orang yang disurvei sebelum pemilihan federal tahun dua ribu sepuluh mereka yang menentang australia menjadi republik tumbuh sebesar delapan sejak tahun dua ribu delapan"
+          }
+        ]
+      },
+      "yodas3_brand_55": {
+        "clips": 55,
+        "audio_sec": 421.26,
+        "compute_sec": 3.037,
+        "rtf": 0.00721,
+        "realtime_x": 138.7,
+        "wer": 0.5377,
+        "cer": 0.2826,
+        "samples": [
+          {
+            "ref": "martabat telur",
+            "hyp": "m pak telur"
+          },
+          {
+            "ref": "terima kasih",
+            "hyp": "pc ps bukanuka la dan lain lain setelah sektion"
+          },
+          {
+            "ref": "aku belinya di martabak bangka guys",
+            "hyp": "aku blaitnya dia merartaak bangkk guys"
+          },
+          {
+            "ref": "menu babi di gofood ini",
+            "hyp": "menubabi di gulfood ini"
+          },
+          {
+            "ref": "terima kasih kepada ibu minus aku dekatan di sipcom yang telah memberi sambutan dan memperbaikan sepertua",
+            "hyp": "terima kasih pada ibuung minung sela denganimpo yang telah memberi samutan dan berfalaas untuk"
+          }
+        ],
+        "brand_kw_hits": 11,
+        "brand_kw_total": 55,
+        "brand_kw_recall": 0.2
+      },
+      "librispeech_en_200": {
+        "clips": 200,
+        "audio_sec": 1150.63,
+        "compute_sec": 7.917,
+        "rtf": 0.00688,
+        "realtime_x": 145.3,
+        "wer": 0.0414,
+        "cer": 0.0154,
+        "samples": [
+          {
+            "ref": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future",
+            "hyp": "he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future"
+          },
+          {
+            "ref": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did",
+            "hyp": "he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did"
+          },
+          {
+            "ref": "hurstwood walked the floor mentally arranging the chief points of his situation",
+            "hyp": "hurstwood walked to the floor mentally arranging the chief points of his situation"
+          },
+          {
+            "ref": "he also thought of his managerial position",
+            "hyp": "he also thought of his managerial position"
+          },
+          {
+            "ref": "how would the papers talk about it",
+            "hyp": "how would the papers talk about it"
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_sec": 3717.6
+}

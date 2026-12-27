@@ -1,0 +1,240 @@
+{
+  "model": "arbo-tstt-id-en-v3",
+  "base_model": "nvidia/parakeet-tdt_ctc-110m",
+  "init_nemo": null,
+  "tstt_commit": "5eed51e4e6d3b7278af74605c788ce6fa3137336",
+  "vocab_size": 2048,
+  "whisper_relabel": true,
+  "whisper_relabel_en": false,
+  "whisper_model": "openai/whisper-large-v3-turbo",
+  "whisper_batch_size": 64,
+  "whisper_stats_id": {
+    "total": 34983,
+    "kept": 34983,
+    "dropped_duration": 0,
+    "dropped_empty_or_short": 0,
+    "dropped_chars_per_sec": 0,
+    "dropped_repetition": 0,
+    "dropped_error": 0,
+    "elapsed_sec": 0.0,
+    "source": "cache_local"
+  },
+  "whisper_stats_en": {
+    "total": 0,
+    "kept": 0,
+    "dropped_duration": 0,
+    "dropped_empty_or_short": 0,
+    "dropped_chars_per_sec": 0,
+    "dropped_repetition": 0,
+    "dropped_error": 0,
+    "elapsed_sec": 0.0,
+    "source": "disabled_raw_en"
+  },
+  "soup_checkpoints": [
+    "arbo-tstt-id-en-v3-epoch=02-val_loss=0.0000.ckpt",
+    "arbo-tstt-id-en-v3-epoch=01-val_loss=0.0000.ckpt",
+    "arbo-tstt-id-en-v3-epoch=00-val_loss=0.0000.ckpt"
+  ],
+  "ctc_loss_weight": 0.35,
+  "epochs": 3,
+  "lr": 0.0005,
+  "min_lr": 1e-05,
+  "warmup_steps": 800,
+  "smoke_test": false,
+  "gpu": {
+    "tier": "L4",
+    "name": "NVIDIA L4",
+    "vram_mib": 22563,
+    "batch_size": 16,
+    "grad_accum": 4,
+    "precision": "bf16-mixed",
+    "num_workers": 6,
+    "whisper_batch_size": 64
+  },
+  "dataset_counts": {
+    "gs2_id_clean": 34983,
+    "cv_id_base": 5041,
+    "cv_id_upsampled": 5041,
+    "fleurs_id_train_base": 2429,
+    "fleurs_id_train_upsampled": 9716,
+    "fleurs_ms_train_base": 2473,
+    "fleurs_ms_train_upsampled": 2473,
+    "librispeech_en_train": 0,
+    "train_bilingual_total": 52213,
+    "val_id": 341,
+    "val_en": 0,
+    "val_bilingual_total": 341
+  },
+  "artifacts": {
+    "nemo_soup_bytes": 466657280,
+    "tdt_q8_bytes": 120348103,
+    "tdt_q8rs_bytes": 121044120,
+    "tdt_q4_bytes": 71826631,
+    "ctc_q8_bytes": 111365964,
+    "ctc_q8rs_bytes": 112029444,
+    "ctc_q4_bytes": 62844492
+  },
+  "eval": {
+    "tdt_q8rs": {
+      "model_file": "arbo-tstt-id-en-v3-tdt.q8rs.tstt",
+      "fleurs_id": {
+        "clips": 341,
+        "audio_sec": 3967.92,
+        "compute_sec": 23.744,
+        "rtf": 0.00598,
+        "realtime_x": 167.1,
+        "wer_punct": 0.942,
+        "cer_punct": 0.6368,
+        "wer_norm": 0.9458,
+        "cer_norm": 0.617,
+        "samples": [
+          {
+            "ref": "Ini adalah CEP kelima Martelly dalam empat tahun.",
+            "hyp": "Ini ini adalah unk eally Chee Clemente dalam ratah. Hakti. W"
+          },
+          {
+            "ref": "Anda dapat melihat piramidanya dalam gelap dan Anda dapat melihatnya diam-diam sebelum pertunjukan mulai.",
+            "hyp": "Namun, Anda akan dapat mematainnya dalam landaran paham di seluruh pecuwi. W"
+          },
+          {
+            "ref": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak satu pun yang cedera.",
+            "hyp": "Walau Waldarnalo yang dapat memilih pada satu bulan yang beragam."
+          },
+          {
+            "ref": "Sebagian besar distrik dilayani oleh Bus Coaster Jepang kecil yang nyaman dan kokoh.",
+            "hyp": "Sebagai simbas di seluruh di dunia, Eblar, dan Cilandia dan Kolofa.."
+          },
+          {
+            "ref": "Dari 1.400 orang yang disurvei sebelum pemilihan federal tahun 2010, mereka yang menentang Australia menjadi republik tumbuh sebesar 8 persen sejak tahun 2008.",
+            "hyp": "Darrisbuti orang yang disebut di bawah pilpir dan debat tersebut. Mereka, yang menang raya dan ribuan bashlan dan syarat di luar pantai. PS"
+          }
+        ]
+      },
+      "librispeech_en": {
+        "clips": 0,
+        "error": "missing manifest: /content/arbo-bi-v3-work/manifests/val_en_manifest.json"
+      }
+    },
+    "tdt_q4": {
+      "model_file": "arbo-tstt-id-en-v3-tdt.q4.tstt",
+      "fleurs_id": {
+        "clips": 341,
+        "audio_sec": 3967.92,
+        "compute_sec": 24.913,
+        "rtf": 0.00628,
+        "realtime_x": 159.3,
+        "wer_punct": 0.9454,
+        "cer_punct": 0.6416,
+        "wer_norm": 0.9469,
+        "cer_norm": 0.6227,
+        "samples": [
+          {
+            "ref": "Ini adalah CEP kelima Martelly dalam empat tahun.",
+            "hyp": "Ini adalah unk ee adalah unk, Che unk Celmery telah mematah. Haji. W"
+          },
+          {
+            "ref": "Anda dapat melihat piramidanya dalam gelap dan Anda dapat melihatnya diam-diam sebelum pertunjukan mulai.",
+            "hyp": "Namun, Anda akan dapat mematainya dalam landaran paham di dalam perjekul. Ini."
+          },
+          {
+            "ref": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak satu pun yang cedera.",
+            "hyp": "Walau Waldargal Rizko, satu bulan yang beragam."
+          },
+          {
+            "ref": "Sebagian besar distrik dilayani oleh Bus Coaster Jepang kecil yang nyaman dan kokoh.",
+            "hyp": "Sebagai bunga besar di Rizo Wiskarhon Cilhmon Coe unk e unk."
+          },
+          {
+            "ref": "Dari 1.400 orang yang disurvei sebelum pemilihan federal tahun 2010, mereka yang menentang Australia menjadi republik tumbuh sebesar 8 persen sejak tahun 2008.",
+            "hyp": "Darrisbuti orang yang disebut. Bambil, Rabu, Rusia, Krah yang menang raya menjadi ribuan bashlan dan syarat di luar pantai. Hal."
+          }
+        ]
+      },
+      "librispeech_en": {
+        "clips": 0,
+        "error": "missing manifest: /content/arbo-bi-v3-work/manifests/val_en_manifest.json"
+      }
+    },
+    "ctc_q8rs": {
+      "model_file": "arbo-tstt-id-en-v3-ctc.q8rs.tstt",
+      "fleurs_id": {
+        "clips": 341,
+        "audio_sec": 3967.92,
+        "compute_sec": 21.956,
+        "rtf": 0.00553,
+        "realtime_x": 180.7,
+        "wer_punct": 0.8632,
+        "cer_punct": 0.8156,
+        "wer_norm": 0.8212,
+        "cer_norm": 0.8193,
+        "samples": [
+          {
+            "ref": "Ini adalah CEP kelima Martelly dalam empat tahun.",
+            "hyp": "Ini G dalam."
+          },
+          {
+            "ref": "Anda dapat melihat piramidanya dalam gelap dan Anda dapat melihatnya diam-diam sebelum pertunjukan mulai.",
+            "hyp": "Anda dapat dalam dan Anda dapat sebelum di."
+          },
+          {
+            "ref": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak satu pun yang cedera.",
+            "hyp": "W adalah orang di yang di mobil yang."
+          },
+          {
+            "ref": "Sebagian besar distrik dilayani oleh Bus Coaster Jepang kecil yang nyaman dan kokoh.",
+            "hyp": "S di oleh kecil yang dan."
+          },
+          {
+            "ref": "Dari 1.400 orang yang disurvei sebelum pemilihan federal tahun 2010, mereka yang menentang Australia menjadi republik tumbuh sebesar 8 persen sejak tahun 2008.",
+            "hyp": "Dia orang yang mereka yang men menjadi."
+          }
+        ]
+      },
+      "librispeech_en": {
+        "clips": 0,
+        "error": "missing manifest: /content/arbo-bi-v3-work/manifests/val_en_manifest.json"
+      }
+    },
+    "ctc_q4": {
+      "model_file": "arbo-tstt-id-en-v3-ctc.q4.tstt",
+      "fleurs_id": {
+        "clips": 341,
+        "audio_sec": 3967.92,
+        "compute_sec": 23.156,
+        "rtf": 0.00584,
+        "realtime_x": 171.4,
+        "wer_punct": 0.8785,
+        "cer_punct": 0.8377,
+        "wer_norm": 0.8378,
+        "cer_norm": 0.8416,
+        "samples": [
+          {
+            "ref": "Ini adalah CEP kelima Martelly dalam empat tahun.",
+            "hyp": "Ini dalam."
+          },
+          {
+            "ref": "Anda dapat melihat piramidanya dalam gelap dan Anda dapat melihatnya diam-diam sebelum pertunjukan mulai.",
+            "hyp": "Anda dapat dalam dan Anda di di."
+          },
+          {
+            "ref": "Walau ada tiga orang di dalam rumah yang ditabrak mobil, tak satu pun yang cedera.",
+            "hyp": "W adalah orang di yang di."
+          },
+          {
+            "ref": "Sebagian besar distrik dilayani oleh Bus Coaster Jepang kecil yang nyaman dan kokoh.",
+            "hyp": "S di oleh kecil yang yang dan."
+          },
+          {
+            "ref": "Dari 1.400 orang yang disurvei sebelum pemilihan federal tahun 2010, mereka yang menentang Australia menjadi republik tumbuh sebesar 8 persen sejak tahun 2008.",
+            "hyp": "Dia yang mereka yang men menjadi."
+          }
+        ]
+      },
+      "librispeech_en": {
+        "clips": 0,
+        "error": "missing manifest: /content/arbo-bi-v3-work/manifests/val_en_manifest.json"
+      }
+    }
+  },
+  "elapsed_sec": 3817.3
+}

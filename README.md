@@ -46,6 +46,8 @@ Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` b
 
 On the digit-free subset, `v3.q8rs` scores **14.25% / 3.40%** on 86/100 FLEURS 100c clips and **14.30% / 3.77%** on 266/291 FLEURS 291c clips; `v3.q4` scores **15.02% / 3.70%** (86/100) and **15.87% / 4.11%** (266/291).
 
+> **Note on the `digits` vs `numwords` gap (v1/v2/v3):** The bilingual 1,024-token SentencePiece tokenizer used by `arbo-tstt-id-en-accurate` v1/v2/v3 does not include Arabic digit tokens `0-9` (they encode as `<unk>`). As a result, the model outputs spoken Indonesian number words (e.g., `dua ribu sepuluh`, `seribu empat ratus`), while raw FLEURS references write digits (`2010`, `1.400`). In the `digits` column, even correct spoken numbers are counted as full word/character errors, inflating WER by roughly **+3.9 pp on 100c** (14/100 digit clips, several duplicated) and **+2.6 pp on 291c** (25/291 digit clips). For real-world digit formatting without retraining, apply Indonesian ITN (number-words to digits) in the app/WASM layer. Use `numwords` or the digit-free subset for true acoustic accuracy. (Raw FLEURS references also contain minor unit mojibake such as `kmâ²` / `kmA2`.)
+
 With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`), `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` records **29.63% WER** / **8.25% CER** on the 291-clip FLEURS ID val.
 
 ### Bilingual & Conversational Progression (v1 -> v2 -> v3, 4t)

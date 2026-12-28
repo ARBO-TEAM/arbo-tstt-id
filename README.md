@@ -4,7 +4,7 @@
 **Pretrained Weights (Hugging Face)**: https://huggingface.co/arbo-team/arbo-tstt-id
 
 Indonesian-first and bilingual (ID + EN) Speech-to-Text models built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine:
-- **Tier 1 Tiny (ID)**: `arbo-tstt-id-tiny-v0.3.q8.tstt` (13.94 MB, cased + punct + digits) and `arbo-tstt-id-tiny.q8.tstt` (v0.2, 13.94 MB, lowercase, 13M params, Conformer-CTC).
+- **Tier 1 Tiny (ID, recommended)**: `arbo-tstt-id-tiny-v0.3.1.q8rs.tstt` (14.17 MB) / `arbo-tstt-id-tiny-v0.3.1.q8.tstt` (13.94 MB, cased + punct + digits, 50/50 soup with YODAS3 6k). Previous: `arbo-tstt-id-tiny-v0.3.q8.tstt` (13.94 MB) and `arbo-tstt-id-tiny.q8.tstt` (v0.2, 13.94 MB, lowercase, 13M params, Conformer-CTC).
 - **Tier 2 Accurate Bilingual v5 (ID + EN, recommended)**: `arbo-tstt-id-en-accurate-v5.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 718.85 h training).
 - **Tier 2 Accurate Bilingual v4 (ID + EN)**: `arbo-tstt-id-en-accurate-v4.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 443.31 h training).
 - **Tier 2 Accurate Bilingual v3 (ID + EN)**: `arbo-tstt-id-en-accurate-v3.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC).
@@ -29,6 +29,7 @@ Benchmark references in `id_rows.json` were cleaned on 2026-12-26 after finding 
 | `tstt` `arbo-tstt-id-en-accurate-v2.q4.tstt` (114M, ID+EN) | 62.54 MB | 8.60 s | 0.0072 (139.3x RT) | 21.24% / 8.26% | 16.98% / 4.94% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate.q8rs.tstt` (v1, 114M, ID+EN) | 111.49 MB | 9.32 s | 0.0078 (128.6x RT) | 22.25% / 7.90% | 18.42% / 4.80% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate.q4.tstt` (v1, 114M, ID+EN) | 62.54 MB | 7.80 s | 0.0065 (153.6x RT) | 23.31% / 8.36% | 19.45% / 5.35% | lowercase |
+| `tstt` `arbo-tstt-id-tiny-v0.3.1.q8rs.tstt` (13M, 50/50 soup + YODAS3 6k) | 14.17 MB | — | 541.6x RT (291c) | **24.68% / 7.56%** | **20.99% / 6.24%** (no-dig) | cased + punct + digits |
 | `tstt` `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` (13M, 40k GS2 + CV11) | 14.17 MB | **3.40 s** | **0.0028 (352.6x RT)** | 25.58% / 7.76% | 21.44% / 6.25% (no-dig) | cased + punct + digits |
 | `tstt` `arbo-tstt-id-tiny-v0.3-gs2-40k.q8.tstt` (13M, 40k GS2 + CV11) | 13.94 MB | 3.61 s | 0.0030 (331.6x RT) | 25.58% / 7.76% | 21.44% / 6.25% (no-dig) | cased + punct + digits |
 | `tstt` `arbo-tstt-id-tiny-v0.2.q8.tstt` (13M, 110k GS2 + 3x FLEURS) | 13.94 MB | 3.58 s | 0.0030 (335.1x RT) | 25.05% / 9.31% | 19.38% / 5.24% (no-dig) | lowercase |
@@ -51,6 +52,7 @@ Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` b
 | `arbo-tstt-id-en-accurate-v2.q4.tstt` | 62.54 MB | 22.66 s | 136.3x RT | 18.80% / 6.74% | 16.18% / 4.71% |
 | `arbo-tstt-id-en-accurate.q8rs.tstt` (v1) | 111.49 MB | 22.84 s | 135.3x RT | 19.48% / 6.56% | 16.90% / 4.63% |
 | `arbo-tstt-id-en-accurate.q4.tstt` (v1) | 62.54 MB | 19.98 s | 154.6x RT | 21.04% / 7.06% | 18.58% / 5.19% |
+| `arbo-tstt-id-tiny-v0.3.1.q8rs.tstt` (50/50 soup + YODAS3 6k) | 14.17 MB | **5.70 s** | **541.6x RT** | **23.87% / 6.86%** | **22.67% / 6.35%** (no-dig) |
 | `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` | 14.17 MB | 8.76 s | 352.8x RT | 24.94% / 7.18% | 23.69% / 6.68% (no-dig) |
 | `arbo-tstt-id-tiny-v0.2.q8.tstt` | 13.94 MB | 8.74 s | 353.6x RT | 24.44% / 8.22% | 21.46% / 5.92% (no-dig) |
 
@@ -58,7 +60,7 @@ On the digit-free subset, `v4.q8rs` scores **12.20% / 3.00%** on 86/100 FLEURS 1
 
 > **Note on the `digits` vs `numwords` gap (v1/v2/v3/v4):** The bilingual 1,024-token SentencePiece tokenizer used by `arbo-tstt-id-en-accurate` v1/v2/v3/v4 does not include Arabic digit tokens `0-9` (they encode as `<unk>`). As a result, the model outputs spoken Indonesian number words (e.g., `dua ribu sepuluh`, `seribu empat ratus`), while raw FLEURS references write digits (`2010`, `1.400`). In the `digits` column, even correct spoken numbers are counted as full word/character errors, inflating WER by roughly **+3.5 to +3.9 pp on 100c** (14/100 digit clips, several duplicated) and **+2.3 to +2.6 pp on 291c** (25/291 digit clips). For real-world digit formatting without retraining, apply Indonesian ITN (number-words to digits) in the app/WASM layer. Use `numwords` or the digit-free subset for true acoustic accuracy. (Raw FLEURS references also contain minor unit mojibake such as `kmâ²` / `kmA2`.)
 
-With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`), `arbo-tstt-id-tiny-v0.3-gs2-40k.q8rs.tstt` records **29.63% WER** / **8.25% CER** on the 291-clip FLEURS ID val.
+With capitalization and punctuation scored verbatim (`eval_report_tiny_v0.3.1.json`), `arbo-tstt-id-tiny-v0.3.1.q8rs.tstt` achieves **28.62% WER / 7.96% CER** greedy (**27.90% / 7.76%** with beam 8 + hotwords PR #20, and YODAS3 Clean 47c **56.89% / 27.42%**, brand **9/28**, `fp=0`), down from **29.63% / 8.25%** on `tiny-v0.3`.
 
 ### Bilingual & Conversational Progression (v1 -> v2 -> v3, 4t)
 

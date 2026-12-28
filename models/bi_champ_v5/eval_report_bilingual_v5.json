@@ -1,0 +1,1242 @@
+{
+  "v4_q8rs": {
+    "file": "/root/arbo-v4-eval/v4.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 18.08,
+      "cer": 6.99,
+      "compute_sec": 3.469,
+      "realtime_x": 345.3
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.6,
+      "cer": 4.03,
+      "compute_sec": 3.469,
+      "realtime_x": 345.3
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 12.2,
+      "cer": 3.0,
+      "compute_sec": 3.469,
+      "realtime_x": 345.3
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.39,
+      "cer": 5.72,
+      "compute_sec": 8.146,
+      "realtime_x": 379.2
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.07,
+      "cer": 3.92,
+      "compute_sec": 8.146,
+      "realtime_x": 379.2
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 13.58,
+      "cer": 3.54,
+      "compute_sec": 8.146,
+      "realtime_x": 379.2
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 39.78,
+      "cer": 19.33,
+      "compute_sec": 1.039,
+      "realtime_x": 352.6,
+      "brand": "14/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.63,
+      "cer": 1.27,
+      "compute_sec": 3.178,
+      "realtime_x": 362.1
+    }
+  },
+  "v4_q4": {
+    "file": "/root/arbo-v4-eval/v4.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 19.82,
+      "cer": 7.52,
+      "compute_sec": 3.44,
+      "realtime_x": 348.2
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 16.1,
+      "cer": 4.45,
+      "compute_sec": 3.44,
+      "realtime_x": 348.2
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 14.12,
+      "cer": 3.53,
+      "compute_sec": 3.44,
+      "realtime_x": 348.2
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 17.83,
+      "cer": 6.18,
+      "compute_sec": 8.187,
+      "realtime_x": 377.3
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 15.42,
+      "cer": 4.29,
+      "compute_sec": 8.187,
+      "realtime_x": 377.3
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 15.07,
+      "cer": 3.91,
+      "compute_sec": 8.187,
+      "realtime_x": 377.3
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 43.24,
+      "cer": 21.68,
+      "compute_sec": 1.136,
+      "realtime_x": 322.5,
+      "brand": "11/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.97,
+      "cer": 1.41,
+      "compute_sec": 3.592,
+      "realtime_x": 320.3
+    }
+  },
+  "v5_ep00_q8rs": {
+    "file": "/root/arbo-v5-eval/v5_ep00.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.76,
+      "cer": 6.88,
+      "compute_sec": 3.343,
+      "realtime_x": 358.3
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.04,
+      "cer": 3.81,
+      "compute_sec": 3.343,
+      "realtime_x": 358.3
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 12.0,
+      "cer": 2.91,
+      "compute_sec": 3.343,
+      "realtime_x": 358.3
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.61,
+      "cer": 5.53,
+      "compute_sec": 8.82,
+      "realtime_x": 350.2
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 13.33,
+      "cer": 3.76,
+      "compute_sec": 8.82,
+      "realtime_x": 350.2
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.83,
+      "cer": 3.36,
+      "compute_sec": 8.82,
+      "realtime_x": 350.2
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.72,
+      "cer": 20.43,
+      "compute_sec": 1.072,
+      "realtime_x": 341.8,
+      "brand": "15/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.6,
+      "cer": 1.27,
+      "compute_sec": 3.354,
+      "realtime_x": 343.1
+    }
+  },
+  "v5_ep00_q4": {
+    "file": "/root/arbo-v5-eval/v5_ep00.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 19.08,
+      "cer": 7.26,
+      "compute_sec": 3.456,
+      "realtime_x": 346.6
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 15.27,
+      "cer": 4.12,
+      "compute_sec": 3.456,
+      "realtime_x": 346.6
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 13.35,
+      "cer": 3.23,
+      "compute_sec": 3.456,
+      "realtime_x": 346.6
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.81,
+      "cer": 5.78,
+      "compute_sec": 8.858,
+      "realtime_x": 348.7
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.59,
+      "cer": 4.05,
+      "compute_sec": 8.858,
+      "realtime_x": 348.7
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 14.23,
+      "cer": 3.64,
+      "compute_sec": 8.858,
+      "realtime_x": 348.7
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 41.19,
+      "cer": 20.53,
+      "compute_sec": 1.11,
+      "realtime_x": 330.1,
+      "brand": "12/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 4.0,
+      "cer": 1.43,
+      "compute_sec": 3.519,
+      "realtime_x": 327.0
+    }
+  },
+  "v5_ep01_q8rs": {
+    "file": "/root/arbo-v5-eval/v5_ep01.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.23,
+      "cer": 6.86,
+      "compute_sec": 3.775,
+      "realtime_x": 317.3
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.57,
+      "cer": 3.82,
+      "compute_sec": 3.775,
+      "realtime_x": 317.3
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.49,
+      "cer": 2.86,
+      "compute_sec": 3.775,
+      "realtime_x": 317.3
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.04,
+      "cer": 5.28,
+      "compute_sec": 8.5,
+      "realtime_x": 363.4
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 12.73,
+      "cer": 3.48,
+      "compute_sec": 8.5,
+      "realtime_x": 363.4
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.38,
+      "cer": 3.11,
+      "compute_sec": 8.5,
+      "realtime_x": 363.4
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.72,
+      "cer": 19.41,
+      "compute_sec": 1.042,
+      "realtime_x": 351.6,
+      "brand": "14/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.71,
+      "cer": 1.3,
+      "compute_sec": 3.435,
+      "realtime_x": 335.0
+    }
+  },
+  "v5_ep01_q4": {
+    "file": "/root/arbo-v5-eval/v5_ep01.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 18.66,
+      "cer": 7.34,
+      "compute_sec": 3.56,
+      "realtime_x": 336.5
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.76,
+      "cer": 4.19,
+      "compute_sec": 3.56,
+      "realtime_x": 336.5
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 12.64,
+      "cer": 3.21,
+      "compute_sec": 3.56,
+      "realtime_x": 336.5
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.37,
+      "cer": 5.72,
+      "compute_sec": 9.018,
+      "realtime_x": 342.5
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.11,
+      "cer": 3.93,
+      "compute_sec": 9.018,
+      "realtime_x": 342.5
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 13.64,
+      "cer": 3.5,
+      "compute_sec": 9.018,
+      "realtime_x": 342.5
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 41.35,
+      "cer": 20.3,
+      "compute_sec": 1.217,
+      "realtime_x": 301.1,
+      "brand": "14/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 4.28,
+      "cer": 1.52,
+      "compute_sec": 3.545,
+      "realtime_x": 324.6
+    }
+  },
+  "v5_soup_50_50_q8rs": {
+    "file": "/root/arbo-v5-eval/v5_soup_50_50.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.55,
+      "cer": 6.84,
+      "compute_sec": 3.422,
+      "realtime_x": 350.0
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.88,
+      "cer": 3.81,
+      "compute_sec": 3.422,
+      "realtime_x": 350.0
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.81,
+      "cer": 2.88,
+      "compute_sec": 3.422,
+      "realtime_x": 350.0
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.39,
+      "cer": 5.43,
+      "compute_sec": 8.868,
+      "realtime_x": 348.3
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 13.15,
+      "cer": 3.67,
+      "compute_sec": 8.868,
+      "realtime_x": 348.3
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.65,
+      "cer": 3.28,
+      "compute_sec": 8.868,
+      "realtime_x": 348.3
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.88,
+      "cer": 20.04,
+      "compute_sec": 1.115,
+      "realtime_x": 328.6,
+      "brand": "14/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.71,
+      "cer": 1.28,
+      "compute_sec": 3.377,
+      "realtime_x": 340.7
+    }
+  },
+  "v5_soup_50_50_q4": {
+    "file": "/root/arbo-v5-eval/v5_soup_50_50.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 18.39,
+      "cer": 7.15,
+      "compute_sec": 3.483,
+      "realtime_x": 343.9
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.6,
+      "cer": 4.01,
+      "compute_sec": 3.483,
+      "realtime_x": 343.9
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 12.64,
+      "cer": 3.05,
+      "compute_sec": 3.483,
+      "realtime_x": 343.9
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.71,
+      "cer": 5.79,
+      "compute_sec": 8.458,
+      "realtime_x": 365.2
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.33,
+      "cer": 3.96,
+      "compute_sec": 8.458,
+      "realtime_x": 365.2
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 13.89,
+      "cer": 3.56,
+      "compute_sec": 8.458,
+      "realtime_x": 365.2
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 41.51,
+      "cer": 20.35,
+      "compute_sec": 1.189,
+      "realtime_x": 308.2,
+      "brand": "13/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 4.17,
+      "cer": 1.51,
+      "compute_sec": 3.416,
+      "realtime_x": 336.8
+    }
+  },
+  "v5_soup_30_70_q8rs": {
+    "file": "/root/arbo-v5-eval/v5_soup_30_70.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.39,
+      "cer": 6.96,
+      "compute_sec": 3.447,
+      "realtime_x": 347.5
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.73,
+      "cer": 3.91,
+      "compute_sec": 3.447,
+      "realtime_x": 347.5
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.68,
+      "cer": 3.0,
+      "compute_sec": 3.447,
+      "realtime_x": 347.5
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.29,
+      "cer": 5.39,
+      "compute_sec": 8.384,
+      "realtime_x": 368.4
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 13.05,
+      "cer": 3.63,
+      "compute_sec": 8.384,
+      "realtime_x": 368.4
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.56,
+      "cer": 3.22,
+      "compute_sec": 8.384,
+      "realtime_x": 368.4
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.72,
+      "cer": 19.57,
+      "compute_sec": 1.04,
+      "realtime_x": 352.3,
+      "brand": "14/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.6,
+      "cer": 1.28,
+      "compute_sec": 3.512,
+      "realtime_x": 327.6
+    }
+  },
+  "v5_soup_30_70_q4": {
+    "file": "/root/arbo-v5-eval/v5_soup_30_70.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 18.5,
+      "cer": 7.15,
+      "compute_sec": 3.405,
+      "realtime_x": 351.8
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.6,
+      "cer": 3.98,
+      "compute_sec": 3.405,
+      "realtime_x": 351.8
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 12.58,
+      "cer": 3.06,
+      "compute_sec": 3.405,
+      "realtime_x": 351.8
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.49,
+      "cer": 5.76,
+      "compute_sec": 8.593,
+      "realtime_x": 359.5
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.23,
+      "cer": 3.99,
+      "compute_sec": 8.593,
+      "realtime_x": 359.5
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 13.8,
+      "cer": 3.56,
+      "compute_sec": 8.593,
+      "realtime_x": 359.5
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 41.51,
+      "cer": 20.43,
+      "compute_sec": 1.144,
+      "realtime_x": 320.3,
+      "brand": "12/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 4.22,
+      "cer": 1.51,
+      "compute_sec": 3.538,
+      "realtime_x": 325.2
+    }
+  },
+  "v5_soup_70_30_q8rs": {
+    "file": "/root/arbo-v5-eval/v5_soup_70_30.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.49,
+      "cer": 6.95,
+      "compute_sec": 3.318,
+      "realtime_x": 361.0
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.83,
+      "cer": 3.89,
+      "compute_sec": 3.318,
+      "realtime_x": 361.0
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.81,
+      "cer": 3.03,
+      "compute_sec": 3.318,
+      "realtime_x": 361.0
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.31,
+      "cer": 5.39,
+      "compute_sec": 8.585,
+      "realtime_x": 359.8
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 13.05,
+      "cer": 3.64,
+      "compute_sec": 8.585,
+      "realtime_x": 359.8
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.6,
+      "cer": 3.25,
+      "compute_sec": 8.585,
+      "realtime_x": 359.8
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 41.04,
+      "cer": 20.06,
+      "compute_sec": 1.067,
+      "realtime_x": 343.4,
+      "brand": "14/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.66,
+      "cer": 1.26,
+      "compute_sec": 3.42,
+      "realtime_x": 336.4
+    }
+  },
+  "v5_soup_70_30_q4": {
+    "file": "/root/arbo-v5-eval/v5_soup_70_30.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 18.76,
+      "cer": 7.26,
+      "compute_sec": 3.463,
+      "realtime_x": 345.9
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.96,
+      "cer": 4.12,
+      "compute_sec": 3.463,
+      "realtime_x": 345.9
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 13.03,
+      "cer": 3.21,
+      "compute_sec": 3.463,
+      "realtime_x": 345.9
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.65,
+      "cer": 5.74,
+      "compute_sec": 8.924,
+      "realtime_x": 346.1
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.45,
+      "cer": 4.03,
+      "compute_sec": 8.924,
+      "realtime_x": 346.1
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 13.98,
+      "cer": 3.6,
+      "compute_sec": 8.924,
+      "realtime_x": 346.1
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 42.3,
+      "cer": 20.69,
+      "compute_sec": 1.25,
+      "realtime_x": 293.1,
+      "brand": "13/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 4.2,
+      "cer": 1.51,
+      "compute_sec": 3.57,
+      "realtime_x": 322.3
+    }
+  },
+  "v5s_80_v4_20_q8rs": {
+    "file": "/root/arbo-v5-eval/v5s_80_v4_20.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.76,
+      "cer": 7.02,
+      "compute_sec": 3.318,
+      "realtime_x": 361.0
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.04,
+      "cer": 3.98,
+      "compute_sec": 3.318,
+      "realtime_x": 361.0
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.94,
+      "cer": 3.02,
+      "compute_sec": 3.318,
+      "realtime_x": 361.0
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.69,
+      "cer": 5.51,
+      "compute_sec": 8.436,
+      "realtime_x": 366.2
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 13.33,
+      "cer": 3.69,
+      "compute_sec": 8.436,
+      "realtime_x": 366.2
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.83,
+      "cer": 3.29,
+      "compute_sec": 8.436,
+      "realtime_x": 366.2
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.88,
+      "cer": 20.11,
+      "compute_sec": 1.094,
+      "realtime_x": 334.9,
+      "brand": "14/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.57,
+      "cer": 1.26,
+      "compute_sec": 3.444,
+      "realtime_x": 334.1
+    }
+  },
+  "v5s_80_v4_20_q4": {
+    "file": "/root/arbo-v5-eval/v5s_80_v4_20.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 18.82,
+      "cer": 7.19,
+      "compute_sec": 3.516,
+      "realtime_x": 340.7
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 15.02,
+      "cer": 4.07,
+      "compute_sec": 3.516,
+      "realtime_x": 340.7
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 12.97,
+      "cer": 3.16,
+      "compute_sec": 3.516,
+      "realtime_x": 340.7
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.57,
+      "cer": 5.76,
+      "compute_sec": 8.496,
+      "realtime_x": 363.6
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.35,
+      "cer": 4.01,
+      "compute_sec": 8.496,
+      "realtime_x": 363.6
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 13.83,
+      "cer": 3.56,
+      "compute_sec": 8.496,
+      "realtime_x": 363.6
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 41.82,
+      "cer": 20.45,
+      "compute_sec": 1.074,
+      "realtime_x": 341.2,
+      "brand": "11/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 4.11,
+      "cer": 1.41,
+      "compute_sec": 3.44,
+      "realtime_x": 334.5
+    }
+  },
+  "v5ep1_80_v4_20_q8rs": {
+    "file": "/root/arbo-v5-eval/v5ep1_80_v4_20.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.49,
+      "cer": 6.92,
+      "compute_sec": 3.358,
+      "realtime_x": 356.7
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.78,
+      "cer": 3.86,
+      "compute_sec": 3.358,
+      "realtime_x": 356.7
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.62,
+      "cer": 2.83,
+      "compute_sec": 3.358,
+      "realtime_x": 356.7
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.41,
+      "cer": 5.38,
+      "compute_sec": 8.805,
+      "realtime_x": 350.8
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 13.07,
+      "cer": 3.57,
+      "compute_sec": 8.805,
+      "realtime_x": 350.8
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.51,
+      "cer": 3.17,
+      "compute_sec": 8.805,
+      "realtime_x": 350.8
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 39.62,
+      "cer": 19.36,
+      "compute_sec": 1.085,
+      "realtime_x": 337.7,
+      "brand": "16/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.57,
+      "cer": 1.26,
+      "compute_sec": 3.375,
+      "realtime_x": 340.9
+    }
+  },
+  "v5ep1_80_v4_20_q4": {
+    "file": "/root/arbo-v5-eval/v5ep1_80_v4_20.q4.tstt",
+    "size_mb": 62.54,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 18.87,
+      "cer": 7.15,
+      "compute_sec": 3.422,
+      "realtime_x": 350.0
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 14.96,
+      "cer": 4.03,
+      "compute_sec": 3.422,
+      "realtime_x": 350.0
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 13.03,
+      "cer": 3.1,
+      "compute_sec": 3.422,
+      "realtime_x": 350.0
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 16.55,
+      "cer": 5.76,
+      "compute_sec": 8.777,
+      "realtime_x": 351.9
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 14.25,
+      "cer": 3.98,
+      "compute_sec": 8.777,
+      "realtime_x": 351.9
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 13.78,
+      "cer": 3.57,
+      "compute_sec": 8.777,
+      "realtime_x": 351.9
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 42.61,
+      "cer": 20.58,
+      "compute_sec": 1.105,
+      "realtime_x": 331.6,
+      "brand": "13/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 4.14,
+      "cer": 1.47,
+      "compute_sec": 3.477,
+      "realtime_x": 330.9
+    }
+  },
+  "v5_ep01_q8rs_b8": {
+    "file": "/root/arbo-v5-eval/v5_ep01.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.18,
+      "cer": 6.83,
+      "compute_sec": 3.503,
+      "realtime_x": 341.9
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.52,
+      "cer": 3.78,
+      "compute_sec": 3.503,
+      "realtime_x": 341.9
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.42,
+      "cer": 2.8,
+      "compute_sec": 3.503,
+      "realtime_x": 341.9
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 14.88,
+      "cer": 5.26,
+      "compute_sec": 8.664,
+      "realtime_x": 356.5
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 12.49,
+      "cer": 3.38,
+      "compute_sec": 8.664,
+      "realtime_x": 356.5
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.15,
+      "cer": 3.05,
+      "compute_sec": 8.664,
+      "realtime_x": 356.5
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.88,
+      "cer": 19.41,
+      "compute_sec": 1.117,
+      "realtime_x": 328.0,
+      "brand": "15/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.54,
+      "cer": 1.26,
+      "compute_sec": 3.463,
+      "realtime_x": 332.3
+    }
+  },
+  "v5_ep01_q8rs_b8kw2": {
+    "file": "/root/arbo-v5-eval/v5_ep01.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.12,
+      "cer": 6.82,
+      "compute_sec": 3.527,
+      "realtime_x": 339.6
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.47,
+      "cer": 3.78,
+      "compute_sec": 3.527,
+      "realtime_x": 339.6
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.42,
+      "cer": 2.8,
+      "compute_sec": 3.527,
+      "realtime_x": 339.6
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 14.86,
+      "cer": 5.26,
+      "compute_sec": 8.954,
+      "realtime_x": 345.0
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 12.47,
+      "cer": 3.38,
+      "compute_sec": 8.954,
+      "realtime_x": 345.0
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.13,
+      "cer": 3.05,
+      "compute_sec": 8.954,
+      "realtime_x": 345.0
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.09,
+      "cer": 19.25,
+      "compute_sec": 1.137,
+      "realtime_x": 322.3,
+      "brand": "18/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.54,
+      "cer": 1.26,
+      "compute_sec": 3.44,
+      "realtime_x": 334.5
+    }
+  },
+  "v5_soup_50_50_q8rs_b8": {
+    "file": "/root/arbo-v5-eval/v5_soup_50_50.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.39,
+      "cer": 6.8,
+      "compute_sec": 3.462,
+      "realtime_x": 346.0
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.73,
+      "cer": 3.78,
+      "compute_sec": 3.462,
+      "realtime_x": 346.0
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.62,
+      "cer": 2.84,
+      "compute_sec": 3.462,
+      "realtime_x": 346.0
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 14.98,
+      "cer": 5.33,
+      "compute_sec": 8.803,
+      "realtime_x": 350.9
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 12.65,
+      "cer": 3.5,
+      "compute_sec": 8.803,
+      "realtime_x": 350.9
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.17,
+      "cer": 3.14,
+      "compute_sec": 8.803,
+      "realtime_x": 350.9
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 40.57,
+      "cer": 19.54,
+      "compute_sec": 1.097,
+      "realtime_x": 334.0,
+      "brand": "15/28",
+      "fp": 0
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.49,
+      "cer": 1.22,
+      "compute_sec": 3.434,
+      "realtime_x": 335.1
+    }
+  },
+  "v5_soup_50_50_q8rs_b8kw2": {
+    "file": "/root/arbo-v5-eval/v5_soup_50_50.q8rs.tstt",
+    "size_mb": 111.49,
+    "id100_dig": {
+      "clips": 100,
+      "wer": 17.34,
+      "cer": 6.82,
+      "compute_sec": 3.618,
+      "realtime_x": 331.1
+    },
+    "id100_nw": {
+      "clips": 100,
+      "wer": 13.67,
+      "cer": 3.79,
+      "compute_sec": 3.618,
+      "realtime_x": 331.1
+    },
+    "id100_nd": {
+      "clips": 86,
+      "wer": 11.62,
+      "cer": 2.86,
+      "compute_sec": 3.618,
+      "realtime_x": 331.1
+    },
+    "id291_dig": {
+      "clips": 291,
+      "wer": 15.0,
+      "cer": 5.33,
+      "compute_sec": 8.976,
+      "realtime_x": 344.1
+    },
+    "id291_nw": {
+      "clips": 291,
+      "wer": 12.67,
+      "cer": 3.51,
+      "compute_sec": 8.976,
+      "realtime_x": 344.1
+    },
+    "id291_nd": {
+      "clips": 266,
+      "wer": 12.19,
+      "cer": 3.14,
+      "compute_sec": 8.976,
+      "realtime_x": 344.1
+    },
+    "yod47": {
+      "clips": 47,
+      "wer": 39.62,
+      "cer": 19.36,
+      "compute_sec": 1.135,
+      "realtime_x": 322.8,
+      "brand": "19/28",
+      "fp": 1
+    },
+    "en200": {
+      "clips": 200,
+      "wer": 3.49,
+      "cer": 1.22,
+      "compute_sec": 3.486,
+      "realtime_x": 330.1
+    }
+  }
+}

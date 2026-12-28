@@ -5,7 +5,8 @@
 
 Indonesian-first and bilingual (ID + EN) Speech-to-Text models built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine:
 - **Tier 1 Tiny (ID)**: `arbo-tstt-id-tiny-v0.3.q8.tstt` (13.94 MB, cased + punct + digits) and `arbo-tstt-id-tiny.q8.tstt` (v0.2, 13.94 MB, lowercase, 13M params, Conformer-CTC).
-- **Tier 2 Accurate Bilingual v4 (ID + EN, recommended)**: `arbo-tstt-id-en-accurate-v4.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 443.31 h training).
+- **Tier 2 Accurate Bilingual v5 (ID + EN, recommended)**: `arbo-tstt-id-en-accurate-v5.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 718.85 h training).
+- **Tier 2 Accurate Bilingual v4 (ID + EN)**: `arbo-tstt-id-en-accurate-v4.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 443.31 h training).
 - **Tier 2 Accurate Bilingual v3 (ID + EN)**: `arbo-tstt-id-en-accurate-v3.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC).
 
 This project lives separately from `E:\test\test-asr` (Cactus Whistle `.cact`) so both runtimes can be developed and benchmarked independently.
@@ -18,6 +19,8 @@ Benchmark references in `id_rows.json` were cleaned on 2026-12-26 after finding 
 
 | Runtime and Model | Size (MB) | Compute (4t) | RTF / Speed | WER / CER (digits) | WER / CER (numwords) | Output |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `tstt` `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (114M, ID+EN, 718.85h) | 111.49 MB | 3.78 s | 0.0032 (317.3x RT) | **17.23% / 6.86%** | **13.57% / 3.82%** | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v5.q4.tstt` (114M, ID+EN, 718.85h) | 62.54 MB | 3.56 s | 0.0030 (336.5x RT) | 18.66% / 7.34% | 14.76% / 4.19% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (114M, ID+EN, v0.4.0) | 111.49 MB | **3.44 s** | **0.0029 (348.7x RT)** | **18.08% / 6.99%** | **14.60% / 4.03%** | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v4.q4.tstt` (114M, ID+EN, v0.4.0) | 62.54 MB | 3.58 s | 0.0030 (334.6x RT) | 19.82% / 7.52% | 16.10% / 4.45% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (114M, ID+EN) | 111.49 MB | 9.55 s | 0.0080 (125.4x RT) | 19.87% / 7.27% | 15.94% / 4.19% | lowercase |
@@ -38,6 +41,8 @@ Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` b
 
 | Model | Size (MB) | Compute (4t) | Speed | WER / CER (digits) | WER / CER (numwords) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (718.85h) | 111.49 MB | **8.50 s** | **363.4x RT** | **15.04% / 5.28%** | **12.73% / 3.48%** |
+| `arbo-tstt-id-en-accurate-v5.q4.tstt` (718.85h) | 62.54 MB | 9.02 s | 342.5x RT | 16.37% / 5.72% | 14.11% / 3.93% |
 | `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (v0.4.0) | 111.49 MB | **9.31 s** | **331.9x RT** | **16.39% / 5.72%** | **14.07% / 3.92%** |
 | `arbo-tstt-id-en-accurate-v4.q4.tstt` (v0.4.0) | 62.54 MB | **8.61 s** | **358.9x RT** | 17.83% / 6.18% | 15.42% / 4.29% |
 | `arbo-tstt-id-en-accurate-v3.q8rs.tstt` | 111.49 MB | 22.53 s | 137.1x RT | 17.16% / 5.98% | 14.59% / 4.05% |
@@ -63,6 +68,22 @@ With capitalization and punctuation scored verbatim (`eval_report_tiny_v3.json`)
 | FLEURS ID 291c (numwords) | 16.90% / 4.63% | 15.02% / 4.39% | **14.59% / 4.05%** | 18.58% / 5.19% | 16.18% / 4.71% | **16.08% / 4.36%** |
 | YODAS3 Brand/UMKM (55c, excluded) | 54.22% (11/55) | 53.01% (12/55) | **51.05% (13/55)** | 56.48% (9/55) | 55.27% (11/55) | **53.92% (11/55)** |
 | LibriSpeech EN (200c) | 3.83% / 1.40% | 3.77% / 1.55% | **3.74% / 1.37%** | 4.14% / 1.58% | 3.97% / 1.78% | **3.97% / 1.52%** |
+
+#### Head-to-Head v4 vs v5 & Arena Beam+Hotwords (`tstt` commit `739780b` / PR #20, 4t)
+
+Trained as a pure-CTC continuation from `v4` (`--freeze-bn`, 2 epochs, `lr 3.5e-5 -> 1.5e-6`, `bs=48x4 bf16-mixed`, Colab L4 `2.73 CU/hr`, total cost `9.86 CU`) on **574,743 clips / 718.85 h**: 500,000 `speechcolab/gigaspeech2` ID + 22,906 `evanarlian/common_voice_11_0_id_filtered` + 3x FLEURS ID (6,837) + 20,000 fresh `espnet/yodas3` shards `0001`+`0002` Whisper-v3-Turbo-relabeled (2 Malay videos / 1,445 clips dropped) + 25,000 LibriSpeech EN `train.100`. Selected final Epoch 1 (`val_wer=0.0989`, `val_loss=11.9493`). Brand recall uses strict whole-word boundary matching on the 28 valid clips.
+
+| Suite | v4 q8rs | v5 q8rs | v5 q8rs (b8+kw14) | v4 q4 | v5 q4 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| FLEURS ID 100c (no-dig, 86c) | 12.20% / 3.00% | **11.49% / 2.86%** | **11.42% / 2.80%** | 14.12% / 3.53% | **12.64% / 3.21%** |
+| FLEURS ID 100c (numwords) | 14.60% / 4.03% | **13.57% / 3.82%** | **13.47% / 3.78%** | 16.10% / 4.45% | **14.76% / 4.19%** |
+| FLEURS ID 291c (no-dig, 266c) | 13.58% / 3.54% | **12.38% / 3.11%** | **12.13% / 3.05%** | 15.07% / 3.91% | **13.64% / 3.50%** |
+| FLEURS ID 291c (numwords) | 14.07% / 3.92% | **12.73% / 3.48%** | **12.47% / 3.38%** | 15.42% / 4.29% | **14.11% / 3.93%** |
+| YODAS3 Clean (47c) | **39.78% / 19.33%** | 40.72% / 19.41% | 40.09% / **19.25%** | 43.24% / 21.68% | **41.35% / 20.30%** |
+| Brand Recall (28 valid, strict) | 14/28 (50.0%) | 14/28 (50.0%) | **18/28 (64.3%, fp=0)** | 11/28 (39.3%) | **14/28 (50.0%)** |
+| LibriSpeech EN (200c) | **3.63% / 1.27%** | 3.71% / 1.30% | **3.54% / 1.26%** | **3.97% / 1.41%** | 4.28% / 1.52% |
+
+Full report including weighted soups (`v5_soup_50_50`, `v5_soup_30_70`, `v5_soup_70_30`, `v5ep1_80_v4_20`): `models/bi_champ_v5/eval_report_bilingual_v5.json`. (On `v5ep1_80_v4_20` q8rs greedy: ID291 nw 13.07%, YOD47 39.62%, brand 16/28, EN200 3.57%.)
 
 #### Head-to-Head v3 vs v4 & CTC Prefix Beam Search (`tstt v0.4.0 avx512+vnni`, 4t)
 

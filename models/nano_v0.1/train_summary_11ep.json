@@ -1,0 +1,412 @@
+{
+  "args": {
+    "teacher_nemo": "/root/arbo-v6-eval/polish_ctc_r2/v6_ctc_r2_soup_50_50.nemo",
+    "no_teacher": false,
+    "work_dir": "/root/arbo-nano-work/d128_l10_kd_ep11",
+    "resume_nemo": "/root/arbo-nano-work/d128_l10_kd3ep/nano_best.nemo",
+    "d_model": 128,
+    "n_layers": 10,
+    "n_heads": 4,
+    "conv_kernel_size": 9,
+    "ff_expansion_factor": 4,
+    "subsampling_conv_channels": 128,
+    "dropout": 0.1,
+    "gs2_manifest": "/root/arbo-tiny-v3-work/manifests/gs2_id_whisper_v3_turbo_punct.jsonl",
+    "cv11_manifest": "/root/arbo-tiny-v3-work/manifests/cv11_id_train.jsonl",
+    "yodas_manifest": "/root/yodas3-probe/manifests/yodas3_pure_tiny_noleak.jsonl",
+    "fleurs_manifest": "/root/arbo-tiny-v3-work/manifests/fleurs_id_train.jsonl",
+    "fleurs_upsample": 3,
+    "libri_8k_manifest": "/root/arbo-bi-acc-v2-local/manifests/libri_en_train_8k.jsonl",
+    "libri_24k_manifest": "/root/arbo-v6-eval/polish_ctc_r2/libri_100_24k.jsonl",
+    "include_libri_24k": false,
+    "include_en_max": 8000,
+    "val_manifest": "/root/arbo-tiny-v3-work/manifests/val_id_manifest.json",
+    "min_dur": 0.5,
+    "max_dur": 18.0,
+    "epochs": 8,
+    "batch_size": 64,
+    "val_batch_size": 32,
+    "grad_accum": 1,
+    "lr": 0.0035,
+    "min_lr_ratio": 0.02,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "grad_clip": 1.0,
+    "kd_alpha": 0.3,
+    "kd_temp": 2.0,
+    "num_workers": 6,
+    "pin_memory": true,
+    "seed": 42,
+    "log_every": 50,
+    "smoke_steps": 0,
+    "export_tstt": true,
+    "tstt_repo": "/root/tstt-src",
+    "export_prefix": "arbo-nano-v1-d128-l10"
+  },
+  "n_params": 4317697,
+  "vocab_size": 1024,
+  "data_stats": {
+    "gs2_id": {
+      "raw": 39978,
+      "kept": 39978,
+      "upsample": 1,
+      "dropped_missing": 0,
+      "dropped_dur": 0,
+      "dropped_empty": 0,
+      "dropped_val_dedup": 0
+    },
+    "cv11_id": {
+      "raw": 29750,
+      "kept": 29750,
+      "upsample": 1,
+      "dropped_missing": 0,
+      "dropped_dur": 0,
+      "dropped_empty": 0,
+      "dropped_val_dedup": 0
+    },
+    "yodas3_id": {
+      "raw": 6080,
+      "kept": 6080,
+      "upsample": 1,
+      "dropped_missing": 0,
+      "dropped_dur": 0,
+      "dropped_empty": 0,
+      "dropped_val_dedup": 0
+    },
+    "fleurs_id": {
+      "raw": 2058,
+      "kept": 2058,
+      "upsample": 3,
+      "dropped_missing": 0,
+      "dropped_dur": 0,
+      "dropped_empty": 0,
+      "dropped_val_dedup": 0
+    },
+    "libri_en": {
+      "raw": 8000,
+      "kept": 8000,
+      "upsample": 1,
+      "dropped_missing": 0,
+      "dropped_dur": 0,
+      "dropped_empty": 0,
+      "dropped_val_dedup": 0
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 5.18989,
+      "train_ctc": 4.68791,
+      "train_kd": 6.36118,
+      "epoch_sec": 261.3,
+      "clips_per_sec": 344.35,
+      "peak_vram_gb": 4.477,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.8837162024801789,
+          "cer": 0.7034622500220244,
+          "word_edits": 4347,
+          "word_total": 4919,
+          "char_edits": 23955,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.8840840840840841,
+          "cer": 0.7058551929125906,
+          "word_edits": 4416,
+          "word_total": 4995,
+          "char_edits": 24460,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.8794197642792384,
+          "cer": 0.6977913274738106,
+          "word_edits": 3880,
+          "word_total": 4412,
+          "char_edits": 21515,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep01.nemo",
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.45963,
+      "train_ctc": 3.98211,
+      "train_kd": 5.57383,
+      "epoch_sec": 268.7,
+      "clips_per_sec": 334.87,
+      "peak_vram_gb": 4.477,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.7798332994511079,
+          "cer": 0.5557806947992835,
+          "word_edits": 3836,
+          "word_total": 4919,
+          "char_edits": 18926,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.7791791791791792,
+          "cer": 0.5589703633163073,
+          "word_edits": 3892,
+          "word_total": 4995,
+          "char_edits": 19370,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.7719854941069809,
+          "cer": 0.5480816008821717,
+          "word_edits": 3406,
+          "word_total": 4412,
+          "char_edits": 16899,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep02.nemo",
+      "is_best": true
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.88887,
+      "train_ctc": 3.44245,
+      "train_kd": 4.9305,
+      "epoch_sec": 269.3,
+      "clips_per_sec": 334.17,
+      "peak_vram_gb": 4.477,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.7424273226265501,
+          "cer": 0.45170763222036237,
+          "word_edits": 3652,
+          "word_total": 4919,
+          "char_edits": 15382,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.7391391391391391,
+          "cer": 0.4541598130032032,
+          "word_edits": 3692,
+          "word_total": 4995,
+          "char_edits": 15738,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.7361740707162284,
+          "cer": 0.44348587552297863,
+          "word_edits": 3248,
+          "word_total": 4412,
+          "char_edits": 13674,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep03.nemo",
+      "is_best": true
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.54228,
+      "train_ctc": 3.11506,
+      "train_kd": 4.53911,
+      "epoch_sec": 272.7,
+      "clips_per_sec": 329.97,
+      "peak_vram_gb": 4.478,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.7015653588127668,
+          "cer": 0.3853698646227939,
+          "word_edits": 3451,
+          "word_total": 4919,
+          "char_edits": 13123,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.6986986986986987,
+          "cer": 0.38666204946180704,
+          "word_edits": 3490,
+          "word_total": 4995,
+          "char_edits": 13399,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.6940163191296465,
+          "cer": 0.3759283884150099,
+          "word_edits": 3062,
+          "word_total": 4412,
+          "char_edits": 11591,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep04.nemo",
+      "is_best": true
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.27878,
+      "train_ctc": 2.86457,
+      "train_kd": 4.24527,
+      "epoch_sec": 251.7,
+      "clips_per_sec": 357.54,
+      "peak_vram_gb": 4.482,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.6814393169343362,
+          "cer": 0.3665462661145861,
+          "word_edits": 3352,
+          "word_total": 4919,
+          "char_edits": 12482,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.6748748748748749,
+          "cer": 0.36588462759357054,
+          "word_edits": 3371,
+          "word_total": 4995,
+          "char_edits": 12679,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.670897552130553,
+          "cer": 0.35517140725845686,
+          "word_edits": 2960,
+          "word_total": 4412,
+          "char_edits": 10951,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep05.nemo",
+      "is_best": true
+    },
+    {
+      "epoch": 6,
+      "train_loss": 3.06791,
+      "train_ctc": 2.66342,
+      "train_kd": 4.01171,
+      "epoch_sec": 250.7,
+      "clips_per_sec": 358.87,
+      "peak_vram_gb": 4.482,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.6562309412482212,
+          "cer": 0.34839808533756206,
+          "word_edits": 3228,
+          "word_total": 4919,
+          "char_edits": 11864,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.6502502502502503,
+          "cer": 0.3492049750382362,
+          "word_edits": 3248,
+          "word_total": 4995,
+          "char_edits": 12101,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.6475521305530372,
+          "cer": 0.3378198683229008,
+          "word_edits": 2857,
+          "word_total": 4412,
+          "char_edits": 10416,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep06.nemo",
+      "is_best": true
+    },
+    {
+      "epoch": 7,
+      "train_loss": 2.91549,
+      "train_ctc": 2.51497,
+      "train_kd": 3.85003,
+      "epoch_sec": 253.6,
+      "clips_per_sec": 354.84,
+      "peak_vram_gb": 4.482,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.6426102866436267,
+          "cer": 0.32669661997474525,
+          "word_edits": 3161,
+          "word_total": 4919,
+          "char_edits": 11125,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.6360360360360361,
+          "cer": 0.3270423917121173,
+          "word_edits": 3177,
+          "word_total": 4995,
+          "char_edits": 11333,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.6305530371713509,
+          "cer": 0.31430610060649306,
+          "word_edits": 2782,
+          "word_total": 4412,
+          "char_edits": 9691,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep07.nemo",
+      "is_best": true
+    },
+    {
+      "epoch": 8,
+      "train_loss": 2.82982,
+      "train_ctc": 2.43059,
+      "train_kd": 3.76134,
+      "epoch_sec": 252.6,
+      "clips_per_sec": 356.26,
+      "peak_vram_gb": 4.482,
+      "val": {
+        "clips": 291,
+        "no_digit_clips": 266,
+        "digits": {
+          "wer": 0.6417971132343973,
+          "cer": 0.31979561272134616,
+          "word_edits": 3157,
+          "word_total": 4919,
+          "char_edits": 10890,
+          "char_total": 34053
+        },
+        "numwords": {
+          "wer": 0.6372372372372372,
+          "cer": 0.320636019969411,
+          "word_edits": 3183,
+          "word_total": 4995,
+          "char_edits": 11111,
+          "char_total": 34653
+        },
+        "no_digit": {
+          "wer": 0.6278331822302811,
+          "cer": 0.3067168293711283,
+          "word_edits": 2770,
+          "word_total": 4412,
+          "char_edits": 9457,
+          "char_total": 30833
+        }
+      },
+      "nemo_path": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_ep08.nemo",
+      "is_best": true
+    }
+  ],
+  "best_epoch": 8,
+  "best_val_wer_digits": 0.6418,
+  "best_nemo": "/root/arbo-nano-work/d128_l10_kd_ep11/nano_best.nemo"
+}

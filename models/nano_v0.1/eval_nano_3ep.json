@@ -1,0 +1,444 @@
+{
+  "tstt_bin": "/root/tstt-beam/build/tstt",
+  "threads": [
+    4,
+    1
+  ],
+  "extra_args": [],
+  "suite_counts": {
+    "id100": 100,
+    "id291": 291,
+    "yod47": 47,
+    "en": 100
+  },
+  "models": [
+    {
+      "name": "nano3ep_q8rs",
+      "path": "/root/arbo-nano-work/d128_l10_kd3ep/tstt_out/arbo-nano-v1-d128-l10.q8rs.tstt",
+      "sizes": {
+        "raw_bytes": 4777348,
+        "gzip9_bytes": 4336922,
+        "br11_bytes": null,
+        "br11_note": "brotli not installed"
+      },
+      "accuracy": {
+        "id100": {
+          "clips": 100,
+          "no_digit_clips": 86,
+          "dig": {
+            "wer": 0.86258,
+            "cer": 0.71966,
+            "word_edits": 1632,
+            "word_total": 1892,
+            "char_edits": 9416,
+            "char_total": 13084
+          },
+          "nw": {
+            "wer": 0.86422,
+            "cer": 0.72346,
+            "word_edits": 1674,
+            "word_total": 1937,
+            "char_edits": 9732,
+            "char_total": 13452
+          },
+          "nd": {
+            "wer": 0.84917,
+            "cer": 0.71173,
+            "word_edits": 1323,
+            "word_total": 1558,
+            "char_edits": 7807,
+            "char_total": 10969
+          }
+        },
+        "id291": {
+          "clips": 291,
+          "no_digit_clips": 266,
+          "dig": {
+            "wer": 0.87355,
+            "cer": 0.73518,
+            "word_edits": 4297,
+            "word_total": 4919,
+            "char_edits": 25035,
+            "char_total": 34053
+          },
+          "nw": {
+            "wer": 0.87487,
+            "cer": 0.73838,
+            "word_edits": 4370,
+            "word_total": 4995,
+            "char_edits": 25587,
+            "char_total": 34653
+          },
+          "nd": {
+            "wer": 0.8699,
+            "cer": 0.73146,
+            "word_edits": 3838,
+            "word_total": 4412,
+            "char_edits": 22553,
+            "char_total": 30833
+          }
+        },
+        "yod47": {
+          "clips": 47,
+          "wer": 0.94703,
+          "cer": 0.85887,
+          "word_edits": 590,
+          "word_total": 623,
+          "char_edits": 3201,
+          "char_total": 3727,
+          "brand": {
+            "hits": 0,
+            "total": 28,
+            "recall": 0.0,
+            "fp": 0,
+            "misses": [
+              {
+                "kw": "martabak",
+                "ref": "Aku belinya di martabak bangka guys.",
+                "hyp": "aku"
+              },
+              {
+                "kw": "gofood",
+                "ref": "menu babi di gofood ini",
+                "hyp": ""
+              },
+              {
+                "kw": "bri",
+                "ref": "itu lebih baik ya dibandingkan BRI seperti nah siapa tahu ya kita mendoakan yang terbaik",
+                "hyp": "dan dan sampai tahu juga"
+              },
+              {
+                "kw": "mandiri",
+                "ref": "yang harus apa ya kita bisa mandiri, bisa berkreasi kemudian bahkan bisa berkolaborasi",
+                "hyp": "kita bisa menjadiasi"
+              },
+              {
+                "kw": "shopee",
+                "ref": "produk paling aman melalui aplikasi shopee dengan nama tokonya adalah mistok majenang",
+                "hyp": "bahwa yang dengan dis"
+              },
+              {
+                "kw": "mandiri",
+                "ref": "lain, jadi kita tuh harus bisa mandiri berdaya nah, dan satu hal lagi poinnya adalah",
+                "hyp": "ini"
+              },
+              {
+                "kw": "nasi goreng",
+                "ref": "Ada bakwan jagung, nasi goreng dan gak ketinggalan kopi tentunya",
+                "hyp": "masih kalau kita"
+              },
+              {
+                "kw": "gofood",
+                "ref": "atau lagi main ke daerah Serpong di GoFood ada babi banget kelas 4 B2 hits",
+                "hyp": "bahwa satu"
+              },
+              {
+                "kw": "shopee",
+                "ref": "melalui aplikasi Shopee dengan nama tokonya adalah misto majenang saya pastikan itu adalah belakang",
+                "hyp": "ini kita dengan adalah dis"
+              },
+              {
+                "kw": "mandiri",
+                "ref": "imersif secara mandiri tanpa harus memiliki keterampilan coding. Teknologi telah menjadikan ekosistem",
+                "hyp": "secara ini harus dan dan kita"
+              }
+            ]
+          }
+        },
+        "en": {
+          "clips": 100,
+          "wer": 0.95853,
+          "cer": 0.92532,
+          "word_edits": 1803,
+          "word_total": 1881,
+          "char_edits": 9380,
+          "char_total": 10137
+        }
+      },
+      "perf": {
+        "4": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 0.613,
+            "rtf": 0.00051,
+            "realtime_x": 1954.1,
+            "peak_rss_mib": 13.68
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 1.442,
+            "rtf": 0.00047,
+            "realtime_x": 2142.1,
+            "peak_rss_mib": 14.73
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.181,
+            "rtf": 0.00049,
+            "realtime_x": 2024.3,
+            "peak_rss_mib": 11.72
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 0.346,
+            "rtf": 0.0005,
+            "realtime_x": 1996.2,
+            "peak_rss_mib": 14.13
+          }
+        },
+        "1": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 1.548,
+            "rtf": 0.00129,
+            "realtime_x": 773.8,
+            "peak_rss_mib": 12.2
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 3.946,
+            "rtf": 0.00128,
+            "realtime_x": 782.8,
+            "peak_rss_mib": 11.88
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.462,
+            "rtf": 0.00126,
+            "realtime_x": 793.1,
+            "peak_rss_mib": 11.44
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 0.885,
+            "rtf": 0.00128,
+            "realtime_x": 780.4,
+            "peak_rss_mib": 12.45
+          }
+        }
+      }
+    },
+    {
+      "name": "nano3ep_q4",
+      "path": "/root/arbo-nano-work/d128_l10_kd3ep/tstt_out/arbo-nano-v1-d128-l10.q4.tstt",
+      "sizes": {
+        "raw_bytes": 2703402,
+        "gzip9_bytes": 2450652,
+        "br11_bytes": null,
+        "br11_note": "brotli not installed"
+      },
+      "accuracy": {
+        "id100": {
+          "clips": 100,
+          "no_digit_clips": 86,
+          "dig": {
+            "wer": 0.86681,
+            "cer": 0.7208,
+            "word_edits": 1640,
+            "word_total": 1892,
+            "char_edits": 9431,
+            "char_total": 13084
+          },
+          "nw": {
+            "wer": 0.86835,
+            "cer": 0.72465,
+            "word_edits": 1682,
+            "word_total": 1937,
+            "char_edits": 9748,
+            "char_total": 13452
+          },
+          "nd": {
+            "wer": 0.85302,
+            "cer": 0.71228,
+            "word_edits": 1329,
+            "word_total": 1558,
+            "char_edits": 7813,
+            "char_total": 10969
+          }
+        },
+        "id291": {
+          "clips": 291,
+          "no_digit_clips": 266,
+          "dig": {
+            "wer": 0.87619,
+            "cer": 0.73629,
+            "word_edits": 4310,
+            "word_total": 4919,
+            "char_edits": 25073,
+            "char_total": 34053
+          },
+          "nw": {
+            "wer": 0.87748,
+            "cer": 0.73921,
+            "word_edits": 4383,
+            "word_total": 4995,
+            "char_edits": 25616,
+            "char_total": 34653
+          },
+          "nd": {
+            "wer": 0.87194,
+            "cer": 0.73321,
+            "word_edits": 3847,
+            "word_total": 4412,
+            "char_edits": 22607,
+            "char_total": 30833
+          }
+        },
+        "yod47": {
+          "clips": 47,
+          "wer": 0.95024,
+          "cer": 0.86826,
+          "word_edits": 592,
+          "word_total": 623,
+          "char_edits": 3236,
+          "char_total": 3727,
+          "brand": {
+            "hits": 0,
+            "total": 28,
+            "recall": 0.0,
+            "fp": 0,
+            "misses": [
+              {
+                "kw": "martabak",
+                "ref": "Aku belinya di martabak bangka guys.",
+                "hyp": "aku"
+              },
+              {
+                "kw": "gofood",
+                "ref": "menu babi di gofood ini",
+                "hyp": ""
+              },
+              {
+                "kw": "bri",
+                "ref": "itu lebih baik ya dibandingkan BRI seperti nah siapa tahu ya kita mendoakan yang terbaik",
+                "hyp": "dan dan sampai tahu yang juga"
+              },
+              {
+                "kw": "mandiri",
+                "ref": "yang harus apa ya kita bisa mandiri, bisa berkreasi kemudian bahkan bisa berkolaborasi",
+                "hyp": "kita bisa merekaasi"
+              },
+              {
+                "kw": "shopee",
+                "ref": "produk paling aman melalui aplikasi shopee dengan nama tokonya adalah mistok majenang",
+                "hyp": "kita bahwa yang dengan dis"
+              },
+              {
+                "kw": "mandiri",
+                "ref": "lain, jadi kita tuh harus bisa mandiri berdaya nah, dan satu hal lagi poinnya adalah",
+                "hyp": ""
+              },
+              {
+                "kw": "nasi goreng",
+                "ref": "Ada bakwan jagung, nasi goreng dan gak ketinggalan kopi tentunya",
+                "hyp": "masih kalau kita"
+              },
+              {
+                "kw": "gofood",
+                "ref": "atau lagi main ke daerah Serpong di GoFood ada babi banget kelas 4 B2 hits",
+                "hyp": "satu"
+              },
+              {
+                "kw": "shopee",
+                "ref": "melalui aplikasi Shopee dengan nama tokonya adalah misto majenang saya pastikan itu adalah belakang",
+                "hyp": "ini kita dengan adalah dis"
+              },
+              {
+                "kw": "mandiri",
+                "ref": "imersif secara mandiri tanpa harus memiliki keterampilan coding. Teknologi telah menjadikan ekosistem",
+                "hyp": "secara ini harus dan dan kita"
+              }
+            ]
+          }
+        },
+        "en": {
+          "clips": 100,
+          "wer": 0.95534,
+          "cer": 0.91082,
+          "word_edits": 1797,
+          "word_total": 1881,
+          "char_edits": 9233,
+          "char_total": 10137
+        }
+      },
+      "perf": {
+        "4": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 0.565,
+            "rtf": 0.00047,
+            "realtime_x": 2120.1,
+            "peak_rss_mib": 16.0
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 1.409,
+            "rtf": 0.00046,
+            "realtime_x": 2192.3,
+            "peak_rss_mib": 16.99
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.175,
+            "rtf": 0.00048,
+            "realtime_x": 2093.7,
+            "peak_rss_mib": 14.16
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 0.32,
+            "rtf": 0.00046,
+            "realtime_x": 2158.3,
+            "peak_rss_mib": 16.27
+          }
+        },
+        "1": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 1.589,
+            "rtf": 0.00133,
+            "realtime_x": 753.8,
+            "peak_rss_mib": 14.46
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 3.934,
+            "rtf": 0.00127,
+            "realtime_x": 785.2,
+            "peak_rss_mib": 14.05
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.531,
+            "rtf": 0.00145,
+            "realtime_x": 690.0,
+            "peak_rss_mib": 14.22
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 0.893,
+            "rtf": 0.00129,
+            "realtime_x": 773.4,
+            "peak_rss_mib": 15.09
+          }
+        }
+      }
+    }
+  ]
+}

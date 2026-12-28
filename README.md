@@ -5,7 +5,8 @@
 
 Indonesian-first and bilingual (ID + EN) Speech-to-Text models built on NVIDIA NeMo Conformer-CTC and FastConformer, compiled to `.tstt` for the pure-C99 and WebAssembly `spelabs-ai/tstt` engine:
 - **Tier 1 Tiny (ID, recommended)**: `arbo-tstt-id-tiny-v0.3.1.q8rs.tstt` (14.17 MB) / `arbo-tstt-id-tiny-v0.3.1.q8.tstt` (13.94 MB, cased + punct + digits, 50/50 soup with YODAS3 6k). Previous: `arbo-tstt-id-tiny-v0.3.q8.tstt` (13.94 MB) and `arbo-tstt-id-tiny.q8.tstt` (v0.2, 13.94 MB, lowercase, 13M params, Conformer-CTC).
-- **Tier 2 Accurate Bilingual v5 (ID + EN, recommended)**: `arbo-tstt-id-en-accurate-v5.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 718.85 h training).
+- **Tier 2 Accurate Bilingual v6 (ID + EN, recommended)**: `arbo-tstt-id-en-accurate-v6.q4.tstt` (62.83 MB Q4) and `arbo-tstt-id-en-accurate-v6.q8rs.tstt` (111.78 MB Q8RS, 114M params, FastConformer CTC with digit-preserving `0-9` 1,024-token BPE, 1M GS2 + 2-round local polish + 50/50 soup).
+- **Tier 2 Accurate Bilingual v5 (ID + EN)**: `arbo-tstt-id-en-accurate-v5.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 718.85 h training).
 - **Tier 2 Accurate Bilingual v4 (ID + EN)**: `arbo-tstt-id-en-accurate-v4.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC, 443.31 h training).
 - **Tier 2 Accurate Bilingual v3 (ID + EN)**: `arbo-tstt-id-en-accurate-v3.q4.tstt` (62.54 MB Q4) and `arbo-tstt-id-en-accurate-v3.q8rs.tstt` (111.49 MB Q8RS, 114M params, FastConformer CTC).
 
@@ -19,7 +20,9 @@ Benchmark references in `id_rows.json` were cleaned on 2026-12-26 after finding 
 
 | Runtime and Model | Size (MB) | Compute (4t) | RTF / Speed | WER / CER (digits) | WER / CER (numwords) | Output |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `tstt` `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (114M, ID+EN, 718.85h) | 111.49 MB | 3.78 s | 0.0032 (317.3x RT) | **17.23% / 6.86%** | **13.57% / 3.82%** | lowercase |
+| `tstt` `arbo-tstt-id-en-accurate-v6.q8rs.tstt` (114M, ID+EN, digits 0-9, 1M GS2 + polish) | 111.78 MB | **3.33 s** | **0.0028 (359.5x RT)** | **13.53% / 4.26%** | **12.18% / 3.96%** | lowercase + digits |
+| `tstt` `arbo-tstt-id-en-accurate-v6.q4.tstt` (114M, ID+EN, digits 0-9, 1M GS2 + polish) | 62.83 MB | 3.45 s | 0.0029 (347.6x RT) | 14.06% / 4.40% | 12.64% / 4.01% | lowercase + digits |
+| `tstt` `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (114M, ID+EN, 718.85h) | 111.49 MB | 3.78 s | 0.0032 (317.3x RT) | 17.23% / 6.86% | 13.57% / 3.82% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v5.q4.tstt` (114M, ID+EN, 718.85h) | 62.54 MB | 3.56 s | 0.0030 (336.5x RT) | 18.66% / 7.34% | 14.76% / 4.19% | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (114M, ID+EN, v0.4.0) | 111.49 MB | **3.44 s** | **0.0029 (348.7x RT)** | **18.08% / 6.99%** | **14.60% / 4.03%** | lowercase |
 | `tstt` `arbo-tstt-id-en-accurate-v4.q4.tstt` (114M, ID+EN, v0.4.0) | 62.54 MB | 3.58 s | 0.0030 (334.6x RT) | 19.82% / 7.52% | 16.10% / 4.45% | lowercase |
@@ -42,7 +45,9 @@ Legacy pre-fix 100-clip measurements (not yet re-run on cleaned `id_rows.json` b
 
 | Model | Size (MB) | Compute (4t) | Speed | WER / CER (digits) | WER / CER (numwords) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (718.85h) | 111.49 MB | **8.50 s** | **363.4x RT** | **15.04% / 5.28%** | **12.73% / 3.48%** |
+| `arbo-tstt-id-en-accurate-v6.q8rs.tstt` (digits 0-9, 1M GS2 + polish) | 111.78 MB | **8.43 s** | **366.6x RT** | **12.71% / 3.61%** | **11.75% / 3.47%** |
+| `arbo-tstt-id-en-accurate-v6.q4.tstt` (digits 0-9, 1M GS2 + polish) | 62.83 MB | 8.83 s | 349.9x RT | 13.13% / 3.82% | 12.25% / 3.74% |
+| `arbo-tstt-id-en-accurate-v5.q8rs.tstt` (718.85h) | 111.49 MB | 8.50 s | 363.4x RT | 15.04% / 5.28% | 12.73% / 3.48% |
 | `arbo-tstt-id-en-accurate-v5.q4.tstt` (718.85h) | 62.54 MB | 9.02 s | 342.5x RT | 16.37% / 5.72% | 14.11% / 3.93% |
 | `arbo-tstt-id-en-accurate-v4.q8rs.tstt` (v0.4.0) | 111.49 MB | **9.31 s** | **331.9x RT** | **16.39% / 5.72%** | **14.07% / 3.92%** |
 | `arbo-tstt-id-en-accurate-v4.q4.tstt` (v0.4.0) | 62.54 MB | **8.61 s** | **358.9x RT** | 17.83% / 6.18% | 15.42% / 4.29% |
@@ -70,6 +75,24 @@ With capitalization and punctuation scored verbatim (`eval_report_tiny_v0.3.1.js
 | FLEURS ID 291c (numwords) | 16.90% / 4.63% | 15.02% / 4.39% | **14.59% / 4.05%** | 18.58% / 5.19% | 16.18% / 4.71% | **16.08% / 4.36%** |
 | YODAS3 Brand/UMKM (55c, excluded) | 54.22% (11/55) | 53.01% (12/55) | **51.05% (13/55)** | 56.48% (9/55) | 55.27% (11/55) | **53.92% (11/55)** |
 | LibriSpeech EN (200c) | 3.83% / 1.40% | 3.77% / 1.55% | **3.74% / 1.37%** | 4.14% / 1.58% | 3.97% / 1.78% | **3.97% / 1.52%** |
+
+#### Head-to-Head v5 vs v6 & Arena Beam+Hotwords (`tstt` commit `739780b` / PR #20, 4t)
+
+`arbo-tstt-id-en-accurate-v6` introduces a fresh lowercase 1,024-token SentencePiece BPE tokenizer with `split_digits=True` and `required_chars="0123456789"` (digits `0-9` mapped to IDs `1014-1023`, `0.0%` unk). Trained from `nvidia/parakeet-tdt_ctc-110m` with encoder grafted from `v5_ep01.nemo`: 1 epoch on **1,079,301 clips** (1M `speechcolab/gigaspeech2` ID + 22,906 CV11 + 5x FLEURS ID + 25k Libri EN + 20k archived `espnet/yodas3` `CC-BY-4.0`, Colab A100-40GB; CTC head retained after TDT duration head collapsed to `d=4`), followed by two fast local pure-CTC polish rounds on RTX 5060 Ti (Round 1: 87,188 clips with 16,262 digit rows; Round 2: 71,435 clips including 10,195 fresh LibriSpeech `train.100` clips and 30,632 unseen GS2/CV11 clips) and a 50/50 weight soup of `r2_ep00 + r2_ep01`.
+
+| Suite | v5 q8rs | v6 q8rs | v6 q8rs (b8+kw14) | v6 q4 |
+| :--- | :--- | :--- | :--- | :--- |
+| FLEURS ID 100c (digits) | 17.23% | **13.53%** | **13.42%** | 14.06% |
+| FLEURS ID 100c (numwords) | 13.57% | **12.18%** | **12.13%** | 12.64% |
+| FLEURS ID 100c (no-dig, 86c) | 11.49% | **9.76%** | **9.63%** | 10.33% |
+| FLEURS ID 291c (digits / CER) | 15.04% / 5.28% | **12.71% / 3.61%** | **12.71% / 3.58%** | 13.13% / 3.82% |
+| FLEURS ID 291c (numwords) | 12.73% | **11.75%** | **11.73%** | 12.25% |
+| FLEURS ID 291c (no-dig, 266c) | 12.38% | **10.86%** | **10.88%** | 11.36% |
+| YODAS3 Clean (47c) | 40.72% | **35.69%** | **34.91% / 17.87%** | 38.21% |
+| Brand Recall (28 valid, strict) | 14/28 (50.0%) | **17/28 (60.7%, fp=0)** | **20/28 (71.4%, fp=0)** | **18/28 (64.3%)** |
+| LibriSpeech EN (200c) | **3.71%** | 5.39% | 5.30% / 1.67% | 6.10% |
+
+Trade-off note: `v6` improves every Indonesian metric substantially (including breaking 10% on `ID100` digit-free and beating `v5 q8rs` even with `v6 q4`!), while `EN200` is `5.39%` (vs `3.71%` on `v5`) due to the fresh tokenizer and smaller English subset (`10,195` unique `train.100` clips in Round 2). Full report: `models/bi_champ_v6/eval_report_bilingual_v6.json`.
 
 #### Head-to-Head v4 vs v5 & Arena Beam+Hotwords (`tstt` commit `739780b` / PR #20, 4t)
 

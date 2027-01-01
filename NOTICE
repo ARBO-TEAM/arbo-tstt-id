@@ -1,0 +1,41 @@
+arbo-tstt-id
+Third-Party Notices and Attribution
+
+This repository and its released model artifacts incorporate runtime code, teacher pseudo-labels, and/or training datasets from the following projects. Upstream copyright notices and license terms remain in full effect.
+
+1. TelegramMessenger/TinyASR (id-ms)
+   Source: https://huggingface.co/TelegramMessenger/TinyASR
+   Runtime source: https://github.com/dkaraush/tinyasr
+   License: Apache License 2.0
+   Usage: Offline teacher model for dual-teacher Indonesian pseudo-labeling (full-sentence audio in tiny-v0.4 and derivatives). Shipped .tstt models do not bundle TinyASR weights directly.
+   Upstream Apache-2.0 notice: Licensed under the Apache License, Version 2.0; you may obtain a copy at http://www.apache.org/licenses/LICENSE-2.0.
+
+2. Silero VAD (used inside TinyASR offline inference runtime only)
+   Source: https://github.com/snakers4/silero-vad
+   License: MIT License
+
+3. ESPnet YODAS v3
+   Source: https://huggingface.co/datasets/espnet/yodas3
+   License: Creative Commons Attribution 3.0 (CC BY 3.0)
+   Usage: Primary upstream corpus of TinyASR and subset of Indonesian training audio (per-source attribution per dataset card).
+
+4. MLCommons Multilingual Spoken Words Corpus (MSWC) - Indonesian
+   Source: https://huggingface.co/datasets/MLCommons/ml_spoken_words
+   License: Creative Commons Attribution 4.0 (CC BY 4.0)
+   Usage: Real human 1-second isolated Indonesian word clips for tiny-game-v0.3+ short-command fine-tuning and speaker-disjoint evaluation.
+
+5. Google FLEURS (id_id)
+   Source: https://huggingface.co/datasets/google/fleurs
+   License: Creative Commons Attribution 4.0 (CC BY 4.0)
+
+6. Mozilla Common Voice 11.0 (id)
+   Source: https://huggingface.co/datasets/mozilla-foundation/common_voice_11_0
+   License: CC0 1.0 Universal (Public Domain Dedication)
+
+7. GigaSpeech 2 (Indonesian)
+   Source: https://huggingface.co/datasets/speechcolab/gigaspeech2
+   License: Upstream dataset terms apply (see dataset card).
+
+8. spelabs-ai/tstt
+   Source: https://github.com/spelabs-ai/tstt
+   License: MIT License (see wasm_demo/LICENSE-tstt.txt)

@@ -1,0 +1,429 @@
+{
+  "general": {},
+  "game": {
+    "game_v0.3": {
+      "path": "/root/arbo-tiny-game-v3-work/soups/v03b_ep5_s085.q8rs.tstt",
+      "id291": [
+        26.65,
+        7.83
+      ],
+      "rt4": 522.1,
+      "configs": {
+        "greedy": {
+          "spk12_pos_pct": 71.86,
+          "spk12_fp": [
+            14,
+            1000
+          ],
+          "mswc_test_pos_pct": 79.71,
+          "mswc_test_fp": [
+            46,
+            4220
+          ],
+          "syn_v2_clean_pct": 69.91,
+          "syn_v2_raw_pct": 68.03,
+          "syn_v2_noisy_pct": 52.35,
+          "syn_v2_phon_pct": 66.93,
+          "syn_v2_fp": [
+            4,
+            274
+          ],
+          "core22": [
+            17,
+            22
+          ],
+          "core22_misses": [
+            [
+              "setrum",
+              "set terum"
+            ],
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "gempa",
+              "gamppa"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        },
+        "b8:1.5g4": {
+          "spk12_pos_pct": 77.25,
+          "spk12_fp": [
+            40,
+            1000
+          ],
+          "mswc_test_pos_pct": 86.23,
+          "mswc_test_fp": [
+            116,
+            4220
+          ],
+          "syn_v2_clean_pct": 77.43,
+          "syn_v2_raw_pct": 76.96,
+          "syn_v2_noisy_pct": 62.54,
+          "syn_v2_phon_pct": 73.35,
+          "syn_v2_fp": [
+            8,
+            274
+          ],
+          "core22": [
+            17,
+            22
+          ],
+          "core22_misses": [
+            [
+              "setrum",
+              "set terum"
+            ],
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "gempa",
+              "gampang"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        },
+        "b8:2.5all": {
+          "spk12_pos_pct": 79.04,
+          "spk12_fp": [
+            68,
+            1000
+          ],
+          "mswc_test_pos_pct": 86.23,
+          "mswc_test_fp": [
+            200,
+            4220
+          ],
+          "syn_v2_clean_pct": 81.03,
+          "syn_v2_raw_pct": 79.94,
+          "syn_v2_noisy_pct": 67.87,
+          "syn_v2_phon_pct": 79.31,
+          "syn_v2_fp": [
+            11,
+            274
+          ],
+          "core22": [
+            17,
+            22
+          ],
+          "core22_misses": [
+            [
+              "setrum",
+              "set terum"
+            ],
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "gempa",
+              "gampang"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        }
+      }
+    },
+    "g04_ep5_s85": {
+      "path": "/root/arbo-tiny-v4-work/soups/g04_ep5_s085.q8rs.tstt",
+      "id291": [
+        26.69,
+        7.86
+      ],
+      "rt4": 531.1,
+      "configs": {
+        "greedy": {
+          "spk12_pos_pct": 71.86,
+          "spk12_fp": [
+            9,
+            1000
+          ],
+          "mswc_test_pos_pct": 78.99,
+          "mswc_test_fp": [
+            48,
+            4220
+          ],
+          "syn_v2_clean_pct": 69.44,
+          "syn_v2_raw_pct": 64.11,
+          "syn_v2_noisy_pct": 50.78,
+          "syn_v2_phon_pct": 66.61,
+          "syn_v2_fp": [
+            6,
+            274
+          ],
+          "core22": [
+            16,
+            22
+          ],
+          "core22_misses": [
+            [
+              "setrum",
+              "set terum"
+            ],
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "gempa",
+              "gamppa"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ],
+            [
+              "kanan",
+              "kenang"
+            ]
+          ]
+        },
+        "b8:1.5g4": {
+          "spk12_pos_pct": 79.04,
+          "spk12_fp": [
+            43,
+            1000
+          ],
+          "mswc_test_pos_pct": 84.06,
+          "mswc_test_fp": [
+            124,
+            4220
+          ],
+          "syn_v2_clean_pct": 79.15,
+          "syn_v2_raw_pct": 72.73,
+          "syn_v2_noisy_pct": 60.82,
+          "syn_v2_phon_pct": 75.71,
+          "syn_v2_fp": [
+            8,
+            274
+          ],
+          "core22": [
+            19,
+            22
+          ],
+          "core22_misses": [
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        },
+        "b8:2.5all": {
+          "spk12_pos_pct": 79.04,
+          "spk12_fp": [
+            73,
+            1000
+          ],
+          "mswc_test_pos_pct": 84.06,
+          "mswc_test_fp": [
+            222,
+            4220
+          ],
+          "syn_v2_clean_pct": 81.19,
+          "syn_v2_raw_pct": 75.55,
+          "syn_v2_noisy_pct": 67.08,
+          "syn_v2_phon_pct": 79.31,
+          "syn_v2_fp": [
+            11,
+            274
+          ],
+          "core22": [
+            19,
+            22
+          ],
+          "core22_misses": [
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        }
+      }
+    },
+    "g0304_soup": {
+      "path": "/root/arbo-tiny-v4-work/soups/g0304_soup.q8rs.tstt",
+      "id291": [
+        26.75,
+        7.93
+      ],
+      "rt4": 485.9,
+      "configs": {
+        "greedy": {
+          "spk12_pos_pct": 74.25,
+          "spk12_fp": [
+            10,
+            1000
+          ],
+          "mswc_test_pos_pct": 80.43,
+          "mswc_test_fp": [
+            50,
+            4220
+          ],
+          "syn_v2_clean_pct": 71.16,
+          "syn_v2_raw_pct": 68.18,
+          "syn_v2_noisy_pct": 52.51,
+          "syn_v2_phon_pct": 68.5,
+          "syn_v2_fp": [
+            6,
+            274
+          ],
+          "core22": [
+            17,
+            22
+          ],
+          "core22_misses": [
+            [
+              "setrum",
+              "set terum"
+            ],
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "gempa",
+              "gamppa"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        },
+        "b8:1.5g4": {
+          "spk12_pos_pct": 79.04,
+          "spk12_fp": [
+            42,
+            1000
+          ],
+          "mswc_test_pos_pct": 85.51,
+          "mswc_test_fp": [
+            117,
+            4220
+          ],
+          "syn_v2_clean_pct": 78.84,
+          "syn_v2_raw_pct": 76.18,
+          "syn_v2_noisy_pct": 62.85,
+          "syn_v2_phon_pct": 75.39,
+          "syn_v2_fp": [
+            10,
+            274
+          ],
+          "core22": [
+            18,
+            22
+          ],
+          "core22_misses": [
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "gempa",
+              "gampang"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        },
+        "b8:2.5all": {
+          "spk12_pos_pct": 80.24,
+          "spk12_fp": [
+            74,
+            1000
+          ],
+          "mswc_test_pos_pct": 86.96,
+          "mswc_test_fp": [
+            207,
+            4220
+          ],
+          "syn_v2_clean_pct": 81.03,
+          "syn_v2_raw_pct": 79.47,
+          "syn_v2_noisy_pct": 66.93,
+          "syn_v2_phon_pct": 79.15,
+          "syn_v2_fp": [
+            12,
+            274
+          ],
+          "core22": [
+            18,
+            22
+          ],
+          "core22_misses": [
+            [
+              "beku",
+              "baup"
+            ],
+            [
+              "tanah",
+              "panah"
+            ],
+            [
+              "gempa",
+              "gampang"
+            ],
+            [
+              "hindar",
+              "hindang"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

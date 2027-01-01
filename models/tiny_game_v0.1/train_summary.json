@@ -1,0 +1,306 @@
+{
+  "args": {
+    "init_ext_dir": "/root/arbo-tiny-v3-soup-sweep/ext_soup_50_gs50",
+    "work_dir": "/root/arbo-tiny-game-work",
+    "val_id_manifest": "/root/arbo-tiny-v3-work/manifests/val_id_manifest.json",
+    "gs2_manifest": "/root/arbo-tiny-v3-work/manifests/gs2_id_whisper_v3_turbo_punct.jsonl",
+    "cv11_manifest": "/root/arbo-tiny-v3-work/manifests/cv11_id_train.jsonl",
+    "yodas3_manifest": "/root/yodas3-probe/manifests/yodas3_pure_tiny_noleak.jsonl",
+    "fleurs_manifest": "/root/arbo-tiny-v3-work/manifests/fleurs_id_train.jsonl",
+    "game_upsample": 2,
+    "neg_upsample": 2,
+    "replay_gs2": 4500,
+    "replay_cv11": 3000,
+    "replay_yodas3": 1200,
+    "replay_fleurs": 800,
+    "min_replay_dur": 0.5,
+    "max_replay_dur": 16.0,
+    "epochs": 5,
+    "batch_size": 48,
+    "val_batch_size": 32,
+    "lr": 0.00015,
+    "min_lr_ratio": 0.05,
+    "warmup_ratio": 0.08,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "max_id_wer_reg_pp": 1.5,
+    "num_workers": 4,
+    "pin_memory": true,
+    "seed": 42,
+    "log_every": 40,
+    "smoke_steps": 0,
+    "soup_alphas": "0.3,0.5,0.7,0.85,1.0",
+    "tstt_repo": "/root/tstt-src",
+    "export_prefix": "arbo-tstt-id-tiny-game-v0.1",
+    "no_export": false
+  },
+  "data_stats": {
+    "game_pos": 9820,
+    "game_neg": 3560,
+    "gs2": 4500,
+    "cv11": 3000,
+    "yodas3": 1200,
+    "fleurs": 800
+  },
+  "base": {
+    "game_clean": {
+      "clips": 491,
+      "exact_pct": 39.1,
+      "one_word_pct": 39.08,
+      "wer": 0.45586,
+      "cer": 0.14087
+    },
+    "id291": {
+      "clips": 291,
+      "norm_wer": 0.24111,
+      "norm_cer": 0.06945
+    }
+  },
+  "id_wer_cap": 0.25611,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 1.17746,
+      "epoch_sec": 77.3,
+      "qualified": false,
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 65.99,
+          "one_word_pct": 58.4,
+          "wer": 0.23942,
+          "cer": 0.07472
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.26977,
+          "norm_cer": 0.07776
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.71082,
+      "epoch_sec": 76.7,
+      "qualified": false,
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 73.93,
+          "one_word_pct": 68.07,
+          "wer": 0.17654,
+          "cer": 0.05224
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.26672,
+          "norm_cer": 0.0782
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.60104,
+      "epoch_sec": 75.5,
+      "qualified": false,
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 74.54,
+          "one_word_pct": 71.43,
+          "wer": 0.18017,
+          "cer": 0.05224
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.28827,
+          "norm_cer": 0.08716
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.55542,
+      "epoch_sec": 75.5,
+      "qualified": false,
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 76.58,
+          "one_word_pct": 72.69,
+          "wer": 0.16445,
+          "cer": 0.05074
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.28054,
+          "norm_cer": 0.08405
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5364,
+      "epoch_sec": 77.3,
+      "qualified": false,
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 74.13,
+          "one_word_pct": 71.43,
+          "wer": 0.17533,
+          "cer": 0.05695
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.26855,
+          "norm_cer": 0.07861
+        }
+      }
+    }
+  ],
+  "best_qualified_epoch": -1,
+  "best_overall_epoch": 4,
+  "chosen_epoch": 4,
+  "chosen_reason": "fallback_overall_best",
+  "best_nemo": "/root/arbo-tiny-game-work/ft_run/tiny_game_best.nemo",
+  "final_nemo": "/root/arbo-tiny-game-work/ft_run/tiny_game_final.nemo",
+  "soup": [
+    {
+      "alpha": 0.3,
+      "tag": "soup_030",
+      "nemo": "/root/arbo-tiny-game-work/ft_run/tiny_game_soup_030.nemo",
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 47.05,
+          "one_word_pct": 43.28,
+          "wer": 0.38694,
+          "cer": 0.11711
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.23867,
+          "norm_cer": 0.06977
+        }
+      },
+      "tstt": {
+        "q8": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_030.q8.tstt",
+        "q8_bytes": 13938176,
+        "q8rs": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_030.q8rs.tstt",
+        "q8rs_bytes": 14169348,
+        "q4": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_030.q4.tstt",
+        "q4_bytes": 8867968
+      }
+    },
+    {
+      "alpha": 0.5,
+      "tag": "soup_050",
+      "nemo": "/root/arbo-tiny-game-work/ft_run/tiny_game_soup_050.nemo",
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 47.45,
+          "one_word_pct": 41.6,
+          "wer": 0.3688,
+          "cer": 0.11133
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.25005,
+          "norm_cer": 0.07295
+        }
+      },
+      "tstt": {
+        "q8": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_050.q8.tstt",
+        "q8_bytes": 13938176,
+        "q8rs": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_050.q8rs.tstt",
+        "q8rs_bytes": 14169348,
+        "q4": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_050.q4.tstt",
+        "q4_bytes": 8867968
+      }
+    },
+    {
+      "alpha": 0.7,
+      "tag": "soup_070",
+      "nemo": "/root/arbo-tiny-game-work/ft_run/tiny_game_soup_070.nemo",
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 65.38,
+          "one_word_pct": 61.76,
+          "wer": 0.23942,
+          "cer": 0.06872
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.25554,
+          "norm_cer": 0.07547
+        }
+      },
+      "tstt": {
+        "q8": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_070.q8.tstt",
+        "q8_bytes": 13938176,
+        "q8rs": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_070.q8rs.tstt",
+        "q8rs_bytes": 14169348,
+        "q4": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_070.q4.tstt",
+        "q4_bytes": 8867968
+      }
+    },
+    {
+      "alpha": 0.85,
+      "tag": "soup_085",
+      "nemo": "/root/arbo-tiny-game-work/ft_run/tiny_game_soup_085.nemo",
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 74.13,
+          "one_word_pct": 71.85,
+          "wer": 0.18501,
+          "cer": 0.0563
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.26753,
+          "norm_cer": 0.07926
+        }
+      },
+      "tstt": {
+        "q8": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_085.q8.tstt",
+        "q8_bytes": 13938176,
+        "q8rs": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_085.q8rs.tstt",
+        "q8rs_bytes": 14169348,
+        "q4": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_085.q4.tstt",
+        "q4_bytes": 8867968
+      }
+    },
+    {
+      "alpha": 1.0,
+      "tag": "soup_100",
+      "nemo": "/root/arbo-tiny-game-work/ft_run/tiny_game_soup_100.nemo",
+      "val": {
+        "game_clean": {
+          "clips": 491,
+          "exact_pct": 76.58,
+          "one_word_pct": 72.69,
+          "wer": 0.16445,
+          "cer": 0.05074
+        },
+        "id291": {
+          "clips": 291,
+          "norm_wer": 0.28054,
+          "norm_cer": 0.08405
+        }
+      },
+      "tstt": {
+        "q8": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_100.q8.tstt",
+        "q8_bytes": 13938176,
+        "q8rs": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_100.q8rs.tstt",
+        "q8rs_bytes": 14169348,
+        "q4": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_100.q4.tstt",
+        "q4_bytes": 8867968
+      }
+    }
+  ],
+  "exports": {}
+}

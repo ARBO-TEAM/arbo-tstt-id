@@ -1,0 +1,332 @@
+{
+  "model": "arbo-tstt-id-tiny-game-v0.3",
+  "base_model": "arbo-tstt-id-tiny-v0.3.1 (50/50 soup)",
+  "selected_variant": "v03b_ep5_s085 (0.85 * exp_b_bal2_ep5 + 0.15 * tiny-v0.3.1)",
+  "training_data": {
+    "mswc_id_train_spk88_pos": "667 * 5 = 3335 real human 1s clips (45 words, 0 speaker overlap with spk12)",
+    "mswc_id_train_spk88_neg": "12000 real human 1s clips with random silence pad/gain/noise aug",
+    "synth_v2_game_pos": "7150 * 2 = 14300 + 700 collision extra (15 words, 4x)",
+    "synth_v2_game_neg": "2740",
+    "real_sentence_replay": {
+      "gs2": 4500,
+      "cv11": 2500,
+      "yodas3": 1200,
+      "fleurs": 1000
+    }
+  },
+  "caveat": "MSWC-ID official test shares 97/104 speakers with train. Use spk12 (167 pos / 1000 neg, 0 speaker overlap) as the strict unseen-speaker real-human benchmark.",
+  "files": {
+    "q8rs": {
+      "filename": "arbo-tstt-id-tiny-game-v0.3.q8rs.tstt",
+      "bytes": 14169348
+    },
+    "q4": {
+      "filename": "arbo-tstt-id-tiny-game-v0.3.q4.tstt",
+      "bytes": 8867968
+    }
+  },
+  "winner_eval": {
+    "q8rs": {
+      "id291_wer_cer": [
+        26.65,
+        7.83
+      ],
+      "rt_4t": 529.4,
+      "rt_1t_60": 183.8,
+      "configs": {
+        "greedy": {
+          "spk12_pos": [
+            71.86,
+            120,
+            167
+          ],
+          "spk12_neg_fp": [
+            1.4,
+            14,
+            1000
+          ],
+          "mswc_test_pos": [
+            79.71,
+            110,
+            138
+          ],
+          "mswc_test_neg_fp": [
+            1.09,
+            46,
+            4220
+          ],
+          "syn_v2_clean": [
+            69.91,
+            446,
+            638
+          ],
+          "syn_v2_raw": [
+            68.03,
+            434,
+            638
+          ],
+          "syn_v2_noisy": [
+            52.35,
+            334,
+            638
+          ],
+          "syn_v2_phonetic": [
+            66.93,
+            427,
+            638
+          ],
+          "syn_v2_neg_fp": [
+            1.46,
+            4,
+            274
+          ]
+        },
+        "b8:1.5g4": {
+          "spk12_pos": [
+            77.25,
+            129,
+            167
+          ],
+          "spk12_neg_fp": [
+            4.0,
+            40,
+            1000
+          ],
+          "mswc_test_pos": [
+            86.23,
+            119,
+            138
+          ],
+          "mswc_test_neg_fp": [
+            2.75,
+            116,
+            4220
+          ],
+          "syn_v2_clean": [
+            77.43,
+            494,
+            638
+          ],
+          "syn_v2_raw": [
+            76.96,
+            491,
+            638
+          ],
+          "syn_v2_noisy": [
+            62.54,
+            399,
+            638
+          ],
+          "syn_v2_phonetic": [
+            73.35,
+            468,
+            638
+          ],
+          "syn_v2_neg_fp": [
+            2.92,
+            8,
+            274
+          ]
+        },
+        "b8:2.5all": {
+          "spk12_pos": [
+            79.04,
+            132,
+            167
+          ],
+          "spk12_neg_fp": [
+            6.8,
+            68,
+            1000
+          ],
+          "mswc_test_pos": [
+            86.23,
+            119,
+            138
+          ],
+          "mswc_test_neg_fp": [
+            4.74,
+            200,
+            4220
+          ],
+          "syn_v2_clean": [
+            81.03,
+            517,
+            638
+          ],
+          "syn_v2_raw": [
+            79.94,
+            510,
+            638
+          ],
+          "syn_v2_noisy": [
+            67.87,
+            433,
+            638
+          ],
+          "syn_v2_phonetic": [
+            79.31,
+            506,
+            638
+          ],
+          "syn_v2_neg_fp": [
+            4.01,
+            11,
+            274
+          ]
+        }
+      }
+    },
+    "q4": {
+      "id291_wer_cer": [
+        29.72,
+        9.08
+      ],
+      "rt_4t": 539.8,
+      "rt_1t_60": 191.3,
+      "configs": {
+        "greedy": {
+          "spk12_pos": [
+            68.86,
+            115,
+            167
+          ],
+          "spk12_neg_fp": [
+            1.0,
+            10,
+            1000
+          ],
+          "mswc_test_pos": [
+            75.36,
+            104,
+            138
+          ],
+          "mswc_test_neg_fp": [
+            1.28,
+            54,
+            4220
+          ],
+          "syn_v2_clean": [
+            63.64,
+            406,
+            638
+          ],
+          "syn_v2_raw": [
+            62.23,
+            397,
+            638
+          ],
+          "syn_v2_noisy": [
+            48.12,
+            307,
+            638
+          ],
+          "syn_v2_phonetic": [
+            62.23,
+            397,
+            638
+          ],
+          "syn_v2_neg_fp": [
+            1.82,
+            5,
+            274
+          ]
+        },
+        "b8:1.5g4": {
+          "spk12_pos": [
+            76.05,
+            127,
+            167
+          ],
+          "spk12_neg_fp": [
+            2.9,
+            29,
+            1000
+          ],
+          "mswc_test_pos": [
+            80.43,
+            111,
+            138
+          ],
+          "mswc_test_neg_fp": [
+            2.87,
+            121,
+            4220
+          ],
+          "syn_v2_clean": [
+            74.14,
+            473,
+            638
+          ],
+          "syn_v2_raw": [
+            72.1,
+            460,
+            638
+          ],
+          "syn_v2_noisy": [
+            57.84,
+            369,
+            638
+          ],
+          "syn_v2_phonetic": [
+            71.63,
+            457,
+            638
+          ],
+          "syn_v2_neg_fp": [
+            3.65,
+            10,
+            274
+          ]
+        },
+        "b8:2.5all": {
+          "spk12_pos": [
+            77.84,
+            130,
+            167
+          ],
+          "spk12_neg_fp": [
+            6.8,
+            68,
+            1000
+          ],
+          "mswc_test_pos": [
+            82.61,
+            114,
+            138
+          ],
+          "mswc_test_neg_fp": [
+            4.86,
+            205,
+            4220
+          ],
+          "syn_v2_clean": [
+            77.27,
+            493,
+            638
+          ],
+          "syn_v2_raw": [
+            75.86,
+            484,
+            638
+          ],
+          "syn_v2_noisy": [
+            63.95,
+            408,
+            638
+          ],
+          "syn_v2_phonetic": [
+            73.98,
+            472,
+            638
+          ],
+          "syn_v2_neg_fp": [
+            5.11,
+            14,
+            274
+          ]
+        }
+      }
+    }
+  }
+}

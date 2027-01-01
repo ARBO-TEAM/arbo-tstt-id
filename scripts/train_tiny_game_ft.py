@@ -138,11 +138,54 @@ def _rows_to_samples(rows: Sequence[dict[str, Any]], source: str, *, clean_lower
     return out
 
 
+def load_commands_file(path: Path) -> set[str]:
+    phrases: set[str] = set()
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        phrase = line.split("|", 1)[1] if "|" in line else line
+        norm = normalize_game_text(phrase)
+        if norm:
+            phrases.add(norm)
+    return phrases
+
+
+def _load_mswc_train(path: Path, *, aug: bool) -> tuple[list[Sample], list[Sample]]:
+    pos: list[Sample] = []
+    neg: list[Sample] = []
+    pad_dur = 0.25 if aug else 0.0
+    for r in read_manifest(path):
+        fp = str(r.get("audio_filepath") or r.get("path") or "")
+        text = normalize_game_text(str(r.get("text") or ""))
+        if not fp or not text or not os.path.isfile(fp):
+            continue
+        dur = float(r.get("duration") if r.get("duration") is not None else r.get("dur", 0.0)) + pad_dur
+        if str(r.get("category") or "").strip():
+            pos.append(Sample(fp, dur, text, "mswc_pos"))
+        else:
+            neg.append(Sample(fp, dur, text, "mswc_neg"))
+    return pos, neg
+
+
+def _collision_extras(
+    rows: Sequence[Sample],
+    target_words: set[str],
+    upsample: int,
+) -> tuple[list[Sample], set[str]]:
+    if not target_words or upsample <= 0:
+        return [], set()
+    matched = [s for s in rows if s.text in target_words]
+    return matched * upsample, {s.text for s in matched}
+
+
 def build_train_samples(args: argparse.Namespace) -> tuple[list[Sample], dict[str, int]]:
     rng = random.Random(args.seed)
     manifest_dir = args.work_dir / "manifests"
-    game_pos = _rows_to_samples(read_manifest(manifest_dir / "train_game_pos.jsonl"), "game_pos", clean_lower=True)
-    game_neg = _rows_to_samples(read_manifest(manifest_dir / "train_game_neg.jsonl"), "game_neg", clean_lower=True)
+    game_pos_path = args.game_pos_manifest or (manifest_dir / "train_game_pos.jsonl")
+    game_neg_path = args.game_neg_manifest or (manifest_dir / "train_game_neg.jsonl")
+    game_pos = _rows_to_samples(read_manifest(game_pos_path), "game_pos", clean_lower=True)
+    game_neg = _rows_to_samples(read_manifest(game_neg_path), "game_neg", clean_lower=True)
 
     samples: list[Sample] = []
     stats: dict[str, int] = {}
@@ -151,6 +194,36 @@ def build_train_samples(args: argparse.Namespace) -> tuple[list[Sample], dict[st
     stats["game_pos"] = len(game_pos) * args.game_upsample
     samples.extend(game_neg * args.neg_upsample)
     stats["game_neg"] = len(game_neg) * args.neg_upsample
+
+    collision_words = {
+        w for w in (normalize_game_text(tok) for tok in args.collision_words.split(",")) if w
+    }
+    if collision_words and args.collision_upsample > 0:
+        pos_extra, pos_uniq = _collision_extras(game_pos, collision_words, args.collision_upsample)
+        neg_extra, neg_uniq = _collision_extras(game_neg, collision_words, args.collision_upsample)
+        samples.extend(pos_extra)
+        samples.extend(neg_extra)
+        stats["collision_pos_extra"] = len(pos_extra)
+        stats["collision_neg_extra"] = len(neg_extra)
+        print(
+            f"[collision] targets={len(collision_words)} "
+            f"pos_unique={len(pos_uniq)} pos_extra={len(pos_extra)} "
+            f"neg_unique={len(neg_uniq)} neg_extra={len(neg_extra)}",
+            flush=True,
+        )
+
+    if args.mswc_train_manifest is not None:
+        if not args.mswc_train_manifest.is_file():
+            raise FileNotFoundError(f"MSWC train manifest not found: {args.mswc_train_manifest}")
+        mswc_pos, mswc_neg = _load_mswc_train(args.mswc_train_manifest, aug=args.mswc_aug)
+        pos_factor = args.mswc_pos_upsample if args.mswc_pos_upsample > 0 else 1
+        mswc_pos_out = mswc_pos * pos_factor
+        rng.shuffle(mswc_neg)
+        mswc_neg_out = mswc_neg[: args.mswc_neg_cap] if args.mswc_neg_cap > 0 else mswc_neg
+        samples.extend(mswc_pos_out)
+        samples.extend(mswc_neg_out)
+        stats["mswc_pos"] = len(mswc_pos_out)
+        stats["mswc_neg"] = len(mswc_neg_out)
 
     replay_specs = (
         ("gs2", args.gs2_manifest, args.replay_gs2),
@@ -191,7 +264,7 @@ def restore_from_ext_dir(ext_dir: Path, model_cls: Any, init_nemo_path: Path) ->
 
 def log_unk_audit(samples: Sequence[Sample], tokenizer: Any) -> None:
     unk_id = getattr(tokenizer, "unk_id", 0)
-    for src in ("game_pos", "game_neg"):
+    for src in ("game_pos", "game_neg", "mswc_pos", "mswc_neg"):
         seen: set[str] = set()
         unk_tokens = 0
         affected: list[str] = []
@@ -205,6 +278,8 @@ def log_unk_audit(samples: Sequence[Sample], tokenizer: Any) -> None:
                 unk_tokens += cnt
                 if len(affected) < 10:
                     affected.append(s.text)
+        if not seen and src.startswith("mswc_"):
+            continue
         print(
             f"[unk-audit] {src}: unique={len(seen)} unk_tokens={unk_tokens} "
             f"affected_examples={affected}",
@@ -229,6 +304,7 @@ def _make_loader(
     shuffle_buckets: bool,
     seed: int,
     is_val: bool = False,
+    mswc_aug: bool = False,
 ) -> tuple[Any, Any]:
     import numpy as np
     import soundfile as sf
@@ -251,6 +327,20 @@ def _make_loader(
                 x_old = np.linspace(0.0, 1.0, num=len(mono), endpoint=False)
                 x_new = np.linspace(0.0, 1.0, num=new_len, endpoint=False)
                 mono = np.interp(x_new, x_old, mono).astype(np.float32)
+            if not is_val and mswc_aug and s.source in ("mswc_pos", "mswc_neg"):
+                np_rng = np.random.default_rng()
+                gain = float(np_rng.uniform(0.65, 1.30))
+                mono = mono * gain
+                rms = float(np.sqrt(np.mean(mono * mono)))
+                pad_l = int(np_rng.uniform(0.0, 0.25) * TARGET_SR)
+                pad_r = int(np_rng.uniform(0.0, 0.25) * TARGET_SR)
+                if pad_l or pad_r:
+                    mono = np.pad(mono, (pad_l, pad_r), mode="constant")
+                if rms > 1e-6 and float(np_rng.random()) < 0.35:
+                    snr_db = float(np_rng.uniform(10.0, 24.0))
+                    noise_std = rms / (10.0 ** (snr_db / 20.0))
+                    mono = mono + np_rng.normal(0.0, noise_std, size=mono.shape).astype(np.float32)
+                mono = np.clip(mono, -1.0, 1.0).astype(np.float32, copy=False)
             toks = [] if is_val else tokenizer.text_to_ids(s.text)
             return torch.from_numpy(mono), torch.tensor(toks, dtype=torch.long), s.text
 
@@ -349,6 +439,9 @@ def evaluate_both(
     device: Any,
     blank_id: int,
     amp_enabled: bool,
+    mswc_pos_loader: Any = None,
+    mswc_neg_loader: Any = None,
+    cmd_phrase_set: set[str] | None = None,
 ) -> dict[str, Any]:
     g_refs_raw, g_hyps_raw = _decode_loader(model, game_loader, device=device, blank_id=blank_id, amp_enabled=amp_enabled)
     g_refs = [normalize_game_text(r) for r in g_refs_raw]
@@ -363,7 +456,7 @@ def evaluate_both(
     id_hyps = [normalize_id_text(h) for h in id_hyps_raw]
     id_wc = compute_wer_cer(id_refs, id_hyps)
 
-    return {
+    result: dict[str, Any] = {
         "game_clean": {
             "clips": len(g_refs),
             "exact_pct": round((100.0 * g_exact / len(g_refs)) if g_refs else 0.0, 2),
@@ -377,6 +470,71 @@ def evaluate_both(
             "norm_cer": round(id_wc["cer"], 5),
         },
     }
+
+    if mswc_pos_loader is not None:
+        mp_refs_raw, mp_hyps_raw = _decode_loader(
+            model, mswc_pos_loader, device=device, blank_id=blank_id, amp_enabled=amp_enabled
+        )
+        mp_refs = [normalize_game_text(r) for r in mp_refs_raw]
+        mp_hyps = [normalize_game_text(h) for h in mp_hyps_raw]
+        mp_exact = sum(1 for r, h in zip(mp_refs, mp_hyps) if r == h)
+        mp_wc = compute_wer_cer(mp_refs, mp_hyps)
+        result["mswc_pos"] = {
+            "clips": len(mp_refs),
+            "exact_pct": round((100.0 * mp_exact / len(mp_refs)) if mp_refs else 0.0, 2),
+            "wer": round(mp_wc["wer"], 5),
+            "cer": round(mp_wc["cer"], 5),
+        }
+
+    if mswc_neg_loader is not None:
+        mn_refs_raw, mn_hyps_raw = _decode_loader(
+            model, mswc_neg_loader, device=device, blank_id=blank_id, amp_enabled=amp_enabled
+        )
+        mn_refs = [normalize_game_text(r) for r in mn_refs_raw]
+        mn_hyps = [normalize_game_text(h) for h in mn_hyps_raw]
+        mn_exact = sum(1 for r, h in zip(mn_refs, mn_hyps) if r == h)
+        fp_set = cmd_phrase_set or set()
+        fp_count = sum(1 for h in mn_hyps if h in fp_set)
+        mn_wc = compute_wer_cer(mn_refs, mn_hyps)
+        result["mswc_neg"] = {
+            "clips": len(mn_refs),
+            "exact_pct": round((100.0 * mn_exact / len(mn_refs)) if mn_refs else 0.0, 2),
+            "fp_count": fp_count,
+            "fp_pct": round((100.0 * fp_count / len(mn_hyps)) if mn_hyps else 0.0, 2),
+            "cer": round(mn_wc["cer"], 5),
+        }
+
+    return result
+
+
+def _selection_key(metrics: dict[str, Any], select_by: str) -> tuple[float, float, float]:
+    g_exact = metrics["game_clean"]["exact_pct"]
+    g_cer = metrics["game_clean"]["cer"]
+    id_wer = metrics["id291"]["norm_wer"]
+    if select_by == "game" or "mswc_pos" not in metrics:
+        return (g_exact, -g_cer, -id_wer)
+    m_pos = metrics["mswc_pos"]["exact_pct"]
+    m_fp = metrics.get("mswc_neg", {}).get("fp_pct", 0.0)
+    if select_by == "balanced":
+        return (0.55 * m_pos + 0.45 * g_exact - 2.0 * m_fp, -id_wer, -g_cer)
+    return (m_pos - 2.5 * m_fp, g_exact, -id_wer)
+
+
+def _fmt_metrics(metrics: dict[str, Any]) -> str:
+    g = metrics["game_clean"]
+    i = metrics["id291"]
+    parts = [
+        f"game_exact={g['exact_pct']:.2f}%",
+        f"1w={g['one_word_pct']:.2f}%",
+        f"game_wer/cer={g['wer']*100:.2f}/{g['cer']*100:.2f}%",
+    ]
+    if "mswc_pos" in metrics:
+        parts.append(f"mswc_pos={metrics['mswc_pos']['exact_pct']:.2f}%")
+    if "mswc_neg" in metrics:
+        mn = metrics["mswc_neg"]
+        parts.append(f"mswc_neg_fp={mn['fp_pct']:.2f}%({mn['fp_count']}/{mn['clips']})")
+    parts.append(f"id291={i['norm_wer']*100:.2f}/{i['norm_cer']*100:.2f}%")
+    return " ".join(parts)
 
 
 def _safe_extract_tar(tar: tarfile.TarFile, dest: Path) -> None:
@@ -449,6 +607,20 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Fine-tune arbo-tstt-id-tiny-v0.3.1 on short game commands.")
     p.add_argument("--init-ext-dir", type=Path, default=DEFAULT_INIT_EXT_DIR)
     p.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR)
+    p.add_argument("--out-dir", type=Path, default=None)
+    p.add_argument("--game-pos-manifest", type=Path, default=None)
+    p.add_argument("--game-neg-manifest", type=Path, default=None)
+    p.add_argument("--eval-game-clean", type=Path, default=None)
+    p.add_argument("--mswc-train-manifest", type=Path, default=None)
+    p.add_argument("--mswc-pos-upsample", type=int, default=0)
+    p.add_argument("--mswc-neg-cap", type=int, default=0)
+    p.add_argument("--mswc-aug", action="store_true")
+    p.add_argument("--collision-words", type=str, default="")
+    p.add_argument("--collision-upsample", type=int, default=0)
+    p.add_argument("--val-mswc-pos", type=Path, default=None)
+    p.add_argument("--val-mswc-neg", type=Path, default=None)
+    p.add_argument("--commands-file", type=Path, default=None)
+    p.add_argument("--select-by", choices=["game", "balanced", "mswc"], default="game")
     p.add_argument("--val-id-manifest", type=Path, default=DEFAULT_VAL_ID_MANIFEST)
     p.add_argument("--gs2-manifest", type=Path, default=DEFAULT_GS2_MANIFEST)
     p.add_argument("--cv11-manifest", type=Path, default=DEFAULT_CV11_MANIFEST)
@@ -501,13 +673,31 @@ def main(argv: Sequence[str] | None = None) -> int:
     if amp_enabled:
         torch.cuda.manual_seed_all(args.seed)
 
-    out_dir = args.work_dir / "ft_run"
+    out_dir = args.out_dir if args.out_dir is not None else (args.work_dir / "ft_run")
     out_dir.mkdir(parents=True, exist_ok=True)
-    eval_game_path = args.work_dir / "manifests" / "eval_game_pos_news_clean.jsonl"
+    eval_game_path = args.eval_game_clean if args.eval_game_clean is not None else (args.work_dir / "manifests" / "eval_game_pos_news_clean.jsonl")
 
     train_samples, data_stats = build_train_samples(args)
     game_val_samples = _rows_to_samples(read_manifest(eval_game_path), "eval_game_clean", clean_lower=True)
     id_val_samples = _rows_to_samples(read_manifest(args.val_id_manifest), "val_id", clean_lower=False)
+    mswc_pos_val_samples = (
+        _rows_to_samples(read_manifest(args.val_mswc_pos), "eval_mswc_pos", clean_lower=True)
+        if args.val_mswc_pos is not None
+        else []
+    )
+    mswc_neg_val_samples = (
+        _rows_to_samples(read_manifest(args.val_mswc_neg), "eval_mswc_neg", clean_lower=True)
+        if args.val_mswc_neg is not None
+        else []
+    )
+    if args.commands_file is not None:
+        if not args.commands_file.is_file():
+            raise FileNotFoundError(f"Commands file not found: {args.commands_file}")
+        cmd_phrase_set = load_commands_file(args.commands_file)
+    else:
+        cmd_phrase_set = {s.text for s in train_samples if s.source == "game_pos"} | {
+            s.text for s in mswc_pos_val_samples
+        }
     print(f"[data] total={len(train_samples)} stats={json.dumps(data_stats)}", flush=True)
 
     print(f"[model] restoring from {args.init_ext_dir}...", flush=True)
@@ -526,6 +716,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         pin_memory=args.pin_memory and amp_enabled,
         shuffle_buckets=True,
         seed=args.seed,
+        mswc_aug=args.mswc_aug,
     )
     game_val_loader, _ = _make_loader(
         game_val_samples,
@@ -547,6 +738,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         seed=args.seed,
         is_val=True,
     )
+    mswc_pos_val_loader = (
+        _make_loader(
+            mswc_pos_val_samples,
+            model.tokenizer,
+            batch_size=args.val_batch_size,
+            num_workers=min(2, args.num_workers),
+            pin_memory=args.pin_memory and amp_enabled,
+            shuffle_buckets=False,
+            seed=args.seed,
+            is_val=True,
+        )[0]
+        if mswc_pos_val_samples
+        else None
+    )
+    mswc_neg_val_loader = (
+        _make_loader(
+            mswc_neg_val_samples,
+            model.tokenizer,
+            batch_size=args.val_batch_size,
+            num_workers=min(2, args.num_workers),
+            pin_memory=args.pin_memory and amp_enabled,
+            shuffle_buckets=False,
+            seed=args.seed,
+            is_val=True,
+        )[0]
+        if mswc_neg_val_samples
+        else None
+    )
 
     steps_per_epoch = max(1, len(train_loader))
     total_steps = args.smoke_steps if args.smoke_steps > 0 else steps_per_epoch * args.epochs
@@ -561,22 +780,25 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
-    base_metrics = evaluate_both(model, game_val_loader, id_val_loader, device=device, blank_id=blank_id, amp_enabled=amp_enabled)
+    base_metrics = evaluate_both(
+        model,
+        game_val_loader,
+        id_val_loader,
+        device=device,
+        blank_id=blank_id,
+        amp_enabled=amp_enabled,
+        mswc_pos_loader=mswc_pos_val_loader,
+        mswc_neg_loader=mswc_neg_val_loader,
+        cmd_phrase_set=cmd_phrase_set,
+    )
     base_id_wer = base_metrics["id291"]["norm_wer"]
     id_wer_cap = base_id_wer + (args.max_id_wer_reg_pp / 100.0)
-    print(
-        f"[base] game_exact={base_metrics['game_clean']['exact_pct']:.2f}% "
-        f"1w={base_metrics['game_clean']['one_word_pct']:.2f}% "
-        f"game_wer/cer={base_metrics['game_clean']['wer']*100:.2f}/{base_metrics['game_clean']['cer']*100:.2f}% "
-        f"id291={base_id_wer*100:.2f}/{base_metrics['id291']['norm_cer']*100:.2f}% "
-        f"(cap={id_wer_cap*100:.2f}%)",
-        flush=True,
-    )
+    print(f"[base] {_fmt_metrics(base_metrics)} (cap={id_wer_cap*100:.2f}%)", flush=True)
 
-    best_qual_key: tuple[float, float, float] = (-1.0, -999.0, -999.0)
+    best_qual_key: tuple[float, float, float] = (-1e9, -1e9, -1e9)
     best_qual_epoch = -1
     best_qual_sd: dict[str, Any] | None = None
-    best_any_key: tuple[float, float, float] = (-1.0, -999.0, -999.0)
+    best_any_key: tuple[float, float, float] = (-1e9, -1e9, -1e9)
     best_any_epoch = -1
     best_any_sd: dict[str, Any] | None = None
 
@@ -642,12 +864,20 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(f"[smoke] Passed {global_step} finite steps cleanly.", flush=True)
                 return 0
 
-        metrics = evaluate_both(model, game_val_loader, id_val_loader, device=device, blank_id=blank_id, amp_enabled=amp_enabled)
-        g_exact = metrics["game_clean"]["exact_pct"]
-        g_cer = metrics["game_clean"]["cer"]
+        metrics = evaluate_both(
+            model,
+            game_val_loader,
+            id_val_loader,
+            device=device,
+            blank_id=blank_id,
+            amp_enabled=amp_enabled,
+            mswc_pos_loader=mswc_pos_val_loader,
+            mswc_neg_loader=mswc_neg_val_loader,
+            cmd_phrase_set=cmd_phrase_set,
+        )
         id_wer = metrics["id291"]["norm_wer"]
         qualified = id_wer <= id_wer_cap
-        score_key = (g_exact, -g_cer, -id_wer)
+        score_key = _selection_key(metrics, args.select_by)
 
         if score_key > best_any_key:
             best_any_key = score_key
@@ -668,10 +898,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         summary["epochs"].append(ep_rec)
         (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(
-            f"[val ep {epoch:02d}] loss={ep_rec['train_loss']:.4f} game_exact={g_exact:.2f}% "
-            f"1w={metrics['game_clean']['one_word_pct']:.2f}% "
-            f"game_wer/cer={metrics['game_clean']['wer']*100:.2f}/{g_cer*100:.2f}% "
-            f"id291={id_wer*100:.2f}/{metrics['id291']['norm_cer']*100:.2f}% "
+            f"[val ep {epoch:02d}] loss={ep_rec['train_loss']:.4f} {_fmt_metrics(metrics)} "
             f"{'QUAL' if qualified else 'OVER_CAP'}",
             flush=True,
         )
@@ -704,19 +931,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             tag = f"soup_{int(round(alpha * 100)):03d}"
             blended_sd = chosen_sd if alpha == 1.0 else _blend_state_dict(base_sd, chosen_sd, alpha)
             model.load_state_dict(blended_sd)
-            sm = evaluate_both(model, game_val_loader, id_val_loader, device=device, blank_id=blank_id, amp_enabled=amp_enabled)
+            sm = evaluate_both(
+                model,
+                game_val_loader,
+                id_val_loader,
+                device=device,
+                blank_id=blank_id,
+                amp_enabled=amp_enabled,
+                mswc_pos_loader=mswc_pos_val_loader,
+                mswc_neg_loader=mswc_neg_val_loader,
+                cmd_phrase_set=cmd_phrase_set,
+            )
             s_nemo = out_dir / f"tiny_game_{tag}.nemo"
             model.save_to(str(s_nemo))
             rec: dict[str, Any] = {"alpha": alpha, "tag": tag, "nemo": str(s_nemo), "val": sm}
             if not args.no_export:
                 rec["tstt"] = export_tstt_variants(s_nemo, out_dir / "tstt_out", args.tstt_repo, f"{args.export_prefix}_{tag}")
             soup_results.append(rec)
-            print(
-                f"[soup {alpha:.2f}] game_exact={sm['game_clean']['exact_pct']:.2f}% "
-                f"1w={sm['game_clean']['one_word_pct']:.2f}% "
-                f"id291={sm['id291']['norm_wer']*100:.2f}/{sm['id291']['norm_cer']*100:.2f}%",
-                flush=True,
-            )
+            print(f"[soup {alpha:.2f}] {_fmt_metrics(sm)}", flush=True)
     elif not args.no_export:
         exports["best"] = export_tstt_variants(best_nemo, out_dir / "tstt_out", args.tstt_repo, f"{args.export_prefix}_best")
 

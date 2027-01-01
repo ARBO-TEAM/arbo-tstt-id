@@ -1,0 +1,290 @@
+# Hard negative short Indonesian words/phrases NOT in game_commands_id_v1.txt
+# Focused on phonetic distractors for core spells (api, bakar, perisai, es, beku, petir, etc.)
+# plus everyday filler/chatter for false-trigger testing and boundary sharpening.
+
+# Distractors for api / bakar / panas / bara
+tapi
+rapi
+sapi
+papi
+kapi
+topi
+kopi
+padi
+pagar
+bakal
+pakar
+kabar
+dasar
+pasar
+kasar
+layar
+bayar
+ajar
+panen
+nanas
+
+# Distractors for es / beku / dingin / salju
+tas
+pas
+jas
+kas
+les
+mes
+bis
+emas
+buku
+baku
+suku
+duku
+bekas
+teku
+laku
+maju jalan
+baju baru
+baju biru
+maju pelan
+
+# Distractors for petir / kilat / sambar / setrum
+peti
+peta
+butir
+ketir
+setir
+petis
+putri
+pikir
+lihat
+bulat
+ulat
+ikat
+lipat
+rapat
+hebat
+sehat
+surat
+alat
+telat
+gambar
+kamar
+damar
+samar
+lamar
+lembar
+sumber
+lumpur
+
+# Distractors for perisai / tameng / tangkis / tolong
+pergi
+periksa
+peras
+selesai
+sesuai
+ramai
+damai
+pantai
+sampai
+andai
+nilai
+taman
+teman
+mancing
+kancing
+banting
+genteng
+ganteng
+manis
+tipis
+lapis
+baris
+garis
+tangis
+tangkai
+tangki
+potong
+golong
+bohong
+dorong
+bolong
+corong
+
+# Distractors for angin / ledak / bom / serang
+ingin
+yakin
+bikin
+kain
+lain
+paling
+maling
+kambing
+bedak
+dedak
+teriak
+tidak
+enak
+anak
+banyak
+kotak
+botak
+kapak
+salak
+apel
+
+# Everyday short chatter & non-command phrases
+apaan sih
+waduh
+astaga
+ya ampun
+nah itu
+bukan yang itu
+coba lihat dulu
+nanti aja
+bentar ya
+biasa saja
+lagi makan
+sudah selesai
+bagus sekali
+terlalu jauh
+jangan di situ
+selamat pagi
+terima kasih
+apa kabar
+mau pulang
+sudah malam
+belum siap
+jam berapa
+di mana ini
+saya lapar
+minum teh
+kucing tidur
+bunga merah
+kursi kayu
+meja makan
+sepeda motor
+kunci rumah
+tas sekolah
+pohon besar
+jalan raya
+hujan deras
+cuaca cerah
+lampu hijau
+pintu belakang
+kamar mandi
+dapur bersih
+nasi goreng
+mie ayam
+roti bakar
+kopi hitam
+teh hangat
+susu coklat
+jus jeruk
+air minum
+makan siang
+beli kopi
+tutup jendela
+rumah sakit
+buka aplikasi
+tutup aplikasi
+ganti baju
+cuci muka
+sikat gigi
+mandi pagi
+bangun tidur
+# Tambahan distraktor dari error analysis v0.1 (bunyi mirip, bukan perintah)
+hindang
+tenaar
+tajang
+meter
+motor
+seram
+setengah
+rabu
+nerakat
+jedak
+vilau
+libut
+ulik
+politik
+halal
+respon
+perlu
+punde
+voler
+cekkod
+terung
+distrik
+baikku
+petia
+perai
+loncap
+kananan
+tenda
+tendangan
+merek
+marah
+saran
+segar pagi
+jalan pulang
+makan bareng
+kopi susu
+teh manis
+buah segar
+minum jus
+jam makan
+kertas putih
+pena biru
+pensil kayu
+meja kerja
+lampu tidur
+kasur empuk
+sarung bantal
+kaca mata
+jam tangan
+sandal jepit
+jaket hitam
+kaos putih
+celana panjang
+baju hangat
+payung merah
+botol minum
+piring kecil
+mangkok sup
+gelas kaca
+panci panas
+wajan hitam
+sendok makan
+garpu besi
+pisau dapur
+talenan kayu
+kulkas dingin
+kompor gas
+mesin cuci
+tv ruang tamu
+radio lama
+kamera digital
+kabel panjang
+colokan listrik
+stop kontak
+batu bata
+genteng rumah
+pintu kayu
+jendela kaca
+tirai putih
+karpet tebal
+lukisan indah
+tanaman hijau
+pot bunga
+pagar besi
+garasi mobil
+teras rumah
+halaman depan
+taman bermain
+lapangan bola
+gor olahraga
+warung kopi
+toko roti
+pasar pagi
+jalan besar
+jembatan panjang
+stasiun lama
+terminal kota

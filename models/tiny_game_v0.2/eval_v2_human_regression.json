@@ -1,0 +1,910 @@
+{
+  "tstt_bin": "/root/tstt-beam/build/tstt",
+  "threads": [
+    4
+  ],
+  "extra_args": [],
+  "suite_counts": {
+    "id100": 100,
+    "id291": 291,
+    "yod47": 47,
+    "en": 100
+  },
+  "models": [
+    {
+      "name": "base_v031",
+      "path": "/root/arbo-tiny-v3-soup-sweep/arbo-tstt-id-tiny-v0.3.1.q8rs.tstt",
+      "sizes": {
+        "raw_bytes": 14169348,
+        "gzip9_bytes": 12616886,
+        "br11_bytes": null
+      },
+      "accuracy": {
+        "id100": {
+          "clips": 100,
+          "no_digit_clips": 86,
+          "dig": {
+            "wer": 0.24683,
+            "cer": 0.07559,
+            "word_edits": 467,
+            "word_total": 1892,
+            "char_edits": 989,
+            "char_total": 13084
+          },
+          "nw": {
+            "wer": 0.2287,
+            "cer": 0.07166,
+            "word_edits": 443,
+            "word_total": 1937,
+            "char_edits": 964,
+            "char_total": 13452
+          },
+          "nd": {
+            "wer": 0.20924,
+            "cer": 0.063,
+            "word_edits": 326,
+            "word_total": 1558,
+            "char_edits": 691,
+            "char_total": 10969
+          }
+        },
+        "id291": {
+          "clips": 291,
+          "no_digit_clips": 266,
+          "dig": {
+            "wer": 0.23867,
+            "cer": 0.06863,
+            "word_edits": 1174,
+            "word_total": 4919,
+            "char_edits": 2337,
+            "char_total": 34053
+          },
+          "nw": {
+            "wer": 0.23103,
+            "cer": 0.0677,
+            "word_edits": 1154,
+            "word_total": 4995,
+            "char_edits": 2346,
+            "char_total": 34653
+          },
+          "nd": {
+            "wer": 0.22643,
+            "cer": 0.06367,
+            "word_edits": 999,
+            "word_total": 4412,
+            "char_edits": 1963,
+            "char_total": 30833
+          }
+        },
+        "yod47": {
+          "clips": 47,
+          "wer": 0.57945,
+          "cer": 0.28307,
+          "word_edits": 361,
+          "word_total": 623,
+          "char_edits": 1055,
+          "char_total": 3727,
+          "brand": {
+            "hits": 7,
+            "total": 28,
+            "recall": 0.25,
+            "fp": 0,
+            "misses": [
+              {
+                "kw": "martabak",
+                "ref": "Aku belinya di martabak bangka guys.",
+                "hyp": "Aku blenya di marta bak bangka g ga."
+              },
+              {
+                "kw": "gofood",
+                "ref": "menu babi di gofood ini",
+                "hyp": "Menuabi di Grofut ini."
+              },
+              {
+                "kw": "bri",
+                "ref": "itu lebih baik ya dibandingkan BRI seperti nah siapa tahu ya kita mendoakan yang terbaik",
+                "hyp": "baik dibandingkan BR sepertiah siapa tahu yaadiari kita mendu yang terbaikak"
+              },
+              {
+                "kw": "shopee",
+                "ref": "produk paling aman melalui aplikasi shopee dengan nama tokonya adalah mistok majenang",
+                "hyp": "produk paling aman melalui aplikasi sopi dengan nama tokonya adalah mistokajen."
+              },
+              {
+                "kw": "mandiri",
+                "ref": "lain, jadi kita tuh harus bisa mandiri berdaya nah, dan satu hal lagi poinnya adalah",
+                "hyp": "lain menjadi ini tamu harus disamaniri beran datang hal lagi ponya adalah"
+              },
+              {
+                "kw": "nasi goreng",
+                "ref": "Ada bakwan jagung, nasi goreng dan gak ketinggalan kopi tentunya",
+                "hyp": "T adaakan jagung, nasieg gora yang dan gak ketinggalan kopi tentunya."
+              },
+              {
+                "kw": "gofood",
+                "ref": "atau lagi main ke daerah Serpong di GoFood ada babi banget kelas 4 B2 hits",
+                "hyp": "Pong atau lagi main ke d daerah serpong di Govut ada Bb bangunetaspat Be2 hit"
+              },
+              {
+                "kw": "shopee",
+                "ref": "melalui aplikasi Shopee dengan nama tokonya adalah misto majenang saya pastikan itu adalah belakang",
+                "hyp": "Ini melalui aplikasi sopi dengan nama tokonya adalah mistok Majen. Saya pastikan itu adalah belah."
+              },
+              {
+                "kw": "tokopedia",
+                "ref": "saya cek di tokopedia rata-rata harganya sekitar Rp 2.900.000",
+                "hyp": "Saya cek di tokoediaia rata-ata harganya sekitar200"
+              },
+              {
+                "kw": "masako",
+                "ref": "tambahin garam dan masako secukupnya",
+                "hyp": "Tampahan garam dan masakku sejuknya."
+              }
+            ]
+          }
+        },
+        "en": {
+          "clips": 100,
+          "wer": 0.98299,
+          "cer": 0.5403,
+          "word_edits": 1849,
+          "word_total": 1881,
+          "char_edits": 5477,
+          "char_total": 10137
+        }
+      },
+      "perf": {
+        "4": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 2.795,
+            "rtf": 0.00233,
+            "realtime_x": 428.6,
+            "peak_rss_mib": 31.17
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 7.111,
+            "rtf": 0.0023,
+            "realtime_x": 434.4,
+            "peak_rss_mib": 28.45
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.83,
+            "rtf": 0.00227,
+            "realtime_x": 441.4,
+            "peak_rss_mib": 24.79
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 1.569,
+            "rtf": 0.00227,
+            "realtime_x": 440.2,
+            "peak_rss_mib": 34.08
+          }
+        }
+      }
+    },
+    {
+      "name": "v02_s070_q8rs",
+      "path": "/root/arbo-tiny-game-v2-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.2_soup_070.q8rs.tstt",
+      "sizes": {
+        "raw_bytes": 14169348,
+        "gzip9_bytes": 12616325,
+        "br11_bytes": null
+      },
+      "accuracy": {
+        "id100": {
+          "clips": 100,
+          "no_digit_clips": 86,
+          "dig": {
+            "wer": 0.25687,
+            "cer": 0.07964,
+            "word_edits": 486,
+            "word_total": 1892,
+            "char_edits": 1042,
+            "char_total": 13084
+          },
+          "nw": {
+            "wer": 0.23955,
+            "cer": 0.07627,
+            "word_edits": 464,
+            "word_total": 1937,
+            "char_edits": 1026,
+            "char_total": 13452
+          },
+          "nd": {
+            "wer": 0.21053,
+            "cer": 0.06336,
+            "word_edits": 328,
+            "word_total": 1558,
+            "char_edits": 695,
+            "char_total": 10969
+          }
+        },
+        "id291": {
+          "clips": 291,
+          "no_digit_clips": 266,
+          "dig": {
+            "wer": 0.2472,
+            "cer": 0.07344,
+            "word_edits": 1216,
+            "word_total": 4919,
+            "char_edits": 2501,
+            "char_total": 34053
+          },
+          "nw": {
+            "wer": 0.23964,
+            "cer": 0.07211,
+            "word_edits": 1197,
+            "word_total": 4995,
+            "char_edits": 2499,
+            "char_total": 34653
+          },
+          "nd": {
+            "wer": 0.23255,
+            "cer": 0.06704,
+            "word_edits": 1026,
+            "word_total": 4412,
+            "char_edits": 2067,
+            "char_total": 30833
+          }
+        },
+        "yod47": {
+          "clips": 47,
+          "wer": 0.61637,
+          "cer": 0.29702,
+          "word_edits": 384,
+          "word_total": 623,
+          "char_edits": 1107,
+          "char_total": 3727,
+          "brand": {
+            "hits": 7,
+            "total": 28,
+            "recall": 0.25,
+            "fp": 0,
+            "misses": [
+              {
+                "kw": "martabak",
+                "ref": "Aku belinya di martabak bangka guys.",
+                "hyp": "Aku blecnya di markoba bak bangk garis."
+              },
+              {
+                "kw": "gofood",
+                "ref": "menu babi di gofood ini",
+                "hyp": "Menuabi di gofut ini"
+              },
+              {
+                "kw": "bri",
+                "ref": "itu lebih baik ya dibandingkan BRI seperti nah siapa tahu ya kita mendoakan yang terbaik",
+                "hyp": "dibandingkanR sepertiah siapa tahu ya jadiar kita mendarkan yang terbaik"
+              },
+              {
+                "kw": "shopee",
+                "ref": "produk paling aman melalui aplikasi shopee dengan nama tokonya adalah mistok majenang",
+                "hyp": "men produk paling aman melalui aplikasi sopi dengan nama tokonya adalah mistokajen."
+              },
+              {
+                "kw": "mandiri",
+                "ref": "lain, jadi kita tuh harus bisa mandiri berdaya nah, dan satu hal lagi poinnya adalah",
+                "hyp": "adi tamu harus disaman jadi ber datang hal lagi po adalah"
+              },
+              {
+                "kw": "nasi goreng",
+                "ref": "Ada bakwan jagung, nasi goreng dan gak ketinggalan kopi tentunya",
+                "hyp": "T ada bakan jagung, nasieggora yangan gak ketinggalan kop dit tentunya."
+              },
+              {
+                "kw": "gofood",
+                "ref": "atau lagi main ke daerah Serpong di GoFood ada babi banget kelas 4 B2 hits",
+                "hyp": "Pong atau lagi main ke daerah serpong di Govut ada Bb bangunetasart bai dua hit"
+              },
+              {
+                "kw": "shopee",
+                "ref": "melalui aplikasi Shopee dengan nama tokonya adalah misto majenang saya pastikan itu adalah belakang",
+                "hyp": "Ini melalui aplikasi sopi dengan nama tokonya adalah mistop Majen. Saya pastikan itu adalah belah"
+              },
+              {
+                "kw": "tokopedia",
+                "ref": "saya cek di tokopedia rata-rata harganya sekitar Rp 2.900.000",
+                "hyp": "Saya cek di toko pediaiaata harganya sekitar2"
+              },
+              {
+                "kw": "masako",
+                "ref": "tambahin garam dan masako secukupnya",
+                "hyp": "Tampahan garam dan masaku sejcuknya."
+              }
+            ]
+          }
+        },
+        "en": {
+          "clips": 100,
+          "wer": 0.98724,
+          "cer": 0.57167,
+          "word_edits": 1857,
+          "word_total": 1881,
+          "char_edits": 5795,
+          "char_total": 10137
+        }
+      },
+      "perf": {
+        "4": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 2.834,
+            "rtf": 0.00237,
+            "realtime_x": 422.7,
+            "peak_rss_mib": 31.37
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 6.924,
+            "rtf": 0.00224,
+            "realtime_x": 446.1,
+            "peak_rss_mib": 28.2
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.81,
+            "rtf": 0.00221,
+            "realtime_x": 452.3,
+            "peak_rss_mib": 24.86
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 1.569,
+            "rtf": 0.00227,
+            "realtime_x": 440.2,
+            "peak_rss_mib": 34.01
+          }
+        }
+      }
+    },
+    {
+      "name": "v02_s085_q8rs",
+      "path": "/root/arbo-tiny-game-v2-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.2_soup_085.q8rs.tstt",
+      "sizes": {
+        "raw_bytes": 14169348,
+        "gzip9_bytes": 12615972,
+        "br11_bytes": null
+      },
+      "accuracy": {
+        "id100": {
+          "clips": 100,
+          "no_digit_clips": 86,
+          "dig": {
+            "wer": 0.26797,
+            "cer": 0.08308,
+            "word_edits": 507,
+            "word_total": 1892,
+            "char_edits": 1087,
+            "char_total": 13084
+          },
+          "nw": {
+            "wer": 0.24935,
+            "cer": 0.07924,
+            "word_edits": 483,
+            "word_total": 1937,
+            "char_edits": 1066,
+            "char_total": 13452
+          },
+          "nd": {
+            "wer": 0.22529,
+            "cer": 0.06692,
+            "word_edits": 351,
+            "word_total": 1558,
+            "char_edits": 734,
+            "char_total": 10969
+          }
+        },
+        "id291": {
+          "clips": 291,
+          "no_digit_clips": 266,
+          "dig": {
+            "wer": 0.26042,
+            "cer": 0.0777,
+            "word_edits": 1281,
+            "word_total": 4919,
+            "char_edits": 2646,
+            "char_total": 34053
+          },
+          "nw": {
+            "wer": 0.25385,
+            "cer": 0.07797,
+            "word_edits": 1268,
+            "word_total": 4995,
+            "char_edits": 2702,
+            "char_total": 34653
+          },
+          "nd": {
+            "wer": 0.24456,
+            "cer": 0.071,
+            "word_edits": 1079,
+            "word_total": 4412,
+            "char_edits": 2189,
+            "char_total": 30833
+          }
+        },
+        "yod47": {
+          "clips": 47,
+          "wer": 0.61958,
+          "cer": 0.2997,
+          "word_edits": 386,
+          "word_total": 623,
+          "char_edits": 1117,
+          "char_total": 3727,
+          "brand": {
+            "hits": 5,
+            "total": 28,
+            "recall": 0.1786,
+            "fp": 0,
+            "misses": [
+              {
+                "kw": "martabak",
+                "ref": "Aku belinya di martabak bangka guys.",
+                "hyp": "Aku blecnya di markoba bak bangk ggai."
+              },
+              {
+                "kw": "gofood",
+                "ref": "menu babi di gofood ini",
+                "hyp": "Menuabi di gofut ini"
+              },
+              {
+                "kw": "bri",
+                "ref": "itu lebih baik ya dibandingkan BRI seperti nah siapa tahu ya kita mendoakan yang terbaik",
+                "hyp": "dibandingkanR sepertiah siapa tahu ya jadiar kita mendarkan yang terbaik"
+              },
+              {
+                "kw": "shopee",
+                "ref": "produk paling aman melalui aplikasi shopee dengan nama tokonya adalah mistok majenang",
+                "hyp": "men produk paling aman melalui aplikasi sopi dengan nama tokonya adalah mistokajenang."
+              },
+              {
+                "kw": "mandiri",
+                "ref": "lain, jadi kita tuh harus bisa mandiri berdaya nah, dan satu hal lagi poinnya adalah",
+                "hyp": "jadi tamu harus disama jadi berdyangatang hal lagi po adalah"
+              },
+              {
+                "kw": "nasi goreng",
+                "ref": "Ada bakwan jagung, nasi goreng dan gak ketinggalan kopi tentunya",
+                "hyp": "T ada bakan jagung, nasieggor yangan gak ketinggalan kopi tentunya."
+              },
+              {
+                "kw": "gofood",
+                "ref": "atau lagi main ke daerah Serpong di GoFood ada babi banget kelas 4 B2 hits",
+                "hyp": "Pong atau lagi main ke daerah serpong di Govut ada Bb bangetasart bai duait"
+              },
+              {
+                "kw": "shopee",
+                "ref": "melalui aplikasi Shopee dengan nama tokonya adalah misto majenang saya pastikan itu adalah belakang",
+                "hyp": "Ini melalui aplikasi sopi dengan nama tokonya adalah mistop Majen. Saya pastikan itu adalah belah"
+              },
+              {
+                "kw": "tokopedia",
+                "ref": "saya cek di tokopedia rata-rata harganya sekitar Rp 2.900.000",
+                "hyp": "Saya cek di toko pediaiaata harganya sekitar2"
+              },
+              {
+                "kw": "masako",
+                "ref": "tambahin garam dan masako secukupnya",
+                "hyp": "Tampin garam dan masaku secuknya."
+              }
+            ]
+          }
+        },
+        "en": {
+          "clips": 100,
+          "wer": 0.99043,
+          "cer": 0.58499,
+          "word_edits": 1863,
+          "word_total": 1881,
+          "char_edits": 5930,
+          "char_total": 10137
+        }
+      },
+      "perf": {
+        "4": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 2.77,
+            "rtf": 0.00231,
+            "realtime_x": 432.4,
+            "peak_rss_mib": 31.35
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 7.012,
+            "rtf": 0.00227,
+            "realtime_x": 440.5,
+            "peak_rss_mib": 28.28
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.835,
+            "rtf": 0.00228,
+            "realtime_x": 438.8,
+            "peak_rss_mib": 24.75
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 1.498,
+            "rtf": 0.00217,
+            "realtime_x": 461.1,
+            "peak_rss_mib": 35.82
+          }
+        }
+      }
+    },
+    {
+      "name": "v02_s100_q8rs",
+      "path": "/root/arbo-tiny-game-v2-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.2_soup_100.q8rs.tstt",
+      "sizes": {
+        "raw_bytes": 14169348,
+        "gzip9_bytes": 12615209,
+        "br11_bytes": null
+      },
+      "accuracy": {
+        "id100": {
+          "clips": 100,
+          "no_digit_clips": 86,
+          "dig": {
+            "wer": 0.28541,
+            "cer": 0.08851,
+            "word_edits": 540,
+            "word_total": 1892,
+            "char_edits": 1158,
+            "char_total": 13084
+          },
+          "nw": {
+            "wer": 0.26278,
+            "cer": 0.08333,
+            "word_edits": 509,
+            "word_total": 1937,
+            "char_edits": 1121,
+            "char_total": 13452
+          },
+          "nd": {
+            "wer": 0.2439,
+            "cer": 0.07239,
+            "word_edits": 380,
+            "word_total": 1558,
+            "char_edits": 794,
+            "char_total": 10969
+          }
+        },
+        "id291": {
+          "clips": 291,
+          "no_digit_clips": 266,
+          "dig": {
+            "wer": 0.26672,
+            "cer": 0.07955,
+            "word_edits": 1312,
+            "word_total": 4919,
+            "char_edits": 2709,
+            "char_total": 34053
+          },
+          "nw": {
+            "wer": 0.25906,
+            "cer": 0.07861,
+            "word_edits": 1294,
+            "word_total": 4995,
+            "char_edits": 2724,
+            "char_total": 34653
+          },
+          "nd": {
+            "wer": 0.25181,
+            "cer": 0.07265,
+            "word_edits": 1111,
+            "word_total": 4412,
+            "char_edits": 2240,
+            "char_total": 30833
+          }
+        },
+        "yod47": {
+          "clips": 47,
+          "wer": 0.62279,
+          "cer": 0.30668,
+          "word_edits": 388,
+          "word_total": 623,
+          "char_edits": 1143,
+          "char_total": 3727,
+          "brand": {
+            "hits": 5,
+            "total": 28,
+            "recall": 0.1786,
+            "fp": 0,
+            "misses": [
+              {
+                "kw": "martabak",
+                "ref": "Aku belinya di martabak bangka guys.",
+                "hyp": "Aku blecnya di markobaak bangk ggai."
+              },
+              {
+                "kw": "gofood",
+                "ref": "menu babi di gofood ini",
+                "hyp": "Menuabi di gofut ini"
+              },
+              {
+                "kw": "bri",
+                "ref": "itu lebih baik ya dibandingkan BRI seperti nah siapa tahu ya kita mendoakan yang terbaik",
+                "hyp": "dibandingkanr sepertiah siapa tahu jadiar kita mendarkan yang terbaik"
+              },
+              {
+                "kw": "shopee",
+                "ref": "produk paling aman melalui aplikasi shopee dengan nama tokonya adalah mistok majenang",
+                "hyp": "men produk paling aman melalui aplikasi sopi dengan nama tokonya adalah mistopajenang."
+              },
+              {
+                "kw": "mandiri",
+                "ref": "lain, jadi kita tuh harus bisa mandiri berdaya nah, dan satu hal lagi poinnya adalah",
+                "hyp": "jadi tamu harus disama jadi berdayayangatang hal lagi po adalah"
+              },
+              {
+                "kw": "nasi goreng",
+                "ref": "Ada bakwan jagung, nasi goreng dan gak ketinggalan kopi tentunya",
+                "hyp": "T ada bakan jagung, nasieggor yangan gak ketinggalan kopi tentunya."
+              },
+              {
+                "kw": "gofood",
+                "ref": "atau lagi main ke daerah Serpong di GoFood ada babi banget kelas 4 B2 hits",
+                "hyp": "Bong atau lagi main ke daerah res serpong di Govo ada Bb bangetasart bay dua"
+              },
+              {
+                "kw": "shopee",
+                "ref": "melalui aplikasi Shopee dengan nama tokonya adalah misto majenang saya pastikan itu adalah belakang",
+                "hyp": "Ini melalui aplikasi sopi dengan nama tokonya adalah mistop Majen. Saya pastikan itu adalah belah"
+              },
+              {
+                "kw": "tokopedia",
+                "ref": "saya cek di tokopedia rata-rata harganya sekitar Rp 2.900.000",
+                "hyp": "Saya cek di toko pediaia Rata harganya sekitar2"
+              },
+              {
+                "kw": "masako",
+                "ref": "tambahin garam dan masako secukupnya",
+                "hyp": "Tampin garam dan masaku sejcuknya."
+              }
+            ]
+          }
+        },
+        "en": {
+          "clips": 100,
+          "wer": 0.99149,
+          "cer": 0.60028,
+          "word_edits": 1865,
+          "word_total": 1881,
+          "char_edits": 6085,
+          "char_total": 10137
+        }
+      },
+      "perf": {
+        "4": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 2.771,
+            "rtf": 0.00231,
+            "realtime_x": 432.3,
+            "peak_rss_mib": 31.3
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 6.918,
+            "rtf": 0.00224,
+            "realtime_x": 446.5,
+            "peak_rss_mib": 28.23
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.845,
+            "rtf": 0.00231,
+            "realtime_x": 433.6,
+            "peak_rss_mib": 24.82
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 1.548,
+            "rtf": 0.00224,
+            "realtime_x": 446.2,
+            "peak_rss_mib": 34.0
+          }
+        }
+      }
+    },
+    {
+      "name": "v02_s085_q4",
+      "path": "/root/arbo-tiny-game-v2-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.2_soup_085.q4.tstt",
+      "sizes": {
+        "raw_bytes": 8867968,
+        "gzip9_bytes": 8213982,
+        "br11_bytes": null
+      },
+      "accuracy": {
+        "id100": {
+          "clips": 100,
+          "no_digit_clips": 86,
+          "dig": {
+            "wer": 0.2907,
+            "cer": 0.09393,
+            "word_edits": 550,
+            "word_total": 1892,
+            "char_edits": 1229,
+            "char_total": 13084
+          },
+          "nw": {
+            "wer": 0.27827,
+            "cer": 0.09255,
+            "word_edits": 539,
+            "word_total": 1937,
+            "char_edits": 1245,
+            "char_total": 13452
+          },
+          "nd": {
+            "wer": 0.24454,
+            "cer": 0.07312,
+            "word_edits": 381,
+            "word_total": 1558,
+            "char_edits": 802,
+            "char_total": 10969
+          }
+        },
+        "id291": {
+          "clips": 291,
+          "no_digit_clips": 266,
+          "dig": {
+            "wer": 0.27648,
+            "cer": 0.08399,
+            "word_edits": 1360,
+            "word_total": 4919,
+            "char_edits": 2860,
+            "char_total": 34053
+          },
+          "nw": {
+            "wer": 0.27147,
+            "cer": 0.08493,
+            "word_edits": 1356,
+            "word_total": 4995,
+            "char_edits": 2943,
+            "char_total": 34653
+          },
+          "nd": {
+            "wer": 0.26292,
+            "cer": 0.07764,
+            "word_edits": 1160,
+            "word_total": 4412,
+            "char_edits": 2394,
+            "char_total": 30833
+          }
+        },
+        "yod47": {
+          "clips": 47,
+          "wer": 0.63724,
+          "cer": 0.3209,
+          "word_edits": 397,
+          "word_total": 623,
+          "char_edits": 1196,
+          "char_total": 3727,
+          "brand": {
+            "hits": 4,
+            "total": 28,
+            "recall": 0.1429,
+            "fp": 0,
+            "misses": [
+              {
+                "kw": "martabak",
+                "ref": "Aku belinya di martabak bangka guys.",
+                "hyp": "Aku b melihatnya di markaak bangk ggai."
+              },
+              {
+                "kw": "gofood",
+                "ref": "menu babi di gofood ini",
+                "hyp": "Menuabi di govfut ini"
+              },
+              {
+                "kw": "bri",
+                "ref": "itu lebih baik ya dibandingkan BRI seperti nah siapa tahu ya kita mendoakan yang terbaik",
+                "hyp": "dibandingkan Bar sepertiah siapa tahuar kita menduarkan yang terbaik"
+              },
+              {
+                "kw": "shopee",
+                "ref": "produk paling aman melalui aplikasi shopee dengan nama tokonya adalah mistok majenang",
+                "hyp": "produk paling aman melalui aplikasi sopi dengan nama tokonya adalah mistopajen."
+              },
+              {
+                "kw": "mandiri",
+                "ref": "lain, jadi kita tuh harus bisa mandiri berdaya nah, dan satu hal lagi poinnya adalah",
+                "hyp": "jadi tamu harus disama jadi beruama ponya adalah"
+              },
+              {
+                "kw": "nasi goreng",
+                "ref": "Ada bakwan jagung, nasi goreng dan gak ketinggalan kopi tentunya",
+                "hyp": "T ada bak jung nasi gor yangan gak ketengalan kok dit tentunya."
+              },
+              {
+                "kw": "gofood",
+                "ref": "atau lagi main ke daerah Serpong di GoFood ada babi banget kelas 4 B2 hits",
+                "hyp": "Bong atau lagi main ke daerah serpong di Govfo ada Bab bangetasart Bay dua"
+              },
+              {
+                "kw": "shopee",
+                "ref": "melalui aplikasi Shopee dengan nama tokonya adalah misto majenang saya pastikan itu adalah belakang",
+                "hyp": "Ini melalui aplikasi sopi dengan nama tokonya adalah misop Majen Saya pastikan itu adalah belah"
+              },
+              {
+                "kw": "tokopedia",
+                "ref": "saya cek di tokopedia rata-rata harganya sekitar Rp 2.900.000",
+                "hyp": "Saya cek di toko pediaia rata-rata harganya sekitar200"
+              },
+              {
+                "kw": "masako",
+                "ref": "tambahin garam dan masako secukupnya",
+                "hyp": "Tampin garam dan masaku seuknya."
+              }
+            ]
+          }
+        },
+        "en": {
+          "clips": 100,
+          "wer": 0.98937,
+          "cer": 0.63214,
+          "word_edits": 1861,
+          "word_total": 1881,
+          "char_edits": 6408,
+          "char_total": 10137
+        }
+      },
+      "perf": {
+        "4": {
+          "id100": {
+            "clips": 100,
+            "audio_sec": 1197.84,
+            "compute_sec": 2.759,
+            "rtf": 0.0023,
+            "realtime_x": 434.2,
+            "peak_rss_mib": 38.1
+          },
+          "id291": {
+            "clips": 291,
+            "audio_sec": 3088.92,
+            "compute_sec": 6.976,
+            "rtf": 0.00226,
+            "realtime_x": 442.8,
+            "peak_rss_mib": 34.99
+          },
+          "yod47": {
+            "clips": 47,
+            "audio_sec": 366.4,
+            "compute_sec": 0.828,
+            "rtf": 0.00226,
+            "realtime_x": 442.5,
+            "peak_rss_mib": 31.5
+          },
+          "en": {
+            "clips": 100,
+            "audio_sec": 690.67,
+            "compute_sec": 1.509,
+            "rtf": 0.00218,
+            "realtime_x": 457.7,
+            "peak_rss_mib": 40.97
+          }
+        }
+      }
+    }
+  ]
+}

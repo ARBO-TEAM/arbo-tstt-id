@@ -1,0 +1,35 @@
+# Targeted Indonesian weak words/phrases from tiny-game-v0.1 error analysis
+# Receives 1 extra augmented training variant across train voices.
+meteor
+hujan meteor
+setrum
+gempa
+teluh
+pelet
+hindar
+menghindar
+kumpul tenaga
+es tajam
+kubah energi
+petir renteng
+ledakan es
+kabur
+kejar
+ulti
+nggak adil
+gaskeun
+neraka
+angin ribut
+silau
+percepat
+jeda
+belok kanan
+anti serangan
+diskon
+kuku kaki kakakku kaku
+kuku kaki kakakku kaku kena paku
+dudung ambil dandang di dinding
+jangan ganggu dukun magang
+hancurkan sekarang juga
+keluarlah kekuatan gaib
+bapak makan bakpao hangat

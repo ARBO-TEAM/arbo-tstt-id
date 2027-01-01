@@ -1,0 +1,124 @@
+# Phonetic respelling map for English/loanword commands synthesized via Indonesian Piper TTS.
+# Format: canonical_command<TAB>tts_phonetic_pronunciation
+# During training, BOTH literal spelling and phonetic pronunciation map to canonical_command label!
+shutdown	syat daun
+reboot	ri but
+rollback	rol bek
+blue screen	blu skrin
+ctrl alt del	kontrol alt del
+cashback	kes bek
+voucher	vo cer
+klaim voucher	klaim vo cer
+flash sale	fles sel
+checkout	cek aut
+airplane mode	er plein mod
+anti lag	anti leg
+anti buffering	anti bafering
+clear cache	klir kes
+hapus cache	hapus kes
+refresh	ri fres
+reload	ri lod
+debug	di bag
+fix bug	fiks bag
+perbaiki bug	perbaiki bag
+patch	pec
+update	ap det
+upgrade	ap gred
+git push	git pus
+force push	fors pus
+kill process	kil proses
+task manager	tes menejer
+cancel	ken sel
+refund	ri fand
+cod	ce o de
+reset modem	ri set modem
+ganti provider	ganti profaider
+lightning	layt ning
+thunder	tan der
+earth	ert
+shield	syild
+barrier	be rier
+heal	hil
+healing	hi ling
+heal cepat	hil cepat
+heal penuh	hil penuh
+roll	rol
+respawn	ri spon
+revive	ri vayv
+stun	stan
+charge	carj
+fire	fa yer
+fireball	fa yer bol
+ice	ays
+wind	win
+water	wo ter
+poison	poy son
+laser beam	ley ser bim
+dodge	doj
+dash	desy
+blink	blink
+teleport	te le port
+parry	pe ri
+block	blok
+counter	kaun ter
+buff	baf
+debuff	di baf
+critical	kri ti kal
+ultimate	ul ti met
+rematch	ri mec
+pause	paus
+skip	skip
+stop	stop
+ez	i zet
+auto	au to
+manual	ma nu al
+push	pus
+defend	di fend
+backup	bek ap
+gank	geng
+focus fire	fo kus fa yer
+fall back	fol bek
+hold	hold
+cover me	ka fer mi
+sniper	snai per
+headshot	hed syot
+clutch	klac
+gg	ji ji
+ggwp	ji ji we pe
+noob	nub
+pro player	pro pley er
+nerf	nerf
+meta	me ta
+lobby	lo bi
+settings	se tings
+mute	myut
+unmute	an myut
+fullscreen	ful skrin
+save game	sev gem
+load game	lod gem
+retry	ri tray
+checkpoint	cek poyn
+loot	lut
+farm	farm
+jungle	jang gel
+mid	mid
+roam	rom
+retreat	ri trit
+engage	en gej
+attack	a tek
+defend base	di fend bes
+push mid	pus mid
+defend tower	di fend ta wer
+ice wall	ays wol
+fire wall	fa yer wol
+frostbite	fros bayt
+thunderbolt	tan der bolt
+meteor shower	me te or sya wer
+power up	pa wer ap
+speed boost	spid bust
+double damage	da bel de mej
+low health	lo helt
+need heal	nid hil
+enemy down	e ne mi daun
+nice shot	nays syot
+good game	gud gem

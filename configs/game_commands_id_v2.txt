@@ -1,0 +1,659 @@
+# Game Commands & Short Spells Lexicon v1 (ID + EN code-switching)
+# Format: category|phrase  (blank lines and # comments ignored)
+
+# 1. Mantra Elemen & Serangan
+elemen|api
+elemen|bola api
+elemen|semburan api
+elemen|hujan api
+elemen|bakar
+elemen|bakar habis
+elemen|panggang
+elemen|gosong
+elemen|bara api
+elemen|neraka
+elemen|lava
+elemen|meteor
+elemen|ledakan api
+elemen|panas
+elemen|kobaran api
+elemen|petir
+elemen|kilat
+elemen|halilintar
+elemen|sambar
+elemen|sambar petir
+elemen|setrum
+elemen|listrik
+elemen|tegangan tinggi
+elemen|guntur
+elemen|geledek
+elemen|badai petir
+elemen|es
+elemen|beku
+elemen|bekukan
+elemen|kristal es
+elemen|hujan es
+elemen|salju
+elemen|badai salju
+elemen|dingin
+elemen|membeku
+elemen|tombak es
+elemen|dinding es
+elemen|angin
+elemen|badai
+elemen|topan
+elemen|puting beliung
+elemen|angin ribut
+elemen|tiup
+elemen|hempas
+elemen|terbang
+elemen|pusaran angin
+elemen|tanah
+elemen|batu
+elemen|gempa
+elemen|longsor
+elemen|dinding batu
+elemen|lempar batu
+elemen|hancur
+elemen|air
+elemen|ombak
+elemen|tsunami
+elemen|banjir
+elemen|semburan air
+elemen|gelombang air
+elemen|cahaya
+elemen|sinar
+elemen|silau
+elemen|laser
+elemen|sinar suci
+elemen|bayangan
+elemen|gelap
+elemen|kegelapan
+elemen|santet
+elemen|pelet
+elemen|teluh
+elemen|guna guna
+elemen|racun
+elemen|asap
+elemen|kabut
+elemen|kabut beracun
+elemen|panah
+elemen|pedang
+elemen|tombak
+elemen|keris
+elemen|keris terbang
+elemen|tembak
+elemen|serang
+elemen|hajar
+elemen|hantam
+elemen|sikat
+elemen|libas
+elemen|habisi
+elemen|bantai
+elemen|ledak
+elemen|meledak
+
+# 2. Pertahanan, Healing, & Buff
+pertahanan|perisai
+pertahanan|tameng
+pertahanan|tangkis
+pertahanan|tahan
+pertahanan|blok
+pertahanan|blokir
+pertahanan|lindung
+pertahanan|lindungi
+pertahanan|benteng
+pertahanan|kubah
+pertahanan|kubah energi
+pertahanan|pelindung
+pertahanan|kebal
+pertahanan|anti serangan
+pertahanan|hindar
+pertahanan|menghindar
+pertahanan|lompat
+pertahanan|nunduk
+pertahanan|geser
+pertahanan|kiri
+pertahanan|kanan
+pertahanan|mundur
+pertahanan|maju
+pertahanan|balik
+pertahanan|pantul
+pertahanan|pantulkan
+pertahanan|serang balik
+pertahanan|tembak balik
+pertahanan|balikin
+pertahanan|sembuh
+pertahanan|sembuhkan
+pertahanan|tolong
+pertahanan|obat
+pertahanan|minum obat
+pertahanan|darah
+pertahanan|tambah darah
+pertahanan|isi darah
+pertahanan|pulih
+pertahanan|pulihkan
+pertahanan|segar
+pertahanan|bangkit
+pertahanan|hidup lagi
+pertahanan|fokus
+pertahanan|tenang
+pertahanan|isi tenaga
+pertahanan|cas
+pertahanan|charge
+pertahanan|kumpul tenaga
+pertahanan|kuat
+pertahanan|perkuat
+pertahanan|cepat
+pertahanan|percepat
+
+# 3. Kombinasi Modifier + Elemen
+kombo|api besar
+kombo|api raksasa
+kombo|api gede
+kombo|api cepat
+kombo|api renteng
+kombo|api beruntun
+kombo|api melingkar
+kombo|api memantul
+kombo|api suci
+kombo|api hitam
+kombo|petir besar
+kombo|petir raksasa
+kombo|petir gede
+kombo|petir cepat
+kombo|petir renteng
+kombo|petir langit
+kombo|petir merah
+kombo|es besar
+kombo|es raksasa
+kombo|es tajam
+kombo|es cepat
+kombo|es renteng
+kombo|es abadi
+kombo|angin besar
+kombo|angin kencang
+kombo|angin topan
+kombo|angin ribut
+kombo|angin cepat
+kombo|perisai besar
+kombo|perisai kuat
+kombo|perisai baja
+kombo|perisai suci
+kombo|perisai api
+kombo|perisai es
+kombo|perisai petir
+kombo|perisai pantul
+kombo|sembuh cepat
+kombo|sembuh penuh
+kombo|sembuh total
+kombo|kombo api petir
+kombo|kombo es petir
+kombo|kombo api angin
+kombo|kombo air petir
+kombo|serangan besar
+kombo|serangan cepat
+kombo|serangan balik
+kombo|serangan ganda
+kombo|serangan penuh
+kombo|tembakan beruntun
+kombo|ledakan besar
+kombo|ledakan raksasa
+kombo|ledakan es
+kombo|ledakan api
+kombo|ledakan petir
+kombo|hujan meteor
+kombo|hujan panah
+kombo|hujan keris
+kombo|badai api
+kombo|badai es
+kombo|badai petir
+
+# 4. Secret Counter Boss (IT, Diskon, Sinyal, Birokrasi)
+counter_boss|restart
+counter_boss|reboot
+counter_boss|shutdown
+counter_boss|matikan
+counter_boss|nyalakan ulang
+counter_boss|clear cache
+counter_boss|hapus cache
+counter_boss|refresh
+counter_boss|reload
+counter_boss|format
+counter_boss|install ulang
+counter_boss|debug
+counter_boss|fix bug
+counter_boss|perbaiki bug
+counter_boss|patch
+counter_boss|update
+counter_boss|upgrade
+counter_boss|rollback
+counter_boss|git push
+counter_boss|force push
+counter_boss|kill process
+counter_boss|tutup paksa
+counter_boss|task manager
+counter_boss|blue screen
+counter_boss|ctrl alt del
+counter_boss|gratis ongkir
+counter_boss|ongkir gratis
+counter_boss|cod
+counter_boss|bayar di tempat
+counter_boss|diskon
+counter_boss|potongan harga
+counter_boss|cashback
+counter_boss|voucher
+counter_boss|klaim voucher
+counter_boss|flash sale
+counter_boss|keranjang kuning
+counter_boss|checkout
+counter_boss|batal
+counter_boss|cancel
+counter_boss|refund
+counter_boss|kembalikan dana
+counter_boss|retur
+counter_boss|bintang satu
+counter_boss|lapor admin
+counter_boss|blokir toko
+counter_boss|ping
+counter_boss|cek ping
+counter_boss|ganti provider
+counter_boss|reset modem
+counter_boss|cabut kabel
+counter_boss|colok lagi
+counter_boss|mode pesawat
+counter_boss|airplane mode
+counter_boss|sinyal penuh
+counter_boss|cari sinyal
+counter_boss|naik genteng
+counter_boss|beli kuota
+counter_boss|paket habis
+counter_boss|anti lag
+counter_boss|anti buffering
+counter_boss|koneksi lancar
+counter_boss|lapor rt
+counter_boss|lapor pak rt
+counter_boss|surat izin
+counter_boss|izin resmi
+counter_boss|centang biru
+counter_boss|sertifikat dukun
+counter_boss|lulus ujian
+
+# 5. Mantra Ultimate, Beam Struggle & Tongue Twister
+ultimate|simsalabim jadi debu
+ultimate|bimsalabim hilang semua
+ultimate|abrakadabra hancurlah kamu
+ultimate|atas nama wifi kencang
+ultimate|atas nama sinyal penuh
+ultimate|atas nama gratis ongkir
+ultimate|keluarlah kekuatan gaib
+ultimate|terima serangan pamungkas ini
+ultimate|hancurkan sekarang juga
+ultimate|musnahkan dari muka bumi
+ultimate|pulang sana kamu
+ultimate|pergi jauh jauh
+ultimate|jangan macam macam denganku
+ultimate|saya lulus ujian hari ini
+ultimate|kuku kaki kakakku kaku
+ultimate|kuku kaki kakakku kaku kena paku
+ultimate|ular lari lurus di lorong
+ultimate|sate sapi sama soto
+ultimate|kelapa diparut kepala digaruk
+ultimate|satu biru dua biru tiga biru
+ultimate|toko kakekku jual kuku kuda
+ultimate|empat papan dipaku rapat
+ultimate|bapak makan bakpao hangat
+ultimate|dudung ambil dandang di dinding
+ultimate|mama minta madu manis
+ultimate|pagi pagi pergi ke pasar
+ultimate|tujuh dukun duduk melingkar
+ultimate|api panas petir menyambar
+ultimate|es membeku angin berhembus
+ultimate|perisai baja tak tertembus
+ultimate|jangan ganggu dukun magang
+ultimate|waktunya pulang ke alam lain
+ultimate|terima karma instan ini
+ultimate|kekuatan penuh seratus persen
+ultimate|mode serius aktif sekarang
+
+# 6. Reaksi Spontan, Panik & Navigasi Menu
+reaksi|mulai
+reaksi|mulai game
+reaksi|main
+reaksi|main lagi
+reaksi|gas
+reaksi|gaskeun
+reaksi|siap
+reaksi|lanjut
+reaksi|lanjutkan
+reaksi|berikutnya
+reaksi|ulang
+reaksi|ulangi
+reaksi|coba lagi
+reaksi|rematch
+reaksi|berhenti
+reaksi|stop
+reaksi|pause
+reaksi|jeda
+reaksi|keluar
+reaksi|menu utama
+reaksi|menyerah
+reaksi|ampun
+reaksi|ampun bang
+reaksi|jangan
+reaksi|tunggu
+reaksi|tunggu sebentar
+reaksi|sabar
+reaksi|pelan pelan
+reaksi|aduh
+reaksi|aw
+reaksi|sakit
+reaksi|kena lagi
+reaksi|mati
+reaksi|kalah
+reaksi|curang
+reaksi|nggak adil
+reaksi|susah banget
+reaksi|gampang
+reaksi|ez
+reaksi|mantap
+reaksi|keren
+reaksi|woi
+reaksi|hei
+reaksi|halo
+reaksi|tes
+reaksi|tes mic
+reaksi|cek suara
+reaksi|satu dua tiga
+reaksi|pilih kiri
+reaksi|pilih tengah
+reaksi|pilih kanan
+reaksi|pusaka satu
+reaksi|pusaka dua
+reaksi|pusaka tiga
+reaksi|ambil ini
+reaksi|lewati
+reaksi|skip
+
+# 7. Ekspansi Variasi Combat, Senjata Elemen, & Panggilan Game ID-EN
+elemen|bom
+elemen|bom api
+elemen|bom es
+elemen|bom petir
+elemen|bom asap
+elemen|granat
+elemen|rudal
+elemen|roket
+elemen|nuklir
+elemen|meteor jatuh
+elemen|bola petir
+elemen|bola es
+elemen|panah api
+elemen|panah es
+elemen|panah petir
+elemen|panah racun
+elemen|pedang api
+elemen|pedang es
+elemen|pedang petir
+elemen|pedang suci
+elemen|tombak api
+elemen|tombak petir
+elemen|lempar api
+elemen|tembak api
+elemen|tembak petir
+elemen|lempar es
+elemen|lempar bom
+elemen|freeze
+elemen|burn
+elemen|shock
+elemen|stun
+elemen|fire
+elemen|fireball
+elemen|ice
+elemen|lightning
+elemen|thunder
+elemen|wind
+elemen|earth
+elemen|water
+elemen|poison
+elemen|laser beam
+pertahanan|perisai angin
+pertahanan|perisai tanah
+pertahanan|perisai air
+pertahanan|perisai cahaya
+pertahanan|tameng baja
+pertahanan|tameng api
+pertahanan|tameng es
+pertahanan|heal
+pertahanan|healing
+pertahanan|heal cepat
+pertahanan|heal penuh
+pertahanan|buff
+pertahanan|debuff
+pertahanan|shield
+pertahanan|barrier
+pertahanan|counter
+pertahanan|parry
+pertahanan|block
+pertahanan|dodge
+pertahanan|dash
+pertahanan|roll
+pertahanan|blink
+pertahanan|teleport
+pertahanan|revive
+pertahanan|respawn
+pertahanan|kabur
+pertahanan|lari
+pertahanan|kejar
+pertahanan|serbu
+pertahanan|mundur cepat
+pertahanan|maju terus
+ultimate|ultimate
+ultimate|ulti
+ultimate|jurus
+ultimate|jurus satu
+ultimate|jurus dua
+ultimate|jurus tiga
+ultimate|jurus pamungkas
+ultimate|skill satu
+ultimate|skill dua
+ultimate|skill tiga
+ultimate|critical
+reaksi|ganti senjata
+reaksi|tukar
+reaksi|pakai
+reaksi|aktifkan
+reaksi|nyalain
+reaksi|matiin
+reaksi|auto
+reaksi|manual
+reaksi|matikan suara
+reaksi|nyalakan suara
+reaksi|volume naik
+reaksi|volume turun
+reaksi|oke
+reaksi|siap tempur
+reaksi|hampir kalah
+reaksi|satu lagi
+reaksi|habis
+reaksi|kosong
+pertahanan|loncat
+pertahanan|meloncat
+pertahanan|melompat
+pertahanan|lompat tinggi
+pertahanan|lompat jauh
+pertahanan|jongkok
+pertahanan|merunduk
+pertahanan|guling
+pertahanan|berguling
+pertahanan|putar
+pertahanan|berputar
+pertahanan|belok kiri
+pertahanan|belok kanan
+pertahanan|geser kiri
+pertahanan|geser kanan
+pertahanan|naik
+pertahanan|turun
+pertahanan|jatuh
+pertahanan|berdiri
+pertahanan|duduk
+pertahanan|renang
+pertahanan|berenang
+pertahanan|panjat
+pertahanan|memanjat
+pertahanan|melayang
+pertahanan|terjun
+pertahanan|menyelam
+pertahanan|terbang tinggi
+pertahanan|terbang cepat
+pertahanan|maju ke depan
+pertahanan|mundur ke belakang
+# 8. Ekspansi v2: Callout Tim, RPG, MOBA, FPS, Interaksi & UI Game ID-EN
+kombo|mabar
+kombo|gank
+kombo|push
+kombo|push mid
+kombo|defend
+kombo|defend base
+kombo|defend tower
+kombo|backup
+kombo|bantu
+kombo|bantu aku
+kombo|tunggu aku
+kombo|ikut aku
+kombo|panggil tim
+kombo|tahan garis
+kombo|serang bos
+kombo|fokus bos
+kombo|focus fire
+kombo|fall back
+kombo|retreat
+kombo|engage
+kombo|attack
+kombo|cover me
+kombo|hold
+kombo|roam
+kombo|mid
+kombo|jungle
+kombo|farm
+kombo|loot
+elemen|pukul
+elemen|tendang
+elemen|tinju
+elemen|tebas
+elemen|tusuk
+elemen|bidik
+elemen|tembak cepat
+elemen|isi peluru
+elemen|kokang
+elemen|pasang jebakan
+elemen|lempar pisau
+elemen|lempar tombak
+elemen|lempar granat
+elemen|sniper
+elemen|headshot
+elemen|ice wall
+elemen|fire wall
+elemen|frostbite
+elemen|thunderbolt
+elemen|meteor shower
+elemen|double damage
+pertahanan|tahan nafas
+pertahanan|sembunyi
+pertahanan|mengendap
+pertahanan|merayap
+pertahanan|berlindung
+pertahanan|awasi belakang
+pertahanan|pakai ramuan
+pertahanan|minum ramuan
+pertahanan|pakai perisai
+pertahanan|pakai ulti
+pertahanan|power up
+pertahanan|speed boost
+pertahanan|need heal
+pertahanan|low health
+pertahanan|taktik
+pertahanan|formasi
+reaksi|musuh datang
+reaksi|musuh kiri
+reaksi|musuh kanan
+reaksi|musuh depan
+reaksi|musuh belakang
+reaksi|enemy down
+reaksi|aman
+reaksi|bersih
+reaksi|siap sedia
+reaksi|mulai ronde
+reaksi|ganti peta
+reaksi|kembali ke lobi
+reaksi|lobby
+reaksi|lihat skor
+reaksi|buka tas
+reaksi|tutup tas
+reaksi|buka peta
+reaksi|tutup peta
+reaksi|buka peti
+reaksi|buka pintu
+reaksi|tutup pintu
+reaksi|ambil barang
+reaksi|ambil koin
+reaksi|kumpulkan
+reaksi|buang
+reaksi|simpan game
+reaksi|save game
+reaksi|load game
+reaksi|muat ulang
+reaksi|atur ulang
+reaksi|layar penuh
+reaksi|fullscreen
+reaksi|keluar game
+reaksi|retry
+reaksi|checkpoint
+reaksi|settings
+reaksi|mute
+reaksi|unmute
+reaksi|nice shot
+reaksi|good game
+reaksi|clutch
+reaksi|gg
+reaksi|ggwp
+reaksi|noob
+reaksi|pro player
+reaksi|nerf
+reaksi|meta
+reaksi|gas terus
+reaksi|maju bareng
+reaksi|mundur dulu
+reaksi|hati hati belakang
+reaksi|sini kumpul
+reaksi|serang sekarang
+reaksi|jangan maju
+reaksi|tunggu bentar
+reaksi|siap gas
+reaksi|udah kalah
+reaksi|menang dong
+reaksi|mantap jiwa
+reaksi|keren banget
+reaksi|ampun dah
+reaksi|gila banget
+reaksi|seru banget
+reaksi|ayo ulang
+reaksi|main bareng
+reaksi|masuk room
+reaksi|mulai match
+reaksi|pilih hero
+reaksi|ganti hero
+reaksi|ban hero
+reaksi|siap tempur semua
+reaksi|kalah tipis
+reaksi|menang telak
+reaksi|comeback
+reaksi|turun sini
+reaksi|naik sini
+reaksi|masuk zona
+reaksi|keluar zona
+reaksi|ping tinggi
+reaksi|jaringan jelek
+reaksi|nge lag
+reaksi|patah patah
+

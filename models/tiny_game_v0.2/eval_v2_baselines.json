@@ -1,0 +1,4885 @@
+{
+  "commands_file": "/mnt/e/test/arbo-tstt-id/configs/game_commands_id_v2.txt",
+  "lexicon_phrases": 638,
+  "lexicon_single_words": 288,
+  "eval_dir": "/root/arbo-tiny-game-v2-work/manifests",
+  "threads": 4,
+  "results": [
+    {
+      "model": "base_v031",
+      "model_path": "/root/arbo-tiny-v3-soup-sweep/arbo-tstt-id-tiny-v0.3.1.q8rs.tstt",
+      "config": "greedy",
+      "beam": 1,
+      "hotword_bonus": 0.0,
+      "sets": {
+        "clean": {
+          "clips": 638,
+          "exact_hits": 232,
+          "exact_pct": 36.36,
+          "fuzzy1_hits": 339,
+          "fuzzy1_pct": 53.13,
+          "one_word_hits": 105,
+          "one_word_total": 288,
+          "one_word_exact_pct": 36.46,
+          "wer_pct": 49.72,
+          "cer_pct": 15.62,
+          "per_category": {
+            "elemen": {
+              "hits": 61,
+              "total": 152,
+              "exact_pct": 40.13
+            },
+            "pertahanan": {
+              "hits": 56,
+              "total": 130,
+              "exact_pct": 43.08
+            },
+            "kombo": {
+              "hits": 24,
+              "total": 85,
+              "exact_pct": 28.24
+            },
+            "counter_boss": {
+              "hits": 15,
+              "total": 68,
+              "exact_pct": 22.06
+            },
+            "ultimate": {
+              "hits": 11,
+              "total": 46,
+              "exact_pct": 23.91
+            },
+            "reaksi": {
+              "hits": 65,
+              "total": 157,
+              "exact_pct": 41.4
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "api",
+              "hyp": "aapi",
+              "raw_hyp": "Aapi."
+            },
+            {
+              "category": "elemen",
+              "ref": "panggang",
+              "hyp": "pangang",
+              "raw_hyp": "Pangang."
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "meraka",
+              "raw_hyp": "Meraka."
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "laa",
+              "raw_hyp": "Laa!"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "mator",
+              "raw_hyp": "Mator."
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "panaf",
+              "raw_hyp": "Panaf?"
+            },
+            {
+              "category": "elemen",
+              "ref": "petir",
+              "hyp": "tpat ya",
+              "raw_hyp": "Tpat ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "hal linta",
+              "raw_hyp": "Hal linta."
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "saya terung",
+              "raw_hyp": "Saya terung."
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "gelaek",
+              "raw_hyp": "Gelaek."
+            },
+            {
+              "category": "elemen",
+              "ref": "badai petir",
+              "hyp": "badai epet ya",
+              "raw_hyp": "Badai epet ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "baiku",
+              "raw_hyp": "Baiku."
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal e",
+              "raw_hyp": "Kristal  E."
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "Hujan E."
+            },
+            {
+              "category": "elemen",
+              "ref": "membeku",
+              "hyp": "momcu",
+              "raw_hyp": "Momcu."
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 902.6,
+            "compute_sec": 1.835,
+            "rtf": 0.00203,
+            "realtime_x": 491.9,
+            "avg_ms_per_clip": 2.88
+          }
+        },
+        "raw": {
+          "clips": 638,
+          "exact_hits": 214,
+          "exact_pct": 33.54,
+          "fuzzy1_hits": 309,
+          "fuzzy1_pct": 48.43,
+          "one_word_hits": 90,
+          "one_word_total": 288,
+          "one_word_exact_pct": 31.25,
+          "wer_pct": 54.47,
+          "cer_pct": 17.72,
+          "per_category": {
+            "elemen": {
+              "hits": 54,
+              "total": 152,
+              "exact_pct": 35.53
+            },
+            "pertahanan": {
+              "hits": 52,
+              "total": 130,
+              "exact_pct": 40.0
+            },
+            "kombo": {
+              "hits": 18,
+              "total": 85,
+              "exact_pct": 21.18
+            },
+            "counter_boss": {
+              "hits": 18,
+              "total": 68,
+              "exact_pct": 26.47
+            },
+            "ultimate": {
+              "hits": 11,
+              "total": 46,
+              "exact_pct": 23.91
+            },
+            "reaksi": {
+              "hits": 61,
+              "total": 157,
+              "exact_pct": 38.85
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "api",
+              "hyp": "aapi",
+              "raw_hyp": "Aapi"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan api",
+              "hyp": "h hujan api",
+              "raw_hyp": "H hujan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "panggang",
+              "hyp": "angang",
+              "raw_hyp": "angang"
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "naraka",
+              "raw_hyp": "Naraka"
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "laa",
+              "raw_hyp": "Laa"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "nator",
+              "raw_hyp": "Nator"
+            },
+            {
+              "category": "elemen",
+              "ref": "ledakan api",
+              "hyp": "leedakan api",
+              "raw_hyp": "leedakan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "panah",
+              "raw_hyp": "Panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "kilat",
+              "hyp": "killah",
+              "raw_hyp": "killah"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "h hal linta",
+              "raw_hyp": "H Hal linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "saya terung",
+              "raw_hyp": "Saya terung"
+            },
+            {
+              "category": "elemen",
+              "ref": "guntur",
+              "hyp": "gunur",
+              "raw_hyp": "Gunur"
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "gledek",
+              "raw_hyp": "Gledek"
+            },
+            {
+              "category": "elemen",
+              "ref": "badai petir",
+              "hyp": "badai epet ya",
+              "raw_hyp": "Badai epet ya"
+            },
+            {
+              "category": "elemen",
+              "ref": "es",
+              "hyp": "k",
+              "raw_hyp": "K"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 583.6,
+            "compute_sec": 1.231,
+            "rtf": 0.00211,
+            "realtime_x": 474.1,
+            "avg_ms_per_clip": 1.93
+          }
+        },
+        "noisy": {
+          "clips": 638,
+          "exact_hits": 122,
+          "exact_pct": 19.12,
+          "fuzzy1_hits": 242,
+          "fuzzy1_pct": 37.93,
+          "one_word_hits": 61,
+          "one_word_total": 288,
+          "one_word_exact_pct": 21.18,
+          "wer_pct": 64.15,
+          "cer_pct": 23.53,
+          "per_category": {
+            "elemen": {
+              "hits": 29,
+              "total": 152,
+              "exact_pct": 19.08
+            },
+            "pertahanan": {
+              "hits": 38,
+              "total": 130,
+              "exact_pct": 29.23
+            },
+            "kombo": {
+              "hits": 12,
+              "total": 85,
+              "exact_pct": 14.12
+            },
+            "counter_boss": {
+              "hits": 5,
+              "total": 68,
+              "exact_pct": 7.35
+            },
+            "ultimate": {
+              "hits": 7,
+              "total": 46,
+              "exact_pct": 15.22
+            },
+            "reaksi": {
+              "hits": 31,
+              "total": 157,
+              "exact_pct": 19.75
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "bola api",
+              "hyp": "ola api",
+              "raw_hyp": "ola api"
+            },
+            {
+              "category": "elemen",
+              "ref": "semburan api",
+              "hyp": "emburan api",
+              "raw_hyp": "emburan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "bakar habis",
+              "hyp": "akar habi",
+              "raw_hyp": "akar habi"
+            },
+            {
+              "category": "elemen",
+              "ref": "panggang",
+              "hyp": "angang",
+              "raw_hyp": "angang"
+            },
+            {
+              "category": "elemen",
+              "ref": "gosong",
+              "hyp": "usong",
+              "raw_hyp": "usong"
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "erakat",
+              "raw_hyp": "erakat"
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "apa",
+              "raw_hyp": "apa?"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "matel",
+              "raw_hyp": "Matel"
+            },
+            {
+              "category": "elemen",
+              "ref": "ledakan api",
+              "hyp": "leedakan api",
+              "raw_hyp": "leedakan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "anak",
+              "raw_hyp": "anak"
+            },
+            {
+              "category": "elemen",
+              "ref": "kobaran api",
+              "hyp": "ebaranan api",
+              "raw_hyp": "ebaranan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "petir",
+              "hyp": "pat ya",
+              "raw_hyp": "pat ya"
+            },
+            {
+              "category": "elemen",
+              "ref": "kilat",
+              "hyp": "ilat",
+              "raw_hyp": "ilat"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "hal linta",
+              "raw_hyp": "Hal linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "sambar",
+              "hyp": "ambat",
+              "raw_hyp": "ambat"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 776.82,
+            "compute_sec": 1.544,
+            "rtf": 0.00199,
+            "realtime_x": 503.1,
+            "avg_ms_per_clip": 2.42
+          }
+        },
+        "phonetic": {
+          "clips": 638,
+          "exact_hits": 229,
+          "exact_pct": 35.89,
+          "fuzzy1_hits": 336,
+          "fuzzy1_pct": 52.66,
+          "one_word_hits": 102,
+          "one_word_total": 288,
+          "one_word_exact_pct": 35.42,
+          "wer_pct": 51.77,
+          "cer_pct": 17.05,
+          "per_category": {
+            "elemen": {
+              "hits": 61,
+              "total": 152,
+              "exact_pct": 40.13
+            },
+            "pertahanan": {
+              "hits": 56,
+              "total": 130,
+              "exact_pct": 43.08
+            },
+            "kombo": {
+              "hits": 22,
+              "total": 85,
+              "exact_pct": 25.88
+            },
+            "counter_boss": {
+              "hits": 15,
+              "total": 68,
+              "exact_pct": 22.06
+            },
+            "ultimate": {
+              "hits": 11,
+              "total": 46,
+              "exact_pct": 23.91
+            },
+            "reaksi": {
+              "hits": 64,
+              "total": 157,
+              "exact_pct": 40.76
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "api",
+              "hyp": "aapi",
+              "raw_hyp": "Aapi."
+            },
+            {
+              "category": "elemen",
+              "ref": "panggang",
+              "hyp": "pangang",
+              "raw_hyp": "Pangang."
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "meraka",
+              "raw_hyp": "Meraka."
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "laa",
+              "raw_hyp": "Laa!"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "mator",
+              "raw_hyp": "Mator."
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "panaf",
+              "raw_hyp": "Panaf?"
+            },
+            {
+              "category": "elemen",
+              "ref": "petir",
+              "hyp": "tpat ya",
+              "raw_hyp": "Tpat ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "hal linta",
+              "raw_hyp": "Hal linta."
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "saya terung",
+              "raw_hyp": "Saya terung."
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "gelaek",
+              "raw_hyp": "Gelaek."
+            },
+            {
+              "category": "elemen",
+              "ref": "badai petir",
+              "hyp": "badai epet ya",
+              "raw_hyp": "Badai epet ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "baiku",
+              "raw_hyp": "Baiku."
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal e",
+              "raw_hyp": "Kristal  E."
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "Hujan E."
+            },
+            {
+              "category": "elemen",
+              "ref": "membeku",
+              "hyp": "momcu",
+              "raw_hyp": "Momcu."
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 900.1,
+            "compute_sec": 1.765,
+            "rtf": 0.00196,
+            "realtime_x": 510.0,
+            "avg_ms_per_clip": 2.77
+          }
+        },
+        "neg": {
+          "clips": 274,
+          "exact_fp": 2,
+          "exact_fp_pct": 0.73,
+          "word_fp": 16,
+          "word_fp_pct": 5.84,
+          "fuzzy1_fp": 20,
+          "fuzzy1_fp_pct": 7.3,
+          "sample_exact_fps": [
+            {
+              "ref": "jedak",
+              "hyp": "jeda"
+            },
+            {
+              "ref": "kananan",
+              "hyp": "kanan"
+            }
+          ],
+          "sample_word_fps": [
+            {
+              "ref": "maju jalan",
+              "hyp": "maju jalan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "maju pelan",
+              "hyp": "maju p pelang",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "ya ampun",
+              "hyp": "ya ampun",
+              "matched": [
+                "ampun"
+              ]
+            },
+            {
+              "ref": "jangan di situ",
+              "hyp": "jangan di situ",
+              "matched": [
+                "jangan"
+              ]
+            },
+            {
+              "ref": "belum siap",
+              "hyp": "belum siap",
+              "matched": [
+                "siap"
+              ]
+            },
+            {
+              "ref": "dapur bersih",
+              "hyp": "dapur b bersih",
+              "matched": [
+                "bersih"
+              ]
+            },
+            {
+              "ref": "roti bakar",
+              "hyp": "roti bakar",
+              "matched": [
+                "bakar"
+              ]
+            },
+            {
+              "ref": "air minum",
+              "hyp": "air minum",
+              "matched": [
+                "air"
+              ]
+            },
+            {
+              "ref": "beli kopi",
+              "hyp": "balik kopi",
+              "matched": [
+                "balik"
+              ]
+            },
+            {
+              "ref": "rumah sakit",
+              "hyp": "gumah sakit",
+              "matched": [
+                "sakit"
+              ]
+            },
+            {
+              "ref": "jedak",
+              "hyp": "jeda",
+              "matched": [
+                "jeda"
+              ]
+            },
+            {
+              "ref": "kananan",
+              "hyp": "kanan",
+              "matched": [
+                "kanan"
+              ]
+            },
+            {
+              "ref": "buah segar",
+              "hyp": "buah segar",
+              "matched": [
+                "segar"
+              ]
+            },
+            {
+              "ref": "panci panas",
+              "hyp": "pani panas",
+              "matched": [
+                "panas"
+              ]
+            },
+            {
+              "ref": "kulkas dingin",
+              "hyp": "kulkas dingin",
+              "matched": [
+                "dingin"
+              ]
+            }
+          ],
+          "sample_fuzzy1_fps": [
+            {
+              "ref": "nanas",
+              "hyp": "nanas",
+              "matched": "panas"
+            },
+            {
+              "ref": "emas",
+              "hyp": "temas",
+              "matched": "tebas"
+            },
+            {
+              "ref": "buku",
+              "hyp": "buku",
+              "matched": "beku"
+            },
+            {
+              "ref": "setir",
+              "hyp": "setir",
+              "matched": "petir"
+            },
+            {
+              "ref": "petis",
+              "hyp": "petis",
+              "matched": "petir"
+            },
+            {
+              "ref": "ikat",
+              "hyp": "iikat",
+              "matched": "sikat"
+            },
+            {
+              "ref": "pantai",
+              "hyp": "tantai",
+              "matched": "bantai"
+            },
+            {
+              "ref": "garis",
+              "hyp": "karis",
+              "matched": "keris"
+            },
+            {
+              "ref": "tangis",
+              "hyp": "tangis",
+              "matched": "tangkis"
+            },
+            {
+              "ref": "tangki",
+              "hyp": "tangki",
+              "matched": "tangkis"
+            },
+            {
+              "ref": "bolong",
+              "hyp": "bolong",
+              "matched": "tolong"
+            },
+            {
+              "ref": "bedak",
+              "hyp": "bedak",
+              "matched": "ledak"
+            },
+            {
+              "ref": "dedak",
+              "hyp": "dedak",
+              "matched": "ledak"
+            },
+            {
+              "ref": "anak",
+              "hyp": "kanak",
+              "matched": "kanan"
+            },
+            {
+              "ref": "seram",
+              "hyp": "seorang",
+              "matched": "serang"
+            }
+          ],
+          "timing": {
+            "clips": 274,
+            "audio_sec": 362.14,
+            "compute_sec": 0.73,
+            "rtf": 0.00202,
+            "realtime_x": 496.1,
+            "avg_ms_per_clip": 2.66
+          }
+        }
+      }
+    },
+    {
+      "model": "base_v031",
+      "model_path": "/root/arbo-tiny-v3-soup-sweep/arbo-tstt-id-tiny-v0.3.1.q8rs.tstt",
+      "config": "b8:2.5",
+      "beam": 8,
+      "hotword_bonus": 2.5,
+      "sets": {
+        "clean": {
+          "clips": 638,
+          "exact_hits": 236,
+          "exact_pct": 36.99,
+          "fuzzy1_hits": 340,
+          "fuzzy1_pct": 53.29,
+          "one_word_hits": 106,
+          "one_word_total": 288,
+          "one_word_exact_pct": 36.81,
+          "wer_pct": 49.26,
+          "cer_pct": 15.53,
+          "per_category": {
+            "elemen": {
+              "hits": 60,
+              "total": 152,
+              "exact_pct": 39.47
+            },
+            "pertahanan": {
+              "hits": 57,
+              "total": 130,
+              "exact_pct": 43.85
+            },
+            "kombo": {
+              "hits": 25,
+              "total": 85,
+              "exact_pct": 29.41
+            },
+            "counter_boss": {
+              "hits": 17,
+              "total": 68,
+              "exact_pct": 25.0
+            },
+            "ultimate": {
+              "hits": 12,
+              "total": 46,
+              "exact_pct": 26.09
+            },
+            "reaksi": {
+              "hits": 65,
+              "total": 157,
+              "exact_pct": 41.4
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "api",
+              "hyp": "aapi",
+              "raw_hyp": "Aapi."
+            },
+            {
+              "category": "elemen",
+              "ref": "panggang",
+              "hyp": "pangang",
+              "raw_hyp": "Pangang."
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "meraka",
+              "raw_hyp": "Meraka."
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "laa",
+              "raw_hyp": "Laa!"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "mator",
+              "raw_hyp": "Mator."
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "panaf",
+              "raw_hyp": "Panaf?"
+            },
+            {
+              "category": "elemen",
+              "ref": "petir",
+              "hyp": "tpat ya",
+              "raw_hyp": "Tpat ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "hal linta",
+              "raw_hyp": "Hal linta."
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "saya terung",
+              "raw_hyp": "Saya terung."
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "gelaek",
+              "raw_hyp": "Gelaek."
+            },
+            {
+              "category": "elemen",
+              "ref": "badai petir",
+              "hyp": "badai epet ya",
+              "raw_hyp": "Badai epet ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "baiku",
+              "raw_hyp": "Baiku."
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal e",
+              "raw_hyp": "Kristal  E."
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "Hujan  E."
+            },
+            {
+              "category": "elemen",
+              "ref": "salju",
+              "hyp": "s salju",
+              "raw_hyp": "S salju"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 902.6,
+            "compute_sec": 2.016,
+            "rtf": 0.00223,
+            "realtime_x": 447.7,
+            "avg_ms_per_clip": 3.16
+          }
+        },
+        "raw": {
+          "clips": 638,
+          "exact_hits": 264,
+          "exact_pct": 41.38,
+          "fuzzy1_hits": 336,
+          "fuzzy1_pct": 52.66,
+          "one_word_hits": 117,
+          "one_word_total": 288,
+          "one_word_exact_pct": 40.62,
+          "wer_pct": 47.86,
+          "cer_pct": 16.15,
+          "per_category": {
+            "elemen": {
+              "hits": 72,
+              "total": 152,
+              "exact_pct": 47.37
+            },
+            "pertahanan": {
+              "hits": 60,
+              "total": 130,
+              "exact_pct": 46.15
+            },
+            "kombo": {
+              "hits": 29,
+              "total": 85,
+              "exact_pct": 34.12
+            },
+            "counter_boss": {
+              "hits": 17,
+              "total": 68,
+              "exact_pct": 25.0
+            },
+            "ultimate": {
+              "hits": 15,
+              "total": 46,
+              "exact_pct": 32.61
+            },
+            "reaksi": {
+              "hits": 71,
+              "total": 157,
+              "exact_pct": 45.22
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "naraka",
+              "raw_hyp": "Naraka"
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "l lava",
+              "raw_hyp": "L lava"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "nator",
+              "raw_hyp": "Nator"
+            },
+            {
+              "category": "elemen",
+              "ref": "ledakan api",
+              "hyp": "leedakan api",
+              "raw_hyp": "leedakan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "p panas",
+              "raw_hyp": "P panas"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "h hal linta",
+              "raw_hyp": "H Hal linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "saya terung",
+              "raw_hyp": "Saya terung"
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "gledek",
+              "raw_hyp": "Gledek"
+            },
+            {
+              "category": "elemen",
+              "ref": "badai petir",
+              "hyp": "badai epet ya",
+              "raw_hyp": "Badai epet ya"
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "baiku",
+              "raw_hyp": "Baiku"
+            },
+            {
+              "category": "elemen",
+              "ref": "bekukan",
+              "hyp": "bukan",
+              "raw_hyp": "Bukan"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "Hujan E"
+            },
+            {
+              "category": "elemen",
+              "ref": "membeku",
+              "hyp": "m membeku",
+              "raw_hyp": "M membeku"
+            },
+            {
+              "category": "elemen",
+              "ref": "tombak es",
+              "hyp": "tomak es",
+              "raw_hyp": "Tomak es"
+            },
+            {
+              "category": "elemen",
+              "ref": "dinding es",
+              "hyp": "dinding e",
+              "raw_hyp": "Dinding E"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 583.6,
+            "compute_sec": 1.521,
+            "rtf": 0.00261,
+            "realtime_x": 383.7,
+            "avg_ms_per_clip": 2.38
+          }
+        },
+        "noisy": {
+          "clips": 638,
+          "exact_hits": 210,
+          "exact_pct": 32.92,
+          "fuzzy1_hits": 284,
+          "fuzzy1_pct": 44.51,
+          "one_word_hits": 98,
+          "one_word_total": 288,
+          "one_word_exact_pct": 34.03,
+          "wer_pct": 53.63,
+          "cer_pct": 20.88,
+          "per_category": {
+            "elemen": {
+              "hits": 51,
+              "total": 152,
+              "exact_pct": 33.55
+            },
+            "pertahanan": {
+              "hits": 53,
+              "total": 130,
+              "exact_pct": 40.77
+            },
+            "kombo": {
+              "hits": 25,
+              "total": 85,
+              "exact_pct": 29.41
+            },
+            "counter_boss": {
+              "hits": 12,
+              "total": 68,
+              "exact_pct": 17.65
+            },
+            "ultimate": {
+              "hits": 12,
+              "total": 46,
+              "exact_pct": 26.09
+            },
+            "reaksi": {
+              "hits": 57,
+              "total": 157,
+              "exact_pct": 36.31
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "semburan api",
+              "hyp": "emburan api",
+              "raw_hyp": "emburan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "gosong",
+              "hyp": "usong",
+              "raw_hyp": "usong"
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "erakat",
+              "raw_hyp": "erakat"
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "apa",
+              "raw_hyp": "apa?"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "matel",
+              "raw_hyp": "Matel"
+            },
+            {
+              "category": "elemen",
+              "ref": "ledakan api",
+              "hyp": "leedakan api",
+              "raw_hyp": "leedakan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "anak",
+              "raw_hyp": "anak"
+            },
+            {
+              "category": "elemen",
+              "ref": "kobaran api",
+              "hyp": "ebaranan api",
+              "raw_hyp": "ebaranan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "petir",
+              "hyp": "pat ya",
+              "raw_hyp": "pat ya"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "hal linta",
+              "raw_hyp": "Hal linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "sambar",
+              "hyp": "ambat",
+              "raw_hyp": "ambat"
+            },
+            {
+              "category": "elemen",
+              "ref": "sambar petir",
+              "hyp": "ambar petil",
+              "raw_hyp": "ambar petil"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "api teru",
+              "raw_hyp": "api teru"
+            },
+            {
+              "category": "elemen",
+              "ref": "listrik",
+              "hyp": "nistrik",
+              "raw_hyp": "Nistrik"
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "geladat",
+              "raw_hyp": "Geladat"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 776.82,
+            "compute_sec": 2.141,
+            "rtf": 0.00276,
+            "realtime_x": 362.8,
+            "avg_ms_per_clip": 3.36
+          }
+        },
+        "phonetic": {
+          "clips": 638,
+          "exact_hits": 233,
+          "exact_pct": 36.52,
+          "fuzzy1_hits": 337,
+          "fuzzy1_pct": 52.82,
+          "one_word_hits": 103,
+          "one_word_total": 288,
+          "one_word_exact_pct": 35.76,
+          "wer_pct": 51.21,
+          "cer_pct": 16.97,
+          "per_category": {
+            "elemen": {
+              "hits": 60,
+              "total": 152,
+              "exact_pct": 39.47
+            },
+            "pertahanan": {
+              "hits": 57,
+              "total": 130,
+              "exact_pct": 43.85
+            },
+            "kombo": {
+              "hits": 23,
+              "total": 85,
+              "exact_pct": 27.06
+            },
+            "counter_boss": {
+              "hits": 17,
+              "total": 68,
+              "exact_pct": 25.0
+            },
+            "ultimate": {
+              "hits": 12,
+              "total": 46,
+              "exact_pct": 26.09
+            },
+            "reaksi": {
+              "hits": 64,
+              "total": 157,
+              "exact_pct": 40.76
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "api",
+              "hyp": "aapi",
+              "raw_hyp": "Aapi."
+            },
+            {
+              "category": "elemen",
+              "ref": "panggang",
+              "hyp": "pangang",
+              "raw_hyp": "Pangang."
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "meraka",
+              "raw_hyp": "Meraka."
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "laa",
+              "raw_hyp": "Laa!"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "mator",
+              "raw_hyp": "Mator."
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "panaf",
+              "raw_hyp": "Panaf?"
+            },
+            {
+              "category": "elemen",
+              "ref": "petir",
+              "hyp": "tpat ya",
+              "raw_hyp": "Tpat ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "hal linta",
+              "raw_hyp": "Hal linta."
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "saya terung",
+              "raw_hyp": "Saya terung."
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "gelaek",
+              "raw_hyp": "Gelaek."
+            },
+            {
+              "category": "elemen",
+              "ref": "badai petir",
+              "hyp": "badai epet ya",
+              "raw_hyp": "Badai epet ya."
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "baiku",
+              "raw_hyp": "Baiku."
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal e",
+              "raw_hyp": "Kristal  E."
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "Hujan  E."
+            },
+            {
+              "category": "elemen",
+              "ref": "salju",
+              "hyp": "s salju",
+              "raw_hyp": "S salju"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 900.1,
+            "compute_sec": 2.648,
+            "rtf": 0.00294,
+            "realtime_x": 339.9,
+            "avg_ms_per_clip": 4.15
+          }
+        },
+        "neg": {
+          "clips": 274,
+          "exact_fp": 2,
+          "exact_fp_pct": 0.73,
+          "word_fp": 16,
+          "word_fp_pct": 5.84,
+          "fuzzy1_fp": 20,
+          "fuzzy1_fp_pct": 7.3,
+          "sample_exact_fps": [
+            {
+              "ref": "jedak",
+              "hyp": "jeda"
+            },
+            {
+              "ref": "kananan",
+              "hyp": "kanan"
+            }
+          ],
+          "sample_word_fps": [
+            {
+              "ref": "maju jalan",
+              "hyp": "maju jalan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "maju pelan",
+              "hyp": "maju p pelang",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "ya ampun",
+              "hyp": "ya ampun",
+              "matched": [
+                "ampun"
+              ]
+            },
+            {
+              "ref": "jangan di situ",
+              "hyp": "jangan disi situ",
+              "matched": [
+                "jangan"
+              ]
+            },
+            {
+              "ref": "belum siap",
+              "hyp": "belum siap",
+              "matched": [
+                "siap"
+              ]
+            },
+            {
+              "ref": "dapur bersih",
+              "hyp": "dapur b bersih",
+              "matched": [
+                "bersih"
+              ]
+            },
+            {
+              "ref": "roti bakar",
+              "hyp": "roti bakar",
+              "matched": [
+                "bakar"
+              ]
+            },
+            {
+              "ref": "air minum",
+              "hyp": "air minum",
+              "matched": [
+                "air"
+              ]
+            },
+            {
+              "ref": "beli kopi",
+              "hyp": "balik kopi",
+              "matched": [
+                "balik"
+              ]
+            },
+            {
+              "ref": "rumah sakit",
+              "hyp": "gumah sakit",
+              "matched": [
+                "sakit"
+              ]
+            },
+            {
+              "ref": "jedak",
+              "hyp": "jeda",
+              "matched": [
+                "jeda"
+              ]
+            },
+            {
+              "ref": "kananan",
+              "hyp": "kanan",
+              "matched": [
+                "kanan"
+              ]
+            },
+            {
+              "ref": "buah segar",
+              "hyp": "buah segar",
+              "matched": [
+                "segar"
+              ]
+            },
+            {
+              "ref": "panci panas",
+              "hyp": "pani panas",
+              "matched": [
+                "panas"
+              ]
+            },
+            {
+              "ref": "kulkas dingin",
+              "hyp": "kulkas dingin",
+              "matched": [
+                "dingin"
+              ]
+            }
+          ],
+          "sample_fuzzy1_fps": [
+            {
+              "ref": "nanas",
+              "hyp": "nanas",
+              "matched": "panas"
+            },
+            {
+              "ref": "emas",
+              "hyp": "temas",
+              "matched": "tebas"
+            },
+            {
+              "ref": "buku",
+              "hyp": "buku",
+              "matched": "beku"
+            },
+            {
+              "ref": "setir",
+              "hyp": "setir",
+              "matched": "petir"
+            },
+            {
+              "ref": "petis",
+              "hyp": "petis",
+              "matched": "petir"
+            },
+            {
+              "ref": "ikat",
+              "hyp": "iikat",
+              "matched": "sikat"
+            },
+            {
+              "ref": "pantai",
+              "hyp": "tantai",
+              "matched": "bantai"
+            },
+            {
+              "ref": "garis",
+              "hyp": "karis",
+              "matched": "keris"
+            },
+            {
+              "ref": "tangis",
+              "hyp": "tangis",
+              "matched": "tangkis"
+            },
+            {
+              "ref": "tangki",
+              "hyp": "tangki",
+              "matched": "tangkis"
+            },
+            {
+              "ref": "bolong",
+              "hyp": "bolong",
+              "matched": "tolong"
+            },
+            {
+              "ref": "bedak",
+              "hyp": "bedak",
+              "matched": "ledak"
+            },
+            {
+              "ref": "dedak",
+              "hyp": "dedak",
+              "matched": "ledak"
+            },
+            {
+              "ref": "anak",
+              "hyp": "kanak",
+              "matched": "kanan"
+            },
+            {
+              "ref": "seram",
+              "hyp": "seorang",
+              "matched": "serang"
+            }
+          ],
+          "timing": {
+            "clips": 274,
+            "audio_sec": 362.14,
+            "compute_sec": 1.137,
+            "rtf": 0.00314,
+            "realtime_x": 318.5,
+            "avg_ms_per_clip": 4.15
+          }
+        }
+      }
+    },
+    {
+      "model": "v01_s085_q8rs",
+      "model_path": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_085.q8rs.tstt",
+      "config": "greedy",
+      "beam": 1,
+      "hotword_bonus": 0.0,
+      "sets": {
+        "clean": {
+          "clips": 638,
+          "exact_hits": 415,
+          "exact_pct": 65.05,
+          "fuzzy1_hits": 466,
+          "fuzzy1_pct": 73.04,
+          "one_word_hits": 173,
+          "one_word_total": 288,
+          "one_word_exact_pct": 60.07,
+          "wer_pct": 25.79,
+          "cer_pct": 8.39,
+          "per_category": {
+            "elemen": {
+              "hits": 98,
+              "total": 152,
+              "exact_pct": 64.47
+            },
+            "pertahanan": {
+              "hits": 96,
+              "total": 130,
+              "exact_pct": 73.85
+            },
+            "kombo": {
+              "hits": 58,
+              "total": 85,
+              "exact_pct": 68.24
+            },
+            "counter_boss": {
+              "hits": 38,
+              "total": 68,
+              "exact_pct": 55.88
+            },
+            "ultimate": {
+              "hits": 27,
+              "total": 46,
+              "exact_pct": 58.7
+            },
+            "reaksi": {
+              "hits": 98,
+              "total": 157,
+              "exact_pct": 62.42
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "laver",
+              "raw_hyp": "laver"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "betor",
+              "raw_hyp": "betor"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "pan",
+              "raw_hyp": "pan"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halil linta",
+              "raw_hyp": "halil linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "set terung",
+              "raw_hyp": "set terung"
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "eku",
+              "raw_hyp": "eku"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "hujan e"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "longsor",
+              "hyp": "lossor",
+              "raw_hyp": "lossor"
+            },
+            {
+              "category": "elemen",
+              "ref": "air",
+              "hyp": "i",
+              "raw_hyp": "i"
+            },
+            {
+              "category": "elemen",
+              "ref": "ombak",
+              "hyp": "ombat",
+              "raw_hyp": "ombat"
+            },
+            {
+              "category": "elemen",
+              "ref": "semburan air",
+              "hyp": "semburani",
+              "raw_hyp": "semburani"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "finang",
+              "raw_hyp": "finang"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 902.6,
+            "compute_sec": 2.639,
+            "rtf": 0.00292,
+            "realtime_x": 342.0,
+            "avg_ms_per_clip": 4.14
+          }
+        },
+        "raw": {
+          "clips": 638,
+          "exact_hits": 417,
+          "exact_pct": 65.36,
+          "fuzzy1_hits": 471,
+          "fuzzy1_pct": 73.82,
+          "one_word_hits": 172,
+          "one_word_total": 288,
+          "one_word_exact_pct": 59.72,
+          "wer_pct": 26.63,
+          "cer_pct": 8.36,
+          "per_category": {
+            "elemen": {
+              "hits": 95,
+              "total": 152,
+              "exact_pct": 62.5
+            },
+            "pertahanan": {
+              "hits": 98,
+              "total": 130,
+              "exact_pct": 75.38
+            },
+            "kombo": {
+              "hits": 57,
+              "total": 85,
+              "exact_pct": 67.06
+            },
+            "counter_boss": {
+              "hits": 34,
+              "total": 68,
+              "exact_pct": 50.0
+            },
+            "ultimate": {
+              "hits": 33,
+              "total": 46,
+              "exact_pct": 71.74
+            },
+            "reaksi": {
+              "hits": 100,
+              "total": 157,
+              "exact_pct": 63.69
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "naraka",
+              "raw_hyp": "naraka"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metor",
+              "raw_hyp": "metor"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halilinta",
+              "raw_hyp": "halilinta"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "se terum",
+              "raw_hyp": "se terum"
+            },
+            {
+              "category": "elemen",
+              "ref": "bekukan",
+              "hyp": "ekukan",
+              "raw_hyp": "ekukan"
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "k kristal es",
+              "raw_hyp": "K kristal es"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "hujan e"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tiup",
+              "hyp": "t tiup",
+              "raw_hyp": "T tiup"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "longsor",
+              "hyp": "lolsor",
+              "raw_hyp": "lolsor"
+            },
+            {
+              "category": "elemen",
+              "ref": "air",
+              "hyp": "ai",
+              "raw_hyp": "ai"
+            },
+            {
+              "category": "elemen",
+              "ref": "ombak",
+              "hyp": "ombat",
+              "raw_hyp": "ombat"
+            },
+            {
+              "category": "elemen",
+              "ref": "semburan air",
+              "hyp": "semburani",
+              "raw_hyp": "semburani"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 583.6,
+            "compute_sec": 1.683,
+            "rtf": 0.00288,
+            "realtime_x": 346.8,
+            "avg_ms_per_clip": 2.64
+          }
+        },
+        "noisy": {
+          "clips": 638,
+          "exact_hits": 307,
+          "exact_pct": 48.12,
+          "fuzzy1_hits": 395,
+          "fuzzy1_pct": 61.91,
+          "one_word_hits": 135,
+          "one_word_total": 288,
+          "one_word_exact_pct": 46.88,
+          "wer_pct": 39.01,
+          "cer_pct": 13.14,
+          "per_category": {
+            "elemen": {
+              "hits": 70,
+              "total": 152,
+              "exact_pct": 46.05
+            },
+            "pertahanan": {
+              "hits": 84,
+              "total": 130,
+              "exact_pct": 64.62
+            },
+            "kombo": {
+              "hits": 42,
+              "total": 85,
+              "exact_pct": 49.41
+            },
+            "counter_boss": {
+              "hits": 26,
+              "total": 68,
+              "exact_pct": 38.24
+            },
+            "ultimate": {
+              "hits": 20,
+              "total": 46,
+              "exact_pct": 43.48
+            },
+            "reaksi": {
+              "hits": 65,
+              "total": 157,
+              "exact_pct": 41.4
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "semburan api",
+              "hyp": "temburan api",
+              "raw_hyp": "temburan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "bakar habis",
+              "hyp": "bakar habib",
+              "raw_hyp": "bakar habib"
+            },
+            {
+              "category": "elemen",
+              "ref": "gosong",
+              "hyp": "kusung",
+              "raw_hyp": "kusung"
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "nerakat",
+              "raw_hyp": "nerakat"
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "lapor",
+              "raw_hyp": "lapor"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metel",
+              "raw_hyp": "metel"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "onak",
+              "raw_hyp": "onak"
+            },
+            {
+              "category": "elemen",
+              "ref": "kobaran api",
+              "hyp": "hobaran api",
+              "raw_hyp": "hobaran api"
+            },
+            {
+              "category": "elemen",
+              "ref": "kilat",
+              "hyp": "hilat",
+              "raw_hyp": "hilat"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halilintang",
+              "raw_hyp": "halilintang"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "terterun",
+              "raw_hyp": "terterun"
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "geladat",
+              "raw_hyp": "geladat"
+            },
+            {
+              "category": "elemen",
+              "ref": "es",
+              "hyp": "tes",
+              "raw_hyp": "tes"
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal ev",
+              "raw_hyp": "kristal ev"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan ev",
+              "raw_hyp": "hujan ev"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 776.82,
+            "compute_sec": 1.883,
+            "rtf": 0.00242,
+            "realtime_x": 412.5,
+            "avg_ms_per_clip": 2.95
+          }
+        },
+        "phonetic": {
+          "clips": 638,
+          "exact_hits": 402,
+          "exact_pct": 63.01,
+          "fuzzy1_hits": 448,
+          "fuzzy1_pct": 70.22,
+          "one_word_hits": 165,
+          "one_word_total": 288,
+          "one_word_exact_pct": 57.29,
+          "wer_pct": 27.84,
+          "cer_pct": 10.46,
+          "per_category": {
+            "elemen": {
+              "hits": 97,
+              "total": 152,
+              "exact_pct": 63.82
+            },
+            "pertahanan": {
+              "hits": 92,
+              "total": 130,
+              "exact_pct": 70.77
+            },
+            "kombo": {
+              "hits": 55,
+              "total": 85,
+              "exact_pct": 64.71
+            },
+            "counter_boss": {
+              "hits": 32,
+              "total": 68,
+              "exact_pct": 47.06
+            },
+            "ultimate": {
+              "hits": 27,
+              "total": 46,
+              "exact_pct": 58.7
+            },
+            "reaksi": {
+              "hits": 99,
+              "total": 157,
+              "exact_pct": 63.06
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "laver",
+              "raw_hyp": "laver"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "betor",
+              "raw_hyp": "betor"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "pan",
+              "raw_hyp": "pan"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halil linta",
+              "raw_hyp": "halil linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "set terung",
+              "raw_hyp": "set terung"
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "eku",
+              "raw_hyp": "eku"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "hujan e"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "longsor",
+              "hyp": "lossor",
+              "raw_hyp": "lossor"
+            },
+            {
+              "category": "elemen",
+              "ref": "air",
+              "hyp": "i",
+              "raw_hyp": "i"
+            },
+            {
+              "category": "elemen",
+              "ref": "ombak",
+              "hyp": "ombat",
+              "raw_hyp": "ombat"
+            },
+            {
+              "category": "elemen",
+              "ref": "semburan air",
+              "hyp": "semburani",
+              "raw_hyp": "semburani"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "finang",
+              "raw_hyp": "finang"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 900.1,
+            "compute_sec": 2.629,
+            "rtf": 0.00292,
+            "realtime_x": 342.4,
+            "avg_ms_per_clip": 4.12
+          }
+        },
+        "neg": {
+          "clips": 274,
+          "exact_fp": 3,
+          "exact_fp_pct": 1.09,
+          "word_fp": 21,
+          "word_fp_pct": 7.66,
+          "fuzzy1_fp": 28,
+          "fuzzy1_fp_pct": 10.22,
+          "sample_exact_fps": [
+            {
+              "ref": "kas",
+              "hyp": "tes"
+            },
+            {
+              "ref": "seram",
+              "hyp": "serang"
+            },
+            {
+              "ref": "petia",
+              "hyp": "petir"
+            }
+          ],
+          "sample_word_fps": [
+            {
+              "ref": "rapi",
+              "hyp": "t api",
+              "matched": [
+                "api"
+              ]
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": [
+                "tes"
+              ]
+            },
+            {
+              "ref": "maju jalan",
+              "hyp": "maju jalan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "maju pelan",
+              "hyp": "maju pelan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "ya ampun",
+              "hyp": "ya ampun",
+              "matched": [
+                "ampun"
+              ]
+            },
+            {
+              "ref": "jangan di situ",
+              "hyp": "jangan di situ",
+              "matched": [
+                "jangan"
+              ]
+            },
+            {
+              "ref": "belum siap",
+              "hyp": "belum siap",
+              "matched": [
+                "siap"
+              ]
+            },
+            {
+              "ref": "dapur bersih",
+              "hyp": "dapur bersih",
+              "matched": [
+                "bersih"
+              ]
+            },
+            {
+              "ref": "roti bakar",
+              "hyp": "roti bakar",
+              "matched": [
+                "bakar"
+              ]
+            },
+            {
+              "ref": "air minum",
+              "hyp": "air minum",
+              "matched": [
+                "air"
+              ]
+            },
+            {
+              "ref": "beli kopi",
+              "hyp": "balik kopi",
+              "matched": [
+                "balik"
+              ]
+            },
+            {
+              "ref": "rumah sakit",
+              "hyp": "rumah sakit",
+              "matched": [
+                "sakit"
+              ]
+            },
+            {
+              "ref": "sikat gigi",
+              "hyp": "sikat gigi",
+              "matched": [
+                "sikat"
+              ]
+            },
+            {
+              "ref": "seram",
+              "hyp": "serang",
+              "matched": [
+                "serang"
+              ]
+            },
+            {
+              "ref": "petia",
+              "hyp": "petir",
+              "matched": [
+                "petir"
+              ]
+            }
+          ],
+          "sample_fuzzy1_fps": [
+            {
+              "ref": "ajar",
+              "hyp": "ajar",
+              "matched": "hajar"
+            },
+            {
+              "ref": "nanas",
+              "hyp": "nanas",
+              "matched": "panas"
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": "tes"
+            },
+            {
+              "ref": "buku",
+              "hyp": "buku",
+              "matched": "beku"
+            },
+            {
+              "ref": "teku",
+              "hyp": "teku",
+              "matched": "beku"
+            },
+            {
+              "ref": "peti",
+              "hyp": "peti",
+              "matched": "petir"
+            },
+            {
+              "ref": "setir",
+              "hyp": "setir",
+              "matched": "petir"
+            },
+            {
+              "ref": "petis",
+              "hyp": "petis",
+              "matched": "petir"
+            },
+            {
+              "ref": "ikat",
+              "hyp": "ikat",
+              "matched": "sikat"
+            },
+            {
+              "ref": "gambar",
+              "hyp": "kambar",
+              "matched": "sambar"
+            },
+            {
+              "ref": "pantai",
+              "hyp": "pantai",
+              "matched": "bantai"
+            },
+            {
+              "ref": "genteng",
+              "hyp": "genteng",
+              "matched": "benteng"
+            },
+            {
+              "ref": "tangis",
+              "hyp": "tangis",
+              "matched": "tangkis"
+            },
+            {
+              "ref": "tangki",
+              "hyp": "tangki",
+              "matched": "tangkis"
+            },
+            {
+              "ref": "bolong",
+              "hyp": "bolong",
+              "matched": "tolong"
+            }
+          ],
+          "timing": {
+            "clips": 274,
+            "audio_sec": 362.14,
+            "compute_sec": 1.287,
+            "rtf": 0.00355,
+            "realtime_x": 281.4,
+            "avg_ms_per_clip": 4.7
+          }
+        }
+      }
+    },
+    {
+      "model": "v01_s085_q8rs",
+      "model_path": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_085.q8rs.tstt",
+      "config": "b8:2.5",
+      "beam": 8,
+      "hotword_bonus": 2.5,
+      "sets": {
+        "clean": {
+          "clips": 638,
+          "exact_hits": 486,
+          "exact_pct": 76.18,
+          "fuzzy1_hits": 509,
+          "fuzzy1_pct": 79.78,
+          "one_word_hits": 216,
+          "one_word_total": 288,
+          "one_word_exact_pct": 75.0,
+          "wer_pct": 18.16,
+          "cer_pct": 6.41,
+          "per_category": {
+            "elemen": {
+              "hits": 119,
+              "total": 152,
+              "exact_pct": 78.29
+            },
+            "pertahanan": {
+              "hits": 110,
+              "total": 130,
+              "exact_pct": 84.62
+            },
+            "kombo": {
+              "hits": 65,
+              "total": 85,
+              "exact_pct": 76.47
+            },
+            "counter_boss": {
+              "hits": 50,
+              "total": 68,
+              "exact_pct": 73.53
+            },
+            "ultimate": {
+              "hits": 27,
+              "total": 46,
+              "exact_pct": 58.7
+            },
+            "reaksi": {
+              "hits": 115,
+              "total": 157,
+              "exact_pct": 73.25
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halil linta",
+              "raw_hyp": "halil linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "set terung",
+              "raw_hyp": "set terung"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "finang",
+              "raw_hyp": "finang"
+            },
+            {
+              "category": "elemen",
+              "ref": "silau",
+              "hyp": "vilu",
+              "raw_hyp": "vilu"
+            },
+            {
+              "category": "elemen",
+              "ref": "pelet",
+              "hyp": "polit",
+              "raw_hyp": "polit"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut",
+              "hyp": "kabur",
+              "raw_hyp": "kabur"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut beracun",
+              "hyp": "kabut beracju",
+              "raw_hyp": "kabut beracju"
+            },
+            {
+              "category": "elemen",
+              "ref": "keris terbang",
+              "hyp": "kerf terbang",
+              "raw_hyp": "kerf terbang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "hindar",
+              "hyp": "hindang",
+              "raw_hyp": "hindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "nunduk",
+              "hyp": "dunduk",
+              "raw_hyp": "dunduk"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "sembuhkan",
+              "hyp": "sembuh",
+              "raw_hyp": "sembuh"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "charge",
+              "hyp": "harge",
+              "raw_hyp": "harge"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 902.6,
+            "compute_sec": 3.026,
+            "rtf": 0.00335,
+            "realtime_x": 298.3,
+            "avg_ms_per_clip": 4.74
+          }
+        },
+        "raw": {
+          "clips": 638,
+          "exact_hits": 476,
+          "exact_pct": 74.61,
+          "fuzzy1_hits": 506,
+          "fuzzy1_pct": 79.31,
+          "one_word_hits": 208,
+          "one_word_total": 288,
+          "one_word_exact_pct": 72.22,
+          "wer_pct": 19.46,
+          "cer_pct": 6.69,
+          "per_category": {
+            "elemen": {
+              "hits": 117,
+              "total": 152,
+              "exact_pct": 76.97
+            },
+            "pertahanan": {
+              "hits": 104,
+              "total": 130,
+              "exact_pct": 80.0
+            },
+            "kombo": {
+              "hits": 61,
+              "total": 85,
+              "exact_pct": 71.76
+            },
+            "counter_boss": {
+              "hits": 45,
+              "total": 68,
+              "exact_pct": 66.18
+            },
+            "ultimate": {
+              "hits": 33,
+              "total": 46,
+              "exact_pct": 71.74
+            },
+            "reaksi": {
+              "hits": 116,
+              "total": 157,
+              "exact_pct": 73.89
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "k kristal es",
+              "raw_hyp": "K kristal es"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tiup",
+              "hyp": "t tiup",
+              "raw_hyp": "T tiup"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "sinal",
+              "raw_hyp": "sinal"
+            },
+            {
+              "category": "elemen",
+              "ref": "silau",
+              "hyp": "filu",
+              "raw_hyp": "filu"
+            },
+            {
+              "category": "elemen",
+              "ref": "pelet",
+              "hyp": "polit",
+              "raw_hyp": "Polit"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut",
+              "hyp": "kabur",
+              "raw_hyp": "kabur"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut beracun",
+              "hyp": "kabut beracju",
+              "raw_hyp": "kabut beracju"
+            },
+            {
+              "category": "elemen",
+              "ref": "ledak",
+              "hyp": "lendak",
+              "raw_hyp": "lendak"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "hindar",
+              "hyp": "hindang",
+              "raw_hyp": "hindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "charge",
+              "hyp": "harg",
+              "raw_hyp": "harg"
+            },
+            {
+              "category": "kombo",
+              "ref": "api melingkar",
+              "hyp": "api melingkang",
+              "raw_hyp": "api melingkang"
+            },
+            {
+              "category": "kombo",
+              "ref": "petir renteng",
+              "hyp": "petir rentang",
+              "raw_hyp": "petir rentang"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 583.6,
+            "compute_sec": 2.117,
+            "rtf": 0.00363,
+            "realtime_x": 275.7,
+            "avg_ms_per_clip": 3.32
+          }
+        },
+        "noisy": {
+          "clips": 638,
+          "exact_hits": 395,
+          "exact_pct": 61.91,
+          "fuzzy1_hits": 451,
+          "fuzzy1_pct": 70.69,
+          "one_word_hits": 180,
+          "one_word_total": 288,
+          "one_word_exact_pct": 62.5,
+          "wer_pct": 29.14,
+          "cer_pct": 10.77,
+          "per_category": {
+            "elemen": {
+              "hits": 91,
+              "total": 152,
+              "exact_pct": 59.87
+            },
+            "pertahanan": {
+              "hits": 95,
+              "total": 130,
+              "exact_pct": 73.08
+            },
+            "kombo": {
+              "hits": 50,
+              "total": 85,
+              "exact_pct": 58.82
+            },
+            "counter_boss": {
+              "hits": 36,
+              "total": 68,
+              "exact_pct": 52.94
+            },
+            "ultimate": {
+              "hits": 25,
+              "total": 46,
+              "exact_pct": 54.35
+            },
+            "reaksi": {
+              "hits": 98,
+              "total": 157,
+              "exact_pct": 62.42
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "semburan api",
+              "hyp": "temburan api",
+              "raw_hyp": "temburan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "bakar habis",
+              "hyp": "bakar habib",
+              "raw_hyp": "bakar habib"
+            },
+            {
+              "category": "elemen",
+              "ref": "gosong",
+              "hyp": "kosong",
+              "raw_hyp": "kosong"
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "nerakat",
+              "raw_hyp": "nerakat"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metl",
+              "raw_hyp": "metl"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "onak",
+              "raw_hyp": "onak"
+            },
+            {
+              "category": "elemen",
+              "ref": "kobaran api",
+              "hyp": "hobaran api",
+              "raw_hyp": "hobaran api"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halilintang",
+              "raw_hyp": "halilintang"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "terterun",
+              "raw_hyp": "terterun"
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "geladat",
+              "raw_hyp": "geladat"
+            },
+            {
+              "category": "elemen",
+              "ref": "es",
+              "hyp": "tes",
+              "raw_hyp": "tes"
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal ev",
+              "raw_hyp": "kristal ev"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan ev",
+              "raw_hyp": "hujan ev"
+            },
+            {
+              "category": "elemen",
+              "ref": "tombak es",
+              "hyp": "tombak ev",
+              "raw_hyp": "tombak ev"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin",
+              "hyp": "kangi",
+              "raw_hyp": "kangi"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 776.82,
+            "compute_sec": 2.543,
+            "rtf": 0.00327,
+            "realtime_x": 305.5,
+            "avg_ms_per_clip": 3.99
+          }
+        },
+        "phonetic": {
+          "clips": 638,
+          "exact_hits": 452,
+          "exact_pct": 70.85,
+          "fuzzy1_hits": 479,
+          "fuzzy1_pct": 75.08,
+          "one_word_hits": 196,
+          "one_word_total": 288,
+          "one_word_exact_pct": 68.06,
+          "wer_pct": 22.72,
+          "cer_pct": 8.92,
+          "per_category": {
+            "elemen": {
+              "hits": 117,
+              "total": 152,
+              "exact_pct": 76.97
+            },
+            "pertahanan": {
+              "hits": 100,
+              "total": 130,
+              "exact_pct": 76.92
+            },
+            "kombo": {
+              "hits": 59,
+              "total": 85,
+              "exact_pct": 69.41
+            },
+            "counter_boss": {
+              "hits": 38,
+              "total": 68,
+              "exact_pct": 55.88
+            },
+            "ultimate": {
+              "hits": 26,
+              "total": 46,
+              "exact_pct": 56.52
+            },
+            "reaksi": {
+              "hits": 112,
+              "total": 157,
+              "exact_pct": 71.34
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halil linta",
+              "raw_hyp": "halil linta"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "set terung",
+              "raw_hyp": "set terung"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "finang",
+              "raw_hyp": "finang"
+            },
+            {
+              "category": "elemen",
+              "ref": "silau",
+              "hyp": "vilu",
+              "raw_hyp": "vilu"
+            },
+            {
+              "category": "elemen",
+              "ref": "pelet",
+              "hyp": "polit",
+              "raw_hyp": "polit"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut",
+              "hyp": "kabur",
+              "raw_hyp": "kabur"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut beracun",
+              "hyp": "kabut beracju",
+              "raw_hyp": "kabut beracju"
+            },
+            {
+              "category": "elemen",
+              "ref": "keris terbang",
+              "hyp": "kerf terbang",
+              "raw_hyp": "kerf terbang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "hindar",
+              "hyp": "hindang",
+              "raw_hyp": "hindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "nunduk",
+              "hyp": "dunduk",
+              "raw_hyp": "dunduk"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "sembuhkan",
+              "hyp": "sembuh",
+              "raw_hyp": "sembuh"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "charge",
+              "hyp": "cajik",
+              "raw_hyp": "cajik"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 900.1,
+            "compute_sec": 3.177,
+            "rtf": 0.00353,
+            "realtime_x": 283.3,
+            "avg_ms_per_clip": 4.98
+          }
+        },
+        "neg": {
+          "clips": 274,
+          "exact_fp": 14,
+          "exact_fp_pct": 5.11,
+          "word_fp": 36,
+          "word_fp_pct": 13.14,
+          "fuzzy1_fp": 35,
+          "fuzzy1_fp_pct": 12.77,
+          "sample_exact_fps": [
+            {
+              "ref": "rapi",
+              "hyp": "api"
+            },
+            {
+              "ref": "papi",
+              "hyp": "api"
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes"
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes"
+            },
+            {
+              "ref": "garis",
+              "hyp": "keris"
+            },
+            {
+              "ref": "enak",
+              "hyp": "tenang"
+            },
+            {
+              "ref": "seram",
+              "hyp": "serang"
+            },
+            {
+              "ref": "jedak",
+              "hyp": "jeda"
+            },
+            {
+              "ref": "ulik",
+              "hyp": "pulih"
+            },
+            {
+              "ref": "distrik",
+              "hyp": "listrik"
+            },
+            {
+              "ref": "petia",
+              "hyp": "petir"
+            },
+            {
+              "ref": "loncap",
+              "hyp": "loncat"
+            },
+            {
+              "ref": "tenda",
+              "hyp": "tembak"
+            },
+            {
+              "ref": "saran",
+              "hyp": "serang"
+            }
+          ],
+          "sample_word_fps": [
+            {
+              "ref": "rapi",
+              "hyp": "api",
+              "matched": [
+                "api"
+              ]
+            },
+            {
+              "ref": "papi",
+              "hyp": "api",
+              "matched": [
+                "api"
+              ]
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes",
+              "matched": [
+                "tes"
+              ]
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": [
+                "tes"
+              ]
+            },
+            {
+              "ref": "maju jalan",
+              "hyp": "maju jalan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "maju pelan",
+              "hyp": "maju pelan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "garis",
+              "hyp": "keris",
+              "matched": [
+                "keris"
+              ]
+            },
+            {
+              "ref": "enak",
+              "hyp": "tenang",
+              "matched": [
+                "tenang"
+              ]
+            },
+            {
+              "ref": "ya ampun",
+              "hyp": "ya ampun",
+              "matched": [
+                "ampun"
+              ]
+            },
+            {
+              "ref": "jangan di situ",
+              "hyp": "jangan di situ",
+              "matched": [
+                "jangan"
+              ]
+            },
+            {
+              "ref": "belum siap",
+              "hyp": "belum siap",
+              "matched": [
+                "siap"
+              ]
+            },
+            {
+              "ref": "dapur bersih",
+              "hyp": "dapur bersih",
+              "matched": [
+                "bersih"
+              ]
+            },
+            {
+              "ref": "roti bakar",
+              "hyp": "roti bakar",
+              "matched": [
+                "bakar"
+              ]
+            },
+            {
+              "ref": "air minum",
+              "hyp": "air minum",
+              "matched": [
+                "air"
+              ]
+            },
+            {
+              "ref": "beli kopi",
+              "hyp": "balik kopi",
+              "matched": [
+                "balik"
+              ]
+            }
+          ],
+          "sample_fuzzy1_fps": [
+            {
+              "ref": "rapi",
+              "hyp": "api",
+              "matched": "api"
+            },
+            {
+              "ref": "papi",
+              "hyp": "api",
+              "matched": "api"
+            },
+            {
+              "ref": "ajar",
+              "hyp": "ajar",
+              "matched": "hajar"
+            },
+            {
+              "ref": "nanas",
+              "hyp": "nanas",
+              "matched": "panas"
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes",
+              "matched": "tes"
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": "tes"
+            },
+            {
+              "ref": "buku",
+              "hyp": "buku",
+              "matched": "beku"
+            },
+            {
+              "ref": "teku",
+              "hyp": "teku",
+              "matched": "beku"
+            },
+            {
+              "ref": "peti",
+              "hyp": "peti",
+              "matched": "petir"
+            },
+            {
+              "ref": "setir",
+              "hyp": "setir",
+              "matched": "petir"
+            },
+            {
+              "ref": "petis",
+              "hyp": "petis",
+              "matched": "petir"
+            },
+            {
+              "ref": "ikat",
+              "hyp": "ikat",
+              "matched": "sikat"
+            },
+            {
+              "ref": "gambar",
+              "hyp": "kambar",
+              "matched": "sambar"
+            },
+            {
+              "ref": "pantai",
+              "hyp": "pantai",
+              "matched": "bantai"
+            },
+            {
+              "ref": "genteng",
+              "hyp": "genteng",
+              "matched": "benteng"
+            }
+          ],
+          "timing": {
+            "clips": 274,
+            "audio_sec": 362.14,
+            "compute_sec": 1.257,
+            "rtf": 0.00347,
+            "realtime_x": 288.1,
+            "avg_ms_per_clip": 4.59
+          }
+        }
+      }
+    },
+    {
+      "model": "v01_s100_q8rs",
+      "model_path": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_100.q8rs.tstt",
+      "config": "greedy",
+      "beam": 1,
+      "hotword_bonus": 0.0,
+      "sets": {
+        "clean": {
+          "clips": 638,
+          "exact_hits": 420,
+          "exact_pct": 65.83,
+          "fuzzy1_hits": 481,
+          "fuzzy1_pct": 75.39,
+          "one_word_hits": 173,
+          "one_word_total": 288,
+          "one_word_exact_pct": 60.07,
+          "wer_pct": 24.49,
+          "cer_pct": 7.81,
+          "per_category": {
+            "elemen": {
+              "hits": 100,
+              "total": 152,
+              "exact_pct": 65.79
+            },
+            "pertahanan": {
+              "hits": 92,
+              "total": 130,
+              "exact_pct": 70.77
+            },
+            "kombo": {
+              "hits": 57,
+              "total": 85,
+              "exact_pct": 67.06
+            },
+            "counter_boss": {
+              "hits": 37,
+              "total": 68,
+              "exact_pct": 54.41
+            },
+            "ultimate": {
+              "hits": 34,
+              "total": 46,
+              "exact_pct": 73.91
+            },
+            "reaksi": {
+              "hits": 100,
+              "total": 157,
+              "exact_pct": 63.69
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "lavel",
+              "raw_hyp": "lavel"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "met",
+              "raw_hyp": "met"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "pan",
+              "raw_hyp": "pan"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "set terum",
+              "raw_hyp": "set terum"
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "eku",
+              "raw_hyp": "eku"
+            },
+            {
+              "category": "elemen",
+              "ref": "bekukan",
+              "hyp": "ekukan",
+              "raw_hyp": "ekukan"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "hujan e"
+            },
+            {
+              "category": "elemen",
+              "ref": "dinding es",
+              "hyp": "dinding e",
+              "raw_hyp": "dinding e"
+            },
+            {
+              "category": "elemen",
+              "ref": "hempas",
+              "hyp": "has",
+              "raw_hyp": "has"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gemang",
+              "raw_hyp": "gemang"
+            },
+            {
+              "category": "elemen",
+              "ref": "longsor",
+              "hyp": "lossor",
+              "raw_hyp": "lossor"
+            },
+            {
+              "category": "elemen",
+              "ref": "air",
+              "hyp": "i",
+              "raw_hyp": "i"
+            },
+            {
+              "category": "elemen",
+              "ref": "ombak",
+              "hyp": "ombat",
+              "raw_hyp": "ombat"
+            },
+            {
+              "category": "elemen",
+              "ref": "semburan air",
+              "hyp": "semburani",
+              "raw_hyp": "semburani"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 902.6,
+            "compute_sec": 2.623,
+            "rtf": 0.00291,
+            "realtime_x": 344.1,
+            "avg_ms_per_clip": 4.11
+          }
+        },
+        "raw": {
+          "clips": 638,
+          "exact_hits": 422,
+          "exact_pct": 66.14,
+          "fuzzy1_hits": 473,
+          "fuzzy1_pct": 74.14,
+          "one_word_hits": 175,
+          "one_word_total": 288,
+          "one_word_exact_pct": 60.76,
+          "wer_pct": 25.14,
+          "cer_pct": 8.13,
+          "per_category": {
+            "elemen": {
+              "hits": 100,
+              "total": 152,
+              "exact_pct": 65.79
+            },
+            "pertahanan": {
+              "hits": 99,
+              "total": 130,
+              "exact_pct": 76.15
+            },
+            "kombo": {
+              "hits": 56,
+              "total": 85,
+              "exact_pct": 65.88
+            },
+            "counter_boss": {
+              "hits": 36,
+              "total": 68,
+              "exact_pct": 52.94
+            },
+            "ultimate": {
+              "hits": 34,
+              "total": 46,
+              "exact_pct": 73.91
+            },
+            "reaksi": {
+              "hits": 97,
+              "total": 157,
+              "exact_pct": 61.78
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metong",
+              "raw_hyp": "metong"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halilinta",
+              "raw_hyp": "halilinta"
+            },
+            {
+              "category": "elemen",
+              "ref": "bekukan",
+              "hyp": "ekukan",
+              "raw_hyp": "ekukan"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "hujan e"
+            },
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "longsor",
+              "hyp": "lossor",
+              "raw_hyp": "lossor"
+            },
+            {
+              "category": "elemen",
+              "ref": "air",
+              "hyp": "i",
+              "raw_hyp": "i"
+            },
+            {
+              "category": "elemen",
+              "ref": "ombak",
+              "hyp": "ombat",
+              "raw_hyp": "ombat"
+            },
+            {
+              "category": "elemen",
+              "ref": "semburan air",
+              "hyp": "semburani",
+              "raw_hyp": "semburani"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "sinal",
+              "raw_hyp": "sinal"
+            },
+            {
+              "category": "elemen",
+              "ref": "silau",
+              "hyp": "filu",
+              "raw_hyp": "filu"
+            },
+            {
+              "category": "elemen",
+              "ref": "pelet",
+              "hyp": "polit",
+              "raw_hyp": "polit"
+            },
+            {
+              "category": "elemen",
+              "ref": "teluh",
+              "hyp": "telu",
+              "raw_hyp": "telu"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 583.6,
+            "compute_sec": 1.427,
+            "rtf": 0.00245,
+            "realtime_x": 409.0,
+            "avg_ms_per_clip": 2.24
+          }
+        },
+        "noisy": {
+          "clips": 638,
+          "exact_hits": 296,
+          "exact_pct": 46.39,
+          "fuzzy1_hits": 391,
+          "fuzzy1_pct": 61.29,
+          "one_word_hits": 130,
+          "one_word_total": 288,
+          "one_word_exact_pct": 45.14,
+          "wer_pct": 39.85,
+          "cer_pct": 13.67,
+          "per_category": {
+            "elemen": {
+              "hits": 71,
+              "total": 152,
+              "exact_pct": 46.71
+            },
+            "pertahanan": {
+              "hits": 77,
+              "total": 130,
+              "exact_pct": 59.23
+            },
+            "kombo": {
+              "hits": 39,
+              "total": 85,
+              "exact_pct": 45.88
+            },
+            "counter_boss": {
+              "hits": 28,
+              "total": 68,
+              "exact_pct": 41.18
+            },
+            "ultimate": {
+              "hits": 19,
+              "total": 46,
+              "exact_pct": 41.3
+            },
+            "reaksi": {
+              "hits": 62,
+              "total": 157,
+              "exact_pct": 39.49
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "semburan api",
+              "hyp": "temburan api",
+              "raw_hyp": "temburan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "bakar habis",
+              "hyp": "bakar habib",
+              "raw_hyp": "bakar habib"
+            },
+            {
+              "category": "elemen",
+              "ref": "gosong",
+              "hyp": "usung",
+              "raw_hyp": "usung"
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "nerakat",
+              "raw_hyp": "nerakat"
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "lapor",
+              "raw_hyp": "lapor"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metl",
+              "raw_hyp": "metl"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "onat",
+              "raw_hyp": "onat"
+            },
+            {
+              "category": "elemen",
+              "ref": "kobaran api",
+              "hyp": "hobaran api",
+              "raw_hyp": "hobaran api"
+            },
+            {
+              "category": "elemen",
+              "ref": "kilat",
+              "hyp": "hilat",
+              "raw_hyp": "hilat"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halilintang",
+              "raw_hyp": "halilintang"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "terterun",
+              "raw_hyp": "terterun"
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "geladat",
+              "raw_hyp": "geladat"
+            },
+            {
+              "category": "elemen",
+              "ref": "es",
+              "hyp": "tes",
+              "raw_hyp": "tes"
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "bek",
+              "raw_hyp": "bek"
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal ev",
+              "raw_hyp": "kristal ev"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 776.82,
+            "compute_sec": 2.515,
+            "rtf": 0.00324,
+            "realtime_x": 308.9,
+            "avg_ms_per_clip": 3.94
+          }
+        },
+        "phonetic": {
+          "clips": 638,
+          "exact_hits": 404,
+          "exact_pct": 63.32,
+          "fuzzy1_hits": 453,
+          "fuzzy1_pct": 71.0,
+          "one_word_hits": 162,
+          "one_word_total": 288,
+          "one_word_exact_pct": 56.25,
+          "wer_pct": 27.93,
+          "cer_pct": 10.29,
+          "per_category": {
+            "elemen": {
+              "hits": 98,
+              "total": 152,
+              "exact_pct": 64.47
+            },
+            "pertahanan": {
+              "hits": 89,
+              "total": 130,
+              "exact_pct": 68.46
+            },
+            "kombo": {
+              "hits": 55,
+              "total": 85,
+              "exact_pct": 64.71
+            },
+            "counter_boss": {
+              "hits": 29,
+              "total": 68,
+              "exact_pct": 42.65
+            },
+            "ultimate": {
+              "hits": 34,
+              "total": 46,
+              "exact_pct": 73.91
+            },
+            "reaksi": {
+              "hits": 99,
+              "total": 157,
+              "exact_pct": 63.06
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "lavel",
+              "raw_hyp": "lavel"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "met",
+              "raw_hyp": "met"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "pan",
+              "raw_hyp": "pan"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "set terum",
+              "raw_hyp": "set terum"
+            },
+            {
+              "category": "elemen",
+              "ref": "beku",
+              "hyp": "eku",
+              "raw_hyp": "eku"
+            },
+            {
+              "category": "elemen",
+              "ref": "bekukan",
+              "hyp": "ekukan",
+              "raw_hyp": "ekukan"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan e",
+              "raw_hyp": "hujan e"
+            },
+            {
+              "category": "elemen",
+              "ref": "dinding es",
+              "hyp": "dinding e",
+              "raw_hyp": "dinding e"
+            },
+            {
+              "category": "elemen",
+              "ref": "hempas",
+              "hyp": "has",
+              "raw_hyp": "has"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gemang",
+              "raw_hyp": "gemang"
+            },
+            {
+              "category": "elemen",
+              "ref": "longsor",
+              "hyp": "lossor",
+              "raw_hyp": "lossor"
+            },
+            {
+              "category": "elemen",
+              "ref": "air",
+              "hyp": "i",
+              "raw_hyp": "i"
+            },
+            {
+              "category": "elemen",
+              "ref": "ombak",
+              "hyp": "ombat",
+              "raw_hyp": "ombat"
+            },
+            {
+              "category": "elemen",
+              "ref": "semburan air",
+              "hyp": "semburani",
+              "raw_hyp": "semburani"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 900.1,
+            "compute_sec": 2.812,
+            "rtf": 0.00312,
+            "realtime_x": 320.1,
+            "avg_ms_per_clip": 4.41
+          }
+        },
+        "neg": {
+          "clips": 274,
+          "exact_fp": 5,
+          "exact_fp_pct": 1.82,
+          "word_fp": 24,
+          "word_fp_pct": 8.76,
+          "fuzzy1_fp": 32,
+          "fuzzy1_fp_pct": 11.68,
+          "sample_exact_fps": [
+            {
+              "ref": "tas",
+              "hyp": "tes"
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes"
+            },
+            {
+              "ref": "garis",
+              "hyp": "keris"
+            },
+            {
+              "ref": "seram",
+              "hyp": "serang"
+            },
+            {
+              "ref": "saran",
+              "hyp": "serang"
+            }
+          ],
+          "sample_word_fps": [
+            {
+              "ref": "rapi",
+              "hyp": "r api",
+              "matched": [
+                "api"
+              ]
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes",
+              "matched": [
+                "tes"
+              ]
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": [
+                "tes"
+              ]
+            },
+            {
+              "ref": "maju jalan",
+              "hyp": "maju jalan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "maju pelan",
+              "hyp": "maju pelan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "garis",
+              "hyp": "keris",
+              "matched": [
+                "keris"
+              ]
+            },
+            {
+              "ref": "ya ampun",
+              "hyp": "ya ampun",
+              "matched": [
+                "ampun"
+              ]
+            },
+            {
+              "ref": "jangan di situ",
+              "hyp": "jangan di situ",
+              "matched": [
+                "jangan"
+              ]
+            },
+            {
+              "ref": "belum siap",
+              "hyp": "belum siap",
+              "matched": [
+                "siap"
+              ]
+            },
+            {
+              "ref": "dapur bersih",
+              "hyp": "dapur bersih",
+              "matched": [
+                "bersih"
+              ]
+            },
+            {
+              "ref": "roti bakar",
+              "hyp": "roti bakar",
+              "matched": [
+                "bakar"
+              ]
+            },
+            {
+              "ref": "air minum",
+              "hyp": "air minum",
+              "matched": [
+                "air"
+              ]
+            },
+            {
+              "ref": "beli kopi",
+              "hyp": "balik kopi",
+              "matched": [
+                "balik"
+              ]
+            },
+            {
+              "ref": "rumah sakit",
+              "hyp": "rumah sakit",
+              "matched": [
+                "sakit"
+              ]
+            },
+            {
+              "ref": "sikat gigi",
+              "hyp": "sikat gigi",
+              "matched": [
+                "sikat"
+              ]
+            }
+          ],
+          "sample_fuzzy1_fps": [
+            {
+              "ref": "kasar",
+              "hyp": "kasap",
+              "matched": "asap"
+            },
+            {
+              "ref": "ajar",
+              "hyp": "ajar",
+              "matched": "hajar"
+            },
+            {
+              "ref": "nanas",
+              "hyp": "nanas",
+              "matched": "panas"
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes",
+              "matched": "tes"
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": "tes"
+            },
+            {
+              "ref": "buku",
+              "hyp": "buku",
+              "matched": "beku"
+            },
+            {
+              "ref": "teku",
+              "hyp": "teku",
+              "matched": "beku"
+            },
+            {
+              "ref": "peti",
+              "hyp": "peti",
+              "matched": "petir"
+            },
+            {
+              "ref": "ketir",
+              "hyp": "ketir",
+              "matched": "petir"
+            },
+            {
+              "ref": "setir",
+              "hyp": "setir",
+              "matched": "petir"
+            },
+            {
+              "ref": "petis",
+              "hyp": "petis",
+              "matched": "petir"
+            },
+            {
+              "ref": "ikat",
+              "hyp": "ikat",
+              "matched": "sikat"
+            },
+            {
+              "ref": "gambar",
+              "hyp": "kambar",
+              "matched": "sambar"
+            },
+            {
+              "ref": "pantai",
+              "hyp": "pantai",
+              "matched": "bantai"
+            },
+            {
+              "ref": "genteng",
+              "hyp": "genteng",
+              "matched": "benteng"
+            }
+          ],
+          "timing": {
+            "clips": 274,
+            "audio_sec": 362.14,
+            "compute_sec": 0.94,
+            "rtf": 0.0026,
+            "realtime_x": 385.3,
+            "avg_ms_per_clip": 3.43
+          }
+        }
+      }
+    },
+    {
+      "model": "v01_s100_q8rs",
+      "model_path": "/root/arbo-tiny-game-work/ft_run/tstt_out/arbo-tstt-id-tiny-game-v0.1_soup_100.q8rs.tstt",
+      "config": "b8:2.5",
+      "beam": 8,
+      "hotword_bonus": 2.5,
+      "sets": {
+        "clean": {
+          "clips": 638,
+          "exact_hits": 497,
+          "exact_pct": 77.9,
+          "fuzzy1_hits": 525,
+          "fuzzy1_pct": 82.29,
+          "one_word_hits": 215,
+          "one_word_total": 288,
+          "one_word_exact_pct": 74.65,
+          "wer_pct": 16.29,
+          "cer_pct": 5.74,
+          "per_category": {
+            "elemen": {
+              "hits": 122,
+              "total": 152,
+              "exact_pct": 80.26
+            },
+            "pertahanan": {
+              "hits": 104,
+              "total": 130,
+              "exact_pct": 80.0
+            },
+            "kombo": {
+              "hits": 65,
+              "total": 85,
+              "exact_pct": 76.47
+            },
+            "counter_boss": {
+              "hits": 52,
+              "total": 68,
+              "exact_pct": 76.47
+            },
+            "ultimate": {
+              "hits": 37,
+              "total": 46,
+              "exact_pct": 80.43
+            },
+            "reaksi": {
+              "hits": 117,
+              "total": 157,
+              "exact_pct": 74.52
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "lavel",
+              "raw_hyp": "lavel"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metl",
+              "raw_hyp": "metl"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "finang",
+              "raw_hyp": "finang"
+            },
+            {
+              "category": "elemen",
+              "ref": "silau",
+              "hyp": "filu",
+              "raw_hyp": "filu"
+            },
+            {
+              "category": "elemen",
+              "ref": "laser",
+              "hyp": "laver",
+              "raw_hyp": "laver"
+            },
+            {
+              "category": "elemen",
+              "ref": "pelet",
+              "hyp": "polit",
+              "raw_hyp": "polit"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut",
+              "hyp": "kabur",
+              "raw_hyp": "kabur"
+            },
+            {
+              "category": "elemen",
+              "ref": "keris terbang",
+              "hyp": "kerf terbang",
+              "raw_hyp": "kerf terbang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "hindar",
+              "hyp": "hindang",
+              "raw_hyp": "hindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "menghindar",
+              "hyp": "menghindang",
+              "raw_hyp": "menghindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "nunduk",
+              "hyp": "dunduk",
+              "raw_hyp": "dunduk"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "kanan",
+              "hyp": "renang",
+              "raw_hyp": "renang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "sembuhkan",
+              "hyp": "sembuh",
+              "raw_hyp": "sembuh"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 902.6,
+            "compute_sec": 2.93,
+            "rtf": 0.00325,
+            "realtime_x": 308.1,
+            "avg_ms_per_clip": 4.59
+          }
+        },
+        "raw": {
+          "clips": 638,
+          "exact_hits": 484,
+          "exact_pct": 75.86,
+          "fuzzy1_hits": 511,
+          "fuzzy1_pct": 80.09,
+          "one_word_hits": 210,
+          "one_word_total": 288,
+          "one_word_exact_pct": 72.92,
+          "wer_pct": 18.44,
+          "cer_pct": 6.46,
+          "per_category": {
+            "elemen": {
+              "hits": 119,
+              "total": 152,
+              "exact_pct": 78.29
+            },
+            "pertahanan": {
+              "hits": 105,
+              "total": 130,
+              "exact_pct": 80.77
+            },
+            "kombo": {
+              "hits": 63,
+              "total": 85,
+              "exact_pct": 74.12
+            },
+            "counter_boss": {
+              "hits": 49,
+              "total": 68,
+              "exact_pct": 72.06
+            },
+            "ultimate": {
+              "hits": 35,
+              "total": 46,
+              "exact_pct": 76.09
+            },
+            "reaksi": {
+              "hits": 113,
+              "total": 157,
+              "exact_pct": 71.97
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "angin ribut",
+              "hyp": "angin libut",
+              "raw_hyp": "angin libut"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "sinal",
+              "raw_hyp": "sinal"
+            },
+            {
+              "category": "elemen",
+              "ref": "silau",
+              "hyp": "filu",
+              "raw_hyp": "filu"
+            },
+            {
+              "category": "elemen",
+              "ref": "pelet",
+              "hyp": "polit",
+              "raw_hyp": "polit"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut",
+              "hyp": "kabur",
+              "raw_hyp": "kabur"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut beracun",
+              "hyp": "kabut beracju",
+              "raw_hyp": "kabut beracju"
+            },
+            {
+              "category": "elemen",
+              "ref": "ledak",
+              "hyp": "leendak",
+              "raw_hyp": "leendak"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "hindar",
+              "hyp": "hindang",
+              "raw_hyp": "hindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "sembuhkan",
+              "hyp": "sembuh",
+              "raw_hyp": "sembuh"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "charge",
+              "hyp": "harg",
+              "raw_hyp": "harg"
+            },
+            {
+              "category": "kombo",
+              "ref": "api melingkar",
+              "hyp": "api melingkang",
+              "raw_hyp": "api melingkang"
+            },
+            {
+              "category": "kombo",
+              "ref": "petir renteng",
+              "hyp": "petir rentang",
+              "raw_hyp": "petir rentang"
+            },
+            {
+              "category": "kombo",
+              "ref": "perisai es",
+              "hyp": "perisai is",
+              "raw_hyp": "perisai is"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 583.6,
+            "compute_sec": 2.442,
+            "rtf": 0.00418,
+            "realtime_x": 239.0,
+            "avg_ms_per_clip": 3.83
+          }
+        },
+        "noisy": {
+          "clips": 638,
+          "exact_hits": 384,
+          "exact_pct": 60.19,
+          "fuzzy1_hits": 443,
+          "fuzzy1_pct": 69.44,
+          "one_word_hits": 175,
+          "one_word_total": 288,
+          "one_word_exact_pct": 60.76,
+          "wer_pct": 29.7,
+          "cer_pct": 11.37,
+          "per_category": {
+            "elemen": {
+              "hits": 90,
+              "total": 152,
+              "exact_pct": 59.21
+            },
+            "pertahanan": {
+              "hits": 90,
+              "total": 130,
+              "exact_pct": 69.23
+            },
+            "kombo": {
+              "hits": 49,
+              "total": 85,
+              "exact_pct": 57.65
+            },
+            "counter_boss": {
+              "hits": 39,
+              "total": 68,
+              "exact_pct": 57.35
+            },
+            "ultimate": {
+              "hits": 25,
+              "total": 46,
+              "exact_pct": 54.35
+            },
+            "reaksi": {
+              "hits": 91,
+              "total": 157,
+              "exact_pct": 57.96
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "semburan api",
+              "hyp": "temburan api",
+              "raw_hyp": "temburan api"
+            },
+            {
+              "category": "elemen",
+              "ref": "bakar habis",
+              "hyp": "bakar habib",
+              "raw_hyp": "bakar habib"
+            },
+            {
+              "category": "elemen",
+              "ref": "gosong",
+              "hyp": "kosong",
+              "raw_hyp": "kosong"
+            },
+            {
+              "category": "elemen",
+              "ref": "neraka",
+              "hyp": "nerakat",
+              "raw_hyp": "nerakat"
+            },
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "lapor",
+              "raw_hyp": "lapor"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metl",
+              "raw_hyp": "metl"
+            },
+            {
+              "category": "elemen",
+              "ref": "panas",
+              "hyp": "onat",
+              "raw_hyp": "onat"
+            },
+            {
+              "category": "elemen",
+              "ref": "kobaran api",
+              "hyp": "hobaran api",
+              "raw_hyp": "hobaran api"
+            },
+            {
+              "category": "elemen",
+              "ref": "halilintar",
+              "hyp": "halilintang",
+              "raw_hyp": "halilintang"
+            },
+            {
+              "category": "elemen",
+              "ref": "setrum",
+              "hyp": "terterun",
+              "raw_hyp": "terterun"
+            },
+            {
+              "category": "elemen",
+              "ref": "geledek",
+              "hyp": "geladat",
+              "raw_hyp": "geladat"
+            },
+            {
+              "category": "elemen",
+              "ref": "es",
+              "hyp": "tes",
+              "raw_hyp": "tes"
+            },
+            {
+              "category": "elemen",
+              "ref": "kristal es",
+              "hyp": "kristal ev",
+              "raw_hyp": "kristal ev"
+            },
+            {
+              "category": "elemen",
+              "ref": "hujan es",
+              "hyp": "hujan ev",
+              "raw_hyp": "hujan ev"
+            },
+            {
+              "category": "elemen",
+              "ref": "tombak es",
+              "hyp": "tombak ev",
+              "raw_hyp": "tombak ev"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 776.82,
+            "compute_sec": 2.373,
+            "rtf": 0.00305,
+            "realtime_x": 327.4,
+            "avg_ms_per_clip": 3.72
+          }
+        },
+        "phonetic": {
+          "clips": 638,
+          "exact_hits": 462,
+          "exact_pct": 72.41,
+          "fuzzy1_hits": 489,
+          "fuzzy1_pct": 76.65,
+          "one_word_hits": 195,
+          "one_word_total": 288,
+          "one_word_exact_pct": 67.71,
+          "wer_pct": 21.32,
+          "cer_pct": 8.52,
+          "per_category": {
+            "elemen": {
+              "hits": 119,
+              "total": 152,
+              "exact_pct": 78.29
+            },
+            "pertahanan": {
+              "hits": 95,
+              "total": 130,
+              "exact_pct": 73.08
+            },
+            "kombo": {
+              "hits": 61,
+              "total": 85,
+              "exact_pct": 71.76
+            },
+            "counter_boss": {
+              "hits": 38,
+              "total": 68,
+              "exact_pct": 55.88
+            },
+            "ultimate": {
+              "hits": 36,
+              "total": 46,
+              "exact_pct": 78.26
+            },
+            "reaksi": {
+              "hits": 113,
+              "total": 157,
+              "exact_pct": 71.97
+            }
+          },
+          "failures": [
+            {
+              "category": "elemen",
+              "ref": "lava",
+              "hyp": "lavel",
+              "raw_hyp": "lavel"
+            },
+            {
+              "category": "elemen",
+              "ref": "meteor",
+              "hyp": "metl",
+              "raw_hyp": "metl"
+            },
+            {
+              "category": "elemen",
+              "ref": "tanah",
+              "hyp": "panah",
+              "raw_hyp": "panah"
+            },
+            {
+              "category": "elemen",
+              "ref": "gempa",
+              "hyp": "gampang",
+              "raw_hyp": "gampang"
+            },
+            {
+              "category": "elemen",
+              "ref": "sinar",
+              "hyp": "finang",
+              "raw_hyp": "finang"
+            },
+            {
+              "category": "elemen",
+              "ref": "silau",
+              "hyp": "filu",
+              "raw_hyp": "filu"
+            },
+            {
+              "category": "elemen",
+              "ref": "laser",
+              "hyp": "laver",
+              "raw_hyp": "laver"
+            },
+            {
+              "category": "elemen",
+              "ref": "pelet",
+              "hyp": "polit",
+              "raw_hyp": "polit"
+            },
+            {
+              "category": "elemen",
+              "ref": "kabut",
+              "hyp": "kabur",
+              "raw_hyp": "kabur"
+            },
+            {
+              "category": "elemen",
+              "ref": "keris terbang",
+              "hyp": "kerf terbang",
+              "raw_hyp": "kerf terbang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "hindar",
+              "hyp": "hindang",
+              "raw_hyp": "hindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "menghindar",
+              "hyp": "menghindang",
+              "raw_hyp": "menghindang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "nunduk",
+              "hyp": "dunduk",
+              "raw_hyp": "dunduk"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "kanan",
+              "hyp": "renang",
+              "raw_hyp": "renang"
+            },
+            {
+              "category": "pertahanan",
+              "ref": "sembuhkan",
+              "hyp": "sembuh",
+              "raw_hyp": "sembuh"
+            }
+          ],
+          "timing": {
+            "clips": 638,
+            "audio_sec": 900.1,
+            "compute_sec": 2.903,
+            "rtf": 0.00323,
+            "realtime_x": 310.1,
+            "avg_ms_per_clip": 4.55
+          }
+        },
+        "neg": {
+          "clips": 274,
+          "exact_fp": 11,
+          "exact_fp_pct": 4.01,
+          "word_fp": 34,
+          "word_fp_pct": 12.41,
+          "fuzzy1_fp": 35,
+          "fuzzy1_fp_pct": 12.77,
+          "sample_exact_fps": [
+            {
+              "ref": "papi",
+              "hyp": "api"
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes"
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes"
+            },
+            {
+              "ref": "garis",
+              "hyp": "keris"
+            },
+            {
+              "ref": "seram",
+              "hyp": "serang"
+            },
+            {
+              "ref": "ulik",
+              "hyp": "pulih"
+            },
+            {
+              "ref": "distrik",
+              "hyp": "listrik"
+            },
+            {
+              "ref": "petia",
+              "hyp": "petir"
+            },
+            {
+              "ref": "loncap",
+              "hyp": "loncat"
+            },
+            {
+              "ref": "tenda",
+              "hyp": "tembak"
+            },
+            {
+              "ref": "saran",
+              "hyp": "serang"
+            }
+          ],
+          "sample_word_fps": [
+            {
+              "ref": "rapi",
+              "hyp": "r api",
+              "matched": [
+                "api"
+              ]
+            },
+            {
+              "ref": "papi",
+              "hyp": "api",
+              "matched": [
+                "api"
+              ]
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes",
+              "matched": [
+                "tes"
+              ]
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": [
+                "tes"
+              ]
+            },
+            {
+              "ref": "maju jalan",
+              "hyp": "maju jalan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "maju pelan",
+              "hyp": "maju pelan",
+              "matched": [
+                "maju"
+              ]
+            },
+            {
+              "ref": "garis",
+              "hyp": "keris",
+              "matched": [
+                "keris"
+              ]
+            },
+            {
+              "ref": "ya ampun",
+              "hyp": "ya ampun",
+              "matched": [
+                "ampun"
+              ]
+            },
+            {
+              "ref": "jangan di situ",
+              "hyp": "jangan di situ",
+              "matched": [
+                "jangan"
+              ]
+            },
+            {
+              "ref": "belum siap",
+              "hyp": "belum siap",
+              "matched": [
+                "siap"
+              ]
+            },
+            {
+              "ref": "dapur bersih",
+              "hyp": "dapur bersih",
+              "matched": [
+                "bersih"
+              ]
+            },
+            {
+              "ref": "roti bakar",
+              "hyp": "roti bakar",
+              "matched": [
+                "bakar"
+              ]
+            },
+            {
+              "ref": "air minum",
+              "hyp": "air minum",
+              "matched": [
+                "air"
+              ]
+            },
+            {
+              "ref": "beli kopi",
+              "hyp": "balik kopi",
+              "matched": [
+                "balik"
+              ]
+            },
+            {
+              "ref": "rumah sakit",
+              "hyp": "rumah sakit",
+              "matched": [
+                "sakit"
+              ]
+            }
+          ],
+          "sample_fuzzy1_fps": [
+            {
+              "ref": "papi",
+              "hyp": "api",
+              "matched": "api"
+            },
+            {
+              "ref": "kasar",
+              "hyp": "kasap",
+              "matched": "asap"
+            },
+            {
+              "ref": "ajar",
+              "hyp": "ajar",
+              "matched": "hajar"
+            },
+            {
+              "ref": "nanas",
+              "hyp": "nanas",
+              "matched": "panas"
+            },
+            {
+              "ref": "tas",
+              "hyp": "tes",
+              "matched": "tes"
+            },
+            {
+              "ref": "kas",
+              "hyp": "tes",
+              "matched": "tes"
+            },
+            {
+              "ref": "buku",
+              "hyp": "buku",
+              "matched": "beku"
+            },
+            {
+              "ref": "teku",
+              "hyp": "teku",
+              "matched": "beku"
+            },
+            {
+              "ref": "peti",
+              "hyp": "peti",
+              "matched": "petir"
+            },
+            {
+              "ref": "ketir",
+              "hyp": "ketir",
+              "matched": "petir"
+            },
+            {
+              "ref": "setir",
+              "hyp": "setir",
+              "matched": "petir"
+            },
+            {
+              "ref": "petis",
+              "hyp": "petis",
+              "matched": "petir"
+            },
+            {
+              "ref": "ikat",
+              "hyp": "ikat",
+              "matched": "sikat"
+            },
+            {
+              "ref": "gambar",
+              "hyp": "kambar",
+              "matched": "sambar"
+            },
+            {
+              "ref": "pantai",
+              "hyp": "pantai",
+              "matched": "bantai"
+            }
+          ],
+          "timing": {
+            "clips": 274,
+            "audio_sec": 362.14,
+            "compute_sec": 1.208,
+            "rtf": 0.00334,
+            "realtime_x": 299.8,
+            "avg_ms_per_clip": 4.41
+          }
+        }
+      }
+    }
+  ]
+}

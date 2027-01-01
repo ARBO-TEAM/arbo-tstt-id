@@ -1,0 +1,129 @@
+{
+  "model": "arbo-tstt-id-tiny-game-v0.2",
+  "base_model": "arbo-tstt-id-tiny-v0.3.1 (50/50 soup)",
+  "selected_variant": "soup_085 (0.85 * tiny_game_v2_best_ep5 + 0.15 * tiny-v0.3.1)",
+  "status": "experimental_preview (evaluated on unseen synthetic speaker news; real-player recording validation recommended)",
+  "lexicon_files": {
+    "commands": "configs/game_commands_id_v2.txt (638 unique phrases, 288 1-word)",
+    "negatives": "configs/game_negatives_id_v2.txt (274 phrases)",
+    "phonetic_en_id": "configs/game_phonetic_en_id_v2.tsv (121 canonical->phonetic)",
+    "weak_words": "configs/game_weak_words_v2.txt (33 targeted oversampled)"
+  },
+  "files": {
+    "q8rs": "arbo-tstt-id-tiny-game-v0.2.q8rs.tstt",
+    "q4": "arbo-tstt-id-tiny-game-v0.2.q4.tstt"
+  },
+  "v2_suite_638_b8_hw25": {
+    "v02_s085_q8rs": {
+      "clean": 80.56,
+      "fuzzy1": 84.0,
+      "one_word": 77.8,
+      "raw": 80.1,
+      "noisy": 66.3,
+      "phonetic": 78.2,
+      "wer_cer": [
+        15.0,
+        5.1
+      ],
+      "neg_ex_wd_fz": [
+        8,
+        26,
+        33
+      ],
+      "id291_wer_cer": [
+        26.04,
+        7.77
+      ]
+    },
+    "v02_s085_q4": {
+      "clean": 79.94,
+      "fuzzy1": 84.2,
+      "one_word": 76.4,
+      "raw": 75.9,
+      "noisy": 62.85,
+      "phonetic": 76.5,
+      "wer_cer": [
+        15.6,
+        5.1
+      ],
+      "neg_ex_wd_fz": [
+        9,
+        28,
+        36
+      ],
+      "id291_wer_cer": [
+        27.65,
+        8.4
+      ]
+    },
+    "v02_s070_q8rs": {
+      "clean": 78.84,
+      "fuzzy1": 82.3,
+      "one_word": 76.4,
+      "raw": 74.3,
+      "noisy": 64.89,
+      "phonetic": 75.7,
+      "wer_cer": [
+        16.4,
+        5.4
+      ],
+      "neg_ex_wd_fz": [
+        6,
+        24,
+        31
+      ],
+      "id291_wer_cer": [
+        24.72,
+        7.34
+      ],
+      "yod47_brand": "7/28"
+    },
+    "v01_s085_q8rs_ref": {
+      "clean": 76.18,
+      "fuzzy1": 79.8,
+      "one_word": 75.0,
+      "raw": 74.6,
+      "noisy": 61.91,
+      "phonetic": 70.8,
+      "wer_cer": [
+        18.2,
+        6.4
+      ],
+      "neg_ex_wd_fz": [
+        14,
+        36,
+        35
+      ],
+      "id291_wer_cer": [
+        26.69,
+        7.87
+      ]
+    },
+    "base_v031_greedy_ref": {
+      "clean": 36.36,
+      "fuzzy1": 53.1,
+      "one_word": 36.5,
+      "raw": 33.5,
+      "noisy": 19.12,
+      "phonetic": 35.9,
+      "wer_cer": [
+        49.7,
+        15.6
+      ],
+      "neg_ex_wd_fz": [
+        2,
+        16,
+        20
+      ],
+      "id291_wer_cer": [
+        23.87,
+        6.86
+      ]
+    }
+  },
+  "known_collisions_for_v03": [
+    "beku -> baup/backup (collision with newly added English backup pronounced bek ap)",
+    "kanan -> renang/kenang (collision with newly added renang)",
+    "setrum -> set terung (persistent consonant cluster miss)"
+  ]
+}

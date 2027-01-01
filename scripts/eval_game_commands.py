@@ -40,6 +40,12 @@ _SPACE_RE = re.compile(r"\s+")
 _RTF_RE = re.compile(r"audio\s+([0-9.]+)\s+s,\s+compute\s+([0-9.]+)\s+s")
 
 
+GAME_WORD_ALIASES: dict[str, str] = {
+    "ez": "es",
+    "ev": "es",
+}
+
+
 @dataclass(frozen=True)
 class BeamConfig:
     label: str
@@ -53,6 +59,8 @@ class Lexicon:
     phrase_to_cat: dict[str, str]
     phrase_set: frozenset[str]
     single_words: frozenset[str]
+    nospace_to_phrases: dict[str, tuple[str, ...]]
+    by_word_count: dict[int, tuple[str, ...]]
     categories: tuple[str, ...]
     hotwords_csv: str
 
@@ -62,12 +70,14 @@ class EvalSet:
     name: str
     manifest_name: str
     is_neg: bool = False
+    optional: bool = False
 
 
 EVAL_SETS: tuple[EvalSet, ...] = (
     EvalSet("clean", "eval_game_pos_news_clean.jsonl"),
     EvalSet("raw", "eval_game_pos_news_raw.jsonl"),
     EvalSet("noisy", "eval_game_pos_news_noisy.jsonl"),
+    EvalSet("phonetic", "eval_game_pos_news_phonetic.jsonl", optional=True),
     EvalSet("neg", "eval_game_neg_news.jsonl", is_neg=True),
 )
 
@@ -88,7 +98,9 @@ def load_lexicon(path: Path) -> Lexicon:
     phrase_to_cat: dict[str, str] = {}
     categories: list[str] = []
     seen_cats: set[str] = set()
-    for raw in path.read_text(encoding="utf-8").splitlines():
+    nospace_map: dict[str, list[str]] = {}
+    wcount_map: dict[int, list[str]] = {}
+    for raw in path.read_text(encoding="utf-8").lstrip("\ufeff").splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
@@ -101,6 +113,8 @@ def load_lexicon(path: Path) -> Lexicon:
             continue
         phrases.append(norm)
         phrase_to_cat[norm] = cat_clean
+        nospace_map.setdefault(norm.replace(" ", ""), []).append(norm)
+        wcount_map.setdefault(len(norm.split()), []).append(norm)
         if cat_clean not in seen_cats:
             seen_cats.add(cat_clean)
             categories.append(cat_clean)
@@ -110,6 +124,8 @@ def load_lexicon(path: Path) -> Lexicon:
         phrase_to_cat=phrase_to_cat,
         phrase_set=frozenset(phrases),
         single_words=single_words,
+        nospace_to_phrases={k: tuple(v) for k, v in nospace_map.items()},
+        by_word_count={k: tuple(v) for k, v in wcount_map.items()},
         categories=tuple(categories),
         hotwords_csv=",".join(phrases),
     )
@@ -154,7 +170,7 @@ def parse_beam_configs(spec: str) -> list[BeamConfig]:
 
 
 def load_manifest(path: Path) -> list[dict[str, Any]]:
-    raw = path.read_text(encoding="utf-8").strip()
+    raw = path.read_text(encoding="utf-8").lstrip("\ufeff").strip()
     if not raw:
         return []
     items = json.loads(raw) if raw[0] == "[" else [json.loads(line) for line in raw.splitlines() if line.strip()]
@@ -233,6 +249,42 @@ def _run_tstt(
     return hyps, timing
 
 
+def _token_fuzzy1_eq(h_tok: str, c_tok: str) -> bool:
+    if h_tok == c_tok or GAME_WORD_ALIASES.get(h_tok) == c_tok:
+        return True
+    if len(h_tok) >= 4 and len(c_tok) >= 4:
+        return _levenshtein(list(h_tok), list(c_tok)) <= 1
+    return False
+
+
+def fuzzy1_resolve(hyp_norm: str, lexicon: Lexicon) -> str | None:
+    if not hyp_norm:
+        return None
+    if hyp_norm in lexicon.phrase_set:
+        return hyp_norm
+    nospace_hits = lexicon.nospace_to_phrases.get(hyp_norm.replace(" ", ""))
+    if nospace_hits:
+        return nospace_hits[0] if len(nospace_hits) == 1 else None
+    h_words = hyp_norm.split()
+    cands = lexicon.by_word_count.get(len(h_words))
+    if not cands:
+        return None
+    best_dist = 10**9
+    best_cmd: str | None = None
+    tied = False
+    for cand in cands:
+        c_words = cand.split()
+        if all(_token_fuzzy1_eq(hw, cw) for hw, cw in zip(h_words, c_words)):
+            dist = _levenshtein(list(hyp_norm), list(cand))
+            if dist < best_dist:
+                best_dist = dist
+                best_cmd = cand
+                tied = False
+            elif dist == best_dist:
+                tied = True
+    return None if tied else best_cmd
+
+
 def _score_positive(
     rows: Sequence[dict[str, Any]],
     hyps_raw: Sequence[str],
@@ -240,6 +292,7 @@ def _score_positive(
     max_fails: int,
 ) -> dict[str, Any]:
     exact_hits = 0
+    fuzzy1_hits = 0
     one_w_hits = 0
     one_w_total = 0
     word_edits = 0
@@ -260,9 +313,13 @@ def _score_positive(
         ok = ref == hyp
         if ok:
             exact_hits += 1
+            fuzzy1_hits += 1
             cat_stats[cat][0] += 1
-        elif len(fails) < max_fails:
-            fails.append({"category": cat, "ref": ref, "hyp": hyp, "raw_hyp": hyp_raw})
+        else:
+            if fuzzy1_resolve(hyp, lexicon) == ref:
+                fuzzy1_hits += 1
+            if len(fails) < max_fails:
+                fails.append({"category": cat, "ref": ref, "hyp": hyp, "raw_hyp": hyp_raw})
 
         r_words = ref.split()
         h_words = hyp.split()
@@ -290,6 +347,8 @@ def _score_positive(
         "clips": n,
         "exact_hits": exact_hits,
         "exact_pct": round((100.0 * exact_hits / n) if n else 0.0, 2),
+        "fuzzy1_hits": fuzzy1_hits,
+        "fuzzy1_pct": round((100.0 * fuzzy1_hits / n) if n else 0.0, 2),
         "one_word_hits": one_w_hits,
         "one_word_total": one_w_total,
         "one_word_exact_pct": round((100.0 * one_w_hits / one_w_total) if one_w_total else 0.0, 2),
@@ -308,8 +367,10 @@ def _score_negative(
 ) -> dict[str, Any]:
     exact_fps: list[dict[str, str]] = []
     word_fps: list[dict[str, Any]] = []
+    fuzzy1_fps: list[dict[str, str]] = []
     exact_fp_count = 0
     word_fp_count = 0
+    fuzzy1_fp_count = 0
 
     for row, hyp_raw in zip(rows, hyps_raw):
         ref = normalize_game_text(str(row.get("text") or ""))
@@ -323,6 +384,11 @@ def _score_negative(
             word_fp_count += 1
             if len(word_fps) < max_fails:
                 word_fps.append({"ref": ref, "hyp": hyp, "matched": matched_words})
+        resolved = fuzzy1_resolve(hyp, lexicon)
+        if resolved is not None:
+            fuzzy1_fp_count += 1
+            if len(fuzzy1_fps) < max_fails:
+                fuzzy1_fps.append({"ref": ref, "hyp": hyp, "matched": resolved})
 
     n = len(rows)
     return {
@@ -331,31 +397,48 @@ def _score_negative(
         "exact_fp_pct": round((100.0 * exact_fp_count / n) if n else 0.0, 2),
         "word_fp": word_fp_count,
         "word_fp_pct": round((100.0 * word_fp_count / n) if n else 0.0, 2),
+        "fuzzy1_fp": fuzzy1_fp_count,
+        "fuzzy1_fp_pct": round((100.0 * fuzzy1_fp_count / n) if n else 0.0, 2),
         "sample_exact_fps": exact_fps,
         "sample_word_fps": word_fps,
+        "sample_fuzzy1_fps": fuzzy1_fps,
     }
 
 
 def _print_report(results: Sequence[dict[str, Any]], max_fails: int) -> None:
-    print(
-        f"{'MODEL':<24} {'CFG':<9} {'CLEAN%':>7} {'1W%':>6} {'RAW%':>6} {'NOISY%':>7} "
-        f"{'CLN WER/CER':>12} {'NEG ex/wd':>10} {'RTF':>8}"
+    has_phon = any("phonetic" in r["sets"] for r in results)
+    phon_hdr = f" {'PHON%':>6}" if has_phon else ""
+    header = (
+        f"{'MODEL':<22} {'CFG':<8} {'CLEAN%':>7} {'FUZ%':>6} {'1W%':>6} {'RAW%':>6} {'NOISY%':>7}"
+        f"{phon_hdr} {'WER/CER':>10} {'NEG ex/wd/fz':>13} {'RTF':>8}"
     )
-    print("-" * 100)
+    print(header)
+    print("-" * len(header))
     for r in results:
         s = r["sets"]
         cln = s.get("clean", {})
         raw = s.get("raw", {})
         nsy = s.get("noisy", {})
+        phn = s.get("phonetic", {})
         neg = s.get("neg", {})
         wer_cer = f"{cln.get('wer_pct', 0.0):.1f}/{cln.get('cer_pct', 0.0):.1f}" if cln else "n/a"
-        neg_s = f"{neg.get('exact_fp', 0)}/{neg.get('word_fp', 0)}" if neg else "n/a"
-        rtf = cln.get("timing", {}).get("rtf", 0.0) if cln else 0.0
-        print(
-            f"{r['model']:<24} {r['config']:<9} {cln.get('exact_pct', 0.0):6.2f}% "
-            f"{cln.get('one_word_exact_pct', 0.0):5.1f}% {raw.get('exact_pct', 0.0):5.1f}% "
-            f"{nsy.get('exact_pct', 0.0):6.2f}% {wer_cer:>12} {neg_s:>10} {rtf:8.5f}"
+        neg_s = (
+            f"{neg.get('exact_fp', 0)}/{neg.get('word_fp', 0)}/{neg.get('fuzzy1_fp', 0)}"
+            if neg
+            else "n/a"
         )
+        rtf = cln.get("timing", {}).get("rtf", 0.0) if cln else 0.0
+        phon_col = f" {phn.get('exact_pct', 0.0):5.1f}%" if has_phon else ""
+        print(
+            f"{r['model']:<22} {r['config']:<8} {cln.get('exact_pct', 0.0):6.2f}% "
+            f"{cln.get('fuzzy1_pct', 0.0):5.1f}% {cln.get('one_word_exact_pct', 0.0):5.1f}% "
+            f"{raw.get('exact_pct', 0.0):5.1f}% {nsy.get('exact_pct', 0.0):6.2f}%"
+            f"{phon_col} {wer_cer:>10} {neg_s:>13} {rtf:8.5f}"
+        )
+    print(
+        "\nNote: CLEAN%/1W%/RAW%/NOISY%/PHON% are strict exact match. "
+        "FUZ% and NEG ../fz are app-layer fuzzy-1 (space-strip, ez/ev->es, len>=4 edit<=1, unique min-dist)."
+    )
 
     best = max(
         results,
@@ -401,6 +484,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     for es in EVAL_SETS:
         m_path = args.eval_dir / es.manifest_name
         if not m_path.is_file():
+            if es.optional:
+                continue
             raise FileNotFoundError(f"Eval manifest not found: {m_path}")
         loaded_sets.append((es, load_manifest(m_path)))
 
